@@ -1,0 +1,165 @@
+import { useLayoutEffect, useRef, useState } from "react"
+
+import { PART_LABEL } from "@/lib/labels"
+import type { Charm as CharmData, Result } from "@/lib/solver/types"
+import { PARTS } from "@/lib/solver/types"
+import { cn } from "@/lib/utils"
+import { ResultDetail } from "./result-detail"
+import { Slots } from "./slots"
+import { DefenseIcon, Resists } from "./stat-icons"
+
+export interface ResultItem {
+  key: string | number
+  result: Result
+  /** 検索条件の系統 → 必要ポイント（詳細のポイントの表で、条件の系統を上に並べるのに使う） */
+  targets: Record<string, number>
+  /** 行の右端と詳細に置くボタン（マイセットへの保存・削除） */
+  action?: React.ReactNode
+}
+
+/**
+ * 装備の組み合わせの表。1件を1行（頭〜脚・護石）にして、上下の行で防具を見比べられるようにする。
+ * 護石は列を細くするため、第1スキルと第2スキルを上下に分け、スロットを右に置く。
+ * 2行目に防御力と耐性を出し、行を押すと装飾品とポイントの内訳をポップアップで出す。
+ * 幅が足りないときは横にスクロールする。高さを決められたら（検索タブ）、縦もこの中でスクロールする。見出しはスクロールの外に置く。2行目は左端に止めて、ずらしても防御力と耐性が見えるようにする。
+ * 列の幅を全部の行でそろえるため、grid ではなく table で組む（1件ごとに tbody を分ける）
+ */
+export function ResultTable({ items, footer, className }: { items: ResultItem[]; footer?: React.ReactNode; className?: string }) {
+  // 詳細を出している行。保存の状態が変わったときに新しい action を使うよう、行そのものではなく key で持つ
+  const [selected, setSelected] = useState<ResultItem["key"] | null>(null)
+  const current = items.find((it) => it.key === selected)
+  const { bodyRef, headRef, cols } = useHeaderSync(items)
+
+  return (
+    <>
+      <div className={cn("flex flex-col overflow-hidden glass rounded-2xl border", className)}>
+        {/*
+          見出しは、スクロールする本体の外に置く（行が見出しの下を通らないように。背景はカードと同じく透けたままにする）。
+          列の幅は本体の1行目に合わせ、横のスクロールも本体に合わせて動かす
+        */}
+        <div ref={headRef} className="shrink-0 overflow-hidden border-b">
+          <table className="table-fixed text-left text-xs text-muted-foreground" style={{ width: cols.table || "100%" }}>
+            <colgroup>
+              {cols.widths.map((w, i) => (
+                <col key={i} style={{ width: w }} />
+              ))}
+            </colgroup>
+            <thead>
+              <tr>
+                {PARTS.map((p, i) => (
+                  <th key={p} className={cn(HEAD, i === 0 && "pl-4")}>
+                    {PART_LABEL[p]}
+                  </th>
+                ))}
+                <th className={HEAD}>護石</th>
+                <th />
+              </tr>
+            </thead>
+          </table>
+        </div>
+        <div
+          className="scroll-thin min-h-0 flex-1 overflow-auto"
+          onScroll={(e) => {
+            if (headRef.current) headRef.current.scrollLeft = e.currentTarget.scrollLeft
+          }}
+        >
+          <table ref={bodyRef} className="w-full text-xs">
+            {items.map((it) => (
+              <Row key={it.key} result={it.result} action={it.action} onOpen={() => setSelected(it.key)} />
+            ))}
+          </table>
+          {footer}
+        </div>
+      </div>
+      <ResultDetail item={current} onClose={() => setSelected(null)} />
+    </>
+  )
+}
+
+const HEAD = "px-1.5 py-2 font-normal"
+
+/** 本体の表の1行目のマスの幅を測り、見出しの列の幅にする（行が入れ替わったときと、本体の幅が変わったときに測り直す） */
+function useHeaderSync(items: unknown) {
+  const bodyRef = useRef<HTMLTableElement>(null)
+  const headRef = useRef<HTMLDivElement>(null)
+  const [cols, setCols] = useState<{ table: number; widths: number[] }>({ table: 0, widths: [] })
+  useLayoutEffect(() => {
+    const table = bodyRef.current
+    if (!table) return
+    const measure = () => {
+      const tr = table.querySelector("tbody tr")
+      if (!tr) return
+      const widths = [...tr.children].map((c) => c.getBoundingClientRect().width)
+      const next = { table: table.getBoundingClientRect().width, widths }
+      setCols((prev) => (prev.table === next.table && prev.widths.join() === widths.join() ? prev : next))
+    }
+    measure()
+    const ro = new ResizeObserver(measure)
+    ro.observe(table)
+    return () => ro.disconnect()
+  }, [items])
+  return { bodyRef, headRef, cols }
+}
+
+function Row({ result: r, action, onOpen }: { result: Result; action?: React.ReactNode; onOpen: () => void }) {
+  return (
+    <tbody
+      className="group cursor-pointer border-b outline-none last:border-b-0 focus-visible:bg-accent/30"
+      tabIndex={0}
+      onClick={onOpen}
+      onKeyDown={(e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault()
+          onOpen()
+        }
+      }}
+    >
+      <tr className="group-hover:bg-accent/30">
+        {r.armors.map((a, p) => (
+          <td key={p} className={cn("px-1.5 pt-3 whitespace-nowrap", p === 0 && "pl-4")}>
+            {a.name}
+          </td>
+        ))}
+        <td rowSpan={2} className="px-1.5 pt-3 pb-3 align-top">
+          <Charm charm={r.charm} />
+        </td>
+        <td rowSpan={2} className="pr-1 text-right align-middle" onClick={(e) => e.stopPropagation()}>
+          {action}
+        </td>
+      </tr>
+      <tr className="group-hover:bg-accent/30">
+        <td colSpan={5} className="pt-1.5 pb-3 pl-4">
+          <div className="sticky left-4 flex w-max items-center gap-4 tabular-nums">
+            <span className="flex items-center gap-1">
+              <DefenseIcon className="size-3.5" />
+              <span className="w-[3ch] text-[13px] font-medium">{r.defense}</span>
+            </span>
+            <Resists result={r} />
+            {r.bodyMult > 1 && <span className="text-primary">胴系統倍加×{r.bodyMult}</span>}
+            {r.neset && <span className="text-primary">ネセト</span>}
+          </div>
+        </td>
+      </tr>
+    </tbody>
+  )
+}
+
+/** 護石。第1スキルと第2スキルを上下に並べ、スロットは列の右端に置く（スキル名の長さによらず、どの行でも同じ位置にそろえる） */
+function Charm({ charm }: { charm: CharmData }) {
+  const skills = Object.entries(charm.skills)
+  if (!skills.length && !charm.slots) return <span className="text-muted-foreground">なし</span>
+  return (
+    <div className="flex items-center justify-between gap-2.5">
+      <div className="space-y-2 whitespace-nowrap">
+        {skills.map(([k, v]) => (
+          <div key={k}>
+            {k}
+            {v > 0 ? "+" : ""}
+            {v}
+          </div>
+        ))}
+      </div>
+      <Slots n={charm.slots} />
+    </div>
+  )
+}

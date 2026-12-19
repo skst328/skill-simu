@@ -1,0 +1,110 @@
+/**
+ * 護石の登録。登録した護石は localStorage に保存し、すべてをまとめて検索する。
+ * 付けられる系統とポイントの範囲は data/amulets.json で確かめる
+ */
+import { useCallback, useEffect, useState } from "react"
+
+import amuletsJson from "../../data/amulets.json"
+import { skillSystems } from "./catalog"
+import type { Charm } from "./solver/types"
+
+interface Range {
+  min: number
+  max: number
+}
+interface AmuletData {
+  /** 鑑定前の名前（なぞのお守り など）。画面には出さない */
+  types: string[]
+  systems: { system: string; ranges: Record<string, { skill1?: Range; skill2?: Range }> }[]
+}
+const amulets = amuletsJson as unknown as AmuletData
+const rangesOf = new Map(amulets.systems.map((s) => [s.system, s.ranges]))
+
+export interface CharmSkill {
+  system: string
+  points: number
+}
+
+export interface RegisteredCharm {
+  id: string
+  skill1: CharmSkill
+  skill2?: CharmSkill
+  slots: number
+}
+
+const union = (rs: (Range | undefined)[]): Range | null => {
+  const xs = rs.filter((r): r is Range => !!r)
+  return xs.length ? { min: Math.min(...xs.map((r) => r.min)), max: Math.max(...xs.map((r) => r.max)) } : null
+}
+const inRange = (r: Range | undefined, v: number) => !!r && r.min <= v && v <= r.max
+
+/** 第1スキルに付く系統（skills.json の順） */
+export const skill1Systems: string[] = skillSystems
+  .map((s) => s.system)
+  .filter((s) => Object.values(rangesOf.get(s) ?? {}).some((r) => r.skill1))
+
+/** 第1スキルのポイントの範囲（どれかの種類で付く範囲を合わせたもの） */
+export function skill1Range(system: string): Range | null {
+  return union(Object.values(rangesOf.get(system) ?? {}).map((r) => r.skill1))
+}
+
+/** 第1スキルが s1 のときに、第2スキルの系統が付く種類 */
+function typesFor(s1: CharmSkill): string[] {
+  const r = rangesOf.get(s1.system) ?? {}
+  return amulets.types.filter((t) => inRange(r[t]?.skill1, s1.points))
+}
+
+/** 第1スキルが s1 のときに、第2スキルに付く系統 */
+export function skill2Systems(s1: CharmSkill): string[] {
+  const ts = typesFor(s1)
+  return skillSystems
+    .map((s) => s.system)
+    .filter((s) => s !== s1.system && ts.some((t) => rangesOf.get(s)?.[t]?.skill2))
+}
+
+/** 第1スキルが s1 のときの、第2スキルのポイントの範囲 */
+export function skill2Range(s1: CharmSkill, system: string): Range | null {
+  const r = rangesOf.get(system) ?? {}
+  return union(typesFor(s1).map((t) => r[t]?.skill2))
+}
+
+/** ゲームで出うる護石か（同じ種類の護石で、第1・第2スキルのポイントがどちらも範囲に入るか） */
+export function isPossible(c: Omit<RegisteredCharm, "id">): boolean {
+  if (c.slots < 0 || c.slots > 3) return false
+  return typesFor(c.skill1).some((t) => {
+    if (!c.skill2) return true
+    if (c.skill2.points === 0 || c.skill2.system === c.skill1.system) return false
+    return inRange(rangesOf.get(c.skill2.system)?.[t]?.skill2, c.skill2.points)
+  })
+}
+
+export function toCharm(c: Omit<RegisteredCharm, "id">): Charm {
+  const skills: Record<string, number> = { [c.skill1.system]: c.skill1.points }
+  if (c.skill2) skills[c.skill2.system] = c.skill2.points
+  return { skills, slots: c.slots }
+}
+
+/** 護石なしで検索するときの護石 */
+export const NO_CHARM: Charm = { skills: {}, slots: 0 }
+
+const KEY = "skill-simu:charms"
+
+function load(): RegisteredCharm[] {
+  try {
+    const v = JSON.parse(localStorage.getItem(KEY) ?? "[]")
+    return Array.isArray(v) ? v : []
+  } catch {
+    return []
+  }
+}
+
+export function useCharms() {
+  const [charms, setCharms] = useState<RegisteredCharm[]>(load)
+  useEffect(() => localStorage.setItem(KEY, JSON.stringify(charms)), [charms])
+
+  const add = useCallback((c: Omit<RegisteredCharm, "id">) => {
+    setCharms((cs) => [...cs, { ...c, id: crypto.randomUUID() }])
+  }, [])
+  const remove = useCallback((id: string) => setCharms((cs) => cs.filter((c) => c.id !== id)), [])
+  return { charms, add, remove }
+}

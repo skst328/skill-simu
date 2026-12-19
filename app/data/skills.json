@@ -1,0 +1,2656 @@
+[
+  {
+    "system": "毒",
+    "skills": [
+      {
+        "name": "毒耐性",
+        "points": 10,
+        "description": "毒に対して大きな耐性を持ち、 毒、猛毒状態にならない。"
+      },
+      {
+        "name": "毒倍加",
+        "points": -10,
+        "description": "毒によって受けるダメージが ２倍になる。"
+      }
+    ]
+  },
+  {
+    "system": "麻痺",
+    "skills": [
+      {
+        "name": "麻痺無効",
+        "points": 10,
+        "description": "麻痺状態にならない。"
+      },
+      {
+        "name": "麻痺倍加",
+        "points": -10,
+        "description": "麻痺状態の持続時間が ２倍になる。"
+      }
+    ]
+  },
+  {
+    "system": "睡眠",
+    "skills": [
+      {
+        "name": "睡眠無効",
+        "points": 10,
+        "description": "睡眠状態にならない。"
+      },
+      {
+        "name": "睡眠倍加",
+        "points": -10,
+        "description": "睡眠状態の持続時間が ２倍になる。"
+      }
+    ]
+  },
+  {
+    "system": "気絶",
+    "skills": [
+      {
+        "name": "気絶無効",
+        "points": 15,
+        "description": "気絶状態にならない。"
+      },
+      {
+        "name": "気絶確率半減",
+        "points": 10,
+        "description": "気絶状態を１／２の確率で 無効にする。"
+      },
+      {
+        "name": "気絶倍加",
+        "points": -10,
+        "description": "気絶状態から 回復しにくくなる。"
+      }
+    ]
+  },
+  {
+    "system": "聴覚保護",
+    "skills": [
+      {
+        "name": "高級耳栓",
+        "points": 15,
+        "description": "大型モンスターの咆哮を すべて無効化する。"
+      },
+      {
+        "name": "耳栓",
+        "points": 10,
+        "description": "大型モンスターの咆哮を ある程度まで無効化する。"
+      }
+    ]
+  },
+  {
+    "system": "風圧",
+    "skills": [
+      {
+        "name": "風圧【大】無効",
+        "points": 15,
+        "description": "ほぼすべてのモンスターの 風圧を無効にする。"
+      },
+      {
+        "name": "風圧【小】無効",
+        "points": 10,
+        "description": "ほぼすべての風圧を軽減する。"
+      }
+    ]
+  },
+  {
+    "system": "耐震",
+    "skills": [
+      {
+        "name": "耐震",
+        "points": 10,
+        "description": "大型モンスターの起こす 振動によるふらつきを 無効化する。"
+      }
+    ]
+  },
+  {
+    "system": "だるま",
+    "skills": [
+      {
+        "name": "だるま無効",
+        "points": 10,
+        "description": "雪だるまや泡まみれなどの 腕を封じられた状態を 無効にする。"
+      }
+    ]
+  },
+  {
+    "system": "耐暑",
+    "skills": [
+      {
+        "name": "暑さ無効",
+        "points": 10,
+        "description": "あらゆる暑さと、溶岩地形による ダメージを無効にする。"
+      },
+      {
+        "name": "暑さ倍加",
+        "points": -10,
+        "description": "暑さによる体力減少量が 増加する。"
+      }
+    ]
+  },
+  {
+    "system": "耐寒",
+    "skills": [
+      {
+        "name": "寒さ無効",
+        "points": 10,
+        "description": "あらゆる寒さを無効にする。"
+      },
+      {
+        "name": "寒さ倍加",
+        "points": -10,
+        "description": "寒さによるスタミナゲージの 最大値の減少速度が速くなる。"
+      }
+    ]
+  },
+  {
+    "system": "寒冷適応",
+    "skills": [
+      {
+        "name": "北風の狩人",
+        "points": 10,
+        "description": "寒さに強く、寒い場所では パワーアップする。 クーラードリンクを飲むと…"
+      }
+    ]
+  },
+  {
+    "system": "炎熱適応",
+    "skills": [
+      {
+        "name": "南風の狩人",
+        "points": 10,
+        "description": "暑さに強く、暑い場所では パワーアップする。 ホットドリンクを飲むと…"
+      }
+    ]
+  },
+  {
+    "system": "盗み無効",
+    "skills": [
+      {
+        "name": "盗み無効",
+        "points": 10,
+        "description": "アイテムを盗まれなくなる。"
+      }
+    ]
+  },
+  {
+    "system": "対防御DOWN",
+    "skills": [
+      {
+        "name": "鉄面皮",
+        "points": 10,
+        "description": "防御力DOWN状態にならない。"
+      }
+    ]
+  },
+  {
+    "system": "狂撃耐性",
+    "skills": [
+      {
+        "name": "無我の境地",
+        "points": 10,
+        "description": "狂竜ウイルスに感染しても 発症しにくくなり、 解除した時の恩恵も高くなる。"
+      }
+    ]
+  },
+  {
+    "system": "細菌学",
+    "skills": [
+      {
+        "name": "バイオドクター",
+        "points": 15,
+        "description": "こやし系の調合率や効果が上昇、 爆破やられ、一部アイテム使用 不可にならず発症時間を軽減。"
+      },
+      {
+        "name": "細菌研究家",
+        "points": 10,
+        "description": "こやし系の調合率や効果が上昇、 爆破やられ、一部アイテム使用 不可にならない。"
+      }
+    ]
+  },
+  {
+    "system": "裂傷",
+    "skills": [
+      {
+        "name": "裂傷無効",
+        "points": 10,
+        "description": "裂傷状態にならない。"
+      },
+      {
+        "name": "裂傷倍加",
+        "points": -10,
+        "description": "裂傷状態によるダメージが ２倍になる。"
+      }
+    ]
+  },
+  {
+    "system": "攻撃",
+    "skills": [
+      {
+        "name": "攻撃力UP【大】",
+        "points": 20,
+        "description": "攻撃力が大幅にアップする。"
+      },
+      {
+        "name": "攻撃力UP【中】",
+        "points": 15,
+        "description": "攻撃力がアップする。"
+      },
+      {
+        "name": "攻撃力UP【小】",
+        "points": 10,
+        "description": "攻撃力が少しアップする。"
+      },
+      {
+        "name": "攻撃力DOWN【小】",
+        "points": -10,
+        "description": "攻撃力が少しダウンする。"
+      },
+      {
+        "name": "攻撃力DOWN【中】",
+        "points": -15,
+        "description": "攻撃力がダウンする。"
+      },
+      {
+        "name": "攻撃力DOWN【大】",
+        "points": -20,
+        "description": "攻撃力が大幅にダウンする。"
+      }
+    ]
+  },
+  {
+    "system": "防御",
+    "skills": [
+      {
+        "name": "防御力UP【大】",
+        "points": 20,
+        "description": "防御力が大幅にアップする。"
+      },
+      {
+        "name": "防御力UP【中】",
+        "points": 15,
+        "description": "防御力がアップする。"
+      },
+      {
+        "name": "防御力UP【小】",
+        "points": 10,
+        "description": "防御力が少しアップする。"
+      },
+      {
+        "name": "防御力DOWN【小】",
+        "points": -10,
+        "description": "防御力が少しダウンする。"
+      },
+      {
+        "name": "防御力DOWN【中】",
+        "points": -15,
+        "description": "防御力がダウンする。"
+      },
+      {
+        "name": "防御力DOWN【大】",
+        "points": -20,
+        "description": "防御力が大幅にダウンする。"
+      }
+    ]
+  },
+  {
+    "system": "体力",
+    "skills": [
+      {
+        "name": "体力+50",
+        "points": 15,
+        "description": "体力ゲージの最大値が ５０増える。"
+      },
+      {
+        "name": "体力+20",
+        "points": 10,
+        "description": "体力ゲージの最大値が ２０増える。"
+      },
+      {
+        "name": "体力-10",
+        "points": -10,
+        "description": "体力ゲージの最大値が１０減る。"
+      },
+      {
+        "name": "体力-30",
+        "points": -15,
+        "description": "体力ゲージの最大値が３０減る。"
+      }
+    ]
+  },
+  {
+    "system": "火耐性",
+    "skills": [
+      {
+        "name": "火耐性【大】",
+        "points": 15,
+        "description": "火耐性が２０アップする。"
+      },
+      {
+        "name": "火耐性【小】",
+        "points": 10,
+        "description": "火耐性が１５アップする。"
+      },
+      {
+        "name": "火耐性弱化",
+        "points": -10,
+        "description": "火耐性が２０ダウンする。"
+      }
+    ]
+  },
+  {
+    "system": "水耐性",
+    "skills": [
+      {
+        "name": "水耐性【大】",
+        "points": 15,
+        "description": "水耐性が２０アップする。"
+      },
+      {
+        "name": "水耐性【小】",
+        "points": 10,
+        "description": "水耐性が１５アップする。"
+      },
+      {
+        "name": "水耐性弱化",
+        "points": -10,
+        "description": "水耐性が２０ダウンする。"
+      }
+    ]
+  },
+  {
+    "system": "雷耐性",
+    "skills": [
+      {
+        "name": "雷耐性【大】",
+        "points": 15,
+        "description": "雷耐性が２０アップする。"
+      },
+      {
+        "name": "雷耐性【小】",
+        "points": 10,
+        "description": "雷耐性が１５アップする。"
+      },
+      {
+        "name": "雷耐性弱化",
+        "points": -10,
+        "description": "雷耐性が２０ダウンする。"
+      }
+    ]
+  },
+  {
+    "system": "氷耐性",
+    "skills": [
+      {
+        "name": "氷耐性【大】",
+        "points": 15,
+        "description": "氷耐性が２０アップする。"
+      },
+      {
+        "name": "氷耐性【小】",
+        "points": 10,
+        "description": "氷耐性が１５アップする。"
+      },
+      {
+        "name": "氷耐性弱化",
+        "points": -10,
+        "description": "氷耐性が２０ダウンする。"
+      }
+    ]
+  },
+  {
+    "system": "龍耐性",
+    "skills": [
+      {
+        "name": "龍耐性【大】",
+        "points": 15,
+        "description": "龍耐性が２０アップする。"
+      },
+      {
+        "name": "龍耐性【小】",
+        "points": 10,
+        "description": "龍耐性が１５アップする。"
+      },
+      {
+        "name": "龍耐性弱化",
+        "points": -10,
+        "description": "龍耐性が２０ダウンする。"
+      }
+    ]
+  },
+  {
+    "system": "属性耐性",
+    "skills": [
+      {
+        "name": "属性やられ無効",
+        "points": 10,
+        "description": "すべての属性やられ （火、水、雷、氷、龍）を 無効化する。"
+      }
+    ]
+  },
+  {
+    "system": "火属性攻撃",
+    "skills": [
+      {
+        "name": "火属性攻撃強化+2",
+        "points": 15,
+        "description": "火属性の武器と火炎弾系の 威力が大きく上がる。"
+      },
+      {
+        "name": "火属性攻撃強化+1",
+        "points": 10,
+        "description": "火属性の武器と火炎弾系の 威力が上がる。"
+      },
+      {
+        "name": "火属性攻撃弱化",
+        "points": -10,
+        "description": "火属性の武器と火炎弾系の 威力が下がる。"
+      }
+    ]
+  },
+  {
+    "system": "水属性攻撃",
+    "skills": [
+      {
+        "name": "水属性攻撃強化+2",
+        "points": 15,
+        "description": "水属性の武器と水冷弾系の 威力が大きく上がる。"
+      },
+      {
+        "name": "水属性攻撃強化+1",
+        "points": 10,
+        "description": "水属性の武器と水冷弾系の 威力が上がる。"
+      },
+      {
+        "name": "水属性攻撃弱化",
+        "points": -10,
+        "description": "水属性の武器と水冷弾系の 威力が下がる。"
+      }
+    ]
+  },
+  {
+    "system": "雷属性攻撃",
+    "skills": [
+      {
+        "name": "雷属性攻撃強化+2",
+        "points": 15,
+        "description": "雷属性の武器と電撃弾系の 威力が大きく上がる。"
+      },
+      {
+        "name": "雷属性攻撃強化+1",
+        "points": 10,
+        "description": "雷属性の武器と電撃弾系の 威力が上がる。"
+      },
+      {
+        "name": "雷属性攻撃弱化",
+        "points": -10,
+        "description": "雷属性の武器と電撃弾系の 威力が下がる。"
+      }
+    ]
+  },
+  {
+    "system": "氷属性攻撃",
+    "skills": [
+      {
+        "name": "氷属性攻撃強化+2",
+        "points": 15,
+        "description": "氷属性の武器と氷結弾系の 威力が大きく上がる。"
+      },
+      {
+        "name": "氷属性攻撃強化+1",
+        "points": 10,
+        "description": "氷属性の武器と氷結弾系の 威力が上がる。"
+      },
+      {
+        "name": "氷属性攻撃弱化",
+        "points": -10,
+        "description": "氷属性の武器と氷結弾系の 威力が下がる。"
+      }
+    ]
+  },
+  {
+    "system": "龍属性攻撃",
+    "skills": [
+      {
+        "name": "龍属性攻撃強化+2",
+        "points": 15,
+        "description": "龍属性の武器と滅龍弾系の 威力が大きく上がる。"
+      },
+      {
+        "name": "龍属性攻撃強化+1",
+        "points": 10,
+        "description": "龍属性の武器と滅龍弾系の 威力が上がる。"
+      },
+      {
+        "name": "龍属性攻撃弱化",
+        "points": -10,
+        "description": "龍属性の武器と滅龍弾系の 威力が下がる。"
+      }
+    ]
+  },
+  {
+    "system": "属性攻撃",
+    "skills": [
+      {
+        "name": "属性攻撃強化",
+        "points": 10,
+        "description": "属性攻撃が強くなる。"
+      },
+      {
+        "name": "属性攻撃弱化",
+        "points": -10,
+        "description": "属性攻撃が弱くなる。"
+      }
+    ]
+  },
+  {
+    "system": "特殊攻撃",
+    "skills": [
+      {
+        "name": "状態異常攻撃+2",
+        "points": 15,
+        "description": "状態異常攻撃が強くなる。"
+      },
+      {
+        "name": "状態異常攻撃+1",
+        "points": 10,
+        "description": "状態異常攻撃が少し強くなる。"
+      },
+      {
+        "name": "状態異常攻撃弱化",
+        "points": -10,
+        "description": "状態異常攻撃が弱くなる。"
+      }
+    ]
+  },
+  {
+    "system": "研ぎ師",
+    "skills": [
+      {
+        "name": "砥石使用高速化",
+        "points": 10,
+        "description": "研ぎ時間が短くなる。"
+      },
+      {
+        "name": "砥石使用低速化",
+        "points": -10,
+        "description": "研ぎ時間が長くなる。"
+      }
+    ]
+  },
+  {
+    "system": "匠",
+    "skills": [
+      {
+        "name": "斬れ味レベル+2",
+        "points": 15,
+        "description": "武器の斬れ味ゲージが 長くなる。"
+      },
+      {
+        "name": "斬れ味レベル+1",
+        "points": 10,
+        "description": "武器の斬れ味ゲージが 少し長くなる。"
+      }
+    ]
+  },
+  {
+    "system": "斬れ味",
+    "skills": [
+      {
+        "name": "業物",
+        "points": 10,
+        "description": "斬れ味の消耗を半分に抑える。"
+      },
+      {
+        "name": "なまくら",
+        "points": -10,
+        "description": "斬れ味の消耗が倍になる。"
+      }
+    ]
+  },
+  {
+    "system": "剣術",
+    "skills": [
+      {
+        "name": "心眼",
+        "points": 10,
+        "description": "攻撃が弾かれなくなる。"
+      },
+      {
+        "name": "未熟",
+        "points": -10,
+        "description": "攻撃が弾かれやすくなる。"
+      }
+    ]
+  },
+  {
+    "system": "研磨術",
+    "skills": [
+      {
+        "name": "剛刃研磨",
+        "points": 10,
+        "description": "砥石を使い、武器を研磨すると 一時的に武器が強靭になる。"
+      }
+    ]
+  },
+  {
+    "system": "鈍器",
+    "skills": [
+      {
+        "name": "鈍器使い",
+        "points": 10,
+        "description": "武器の斬れ味が悪いほど 攻撃力がアップする。"
+      }
+    ]
+  },
+  {
+    "system": "抜刀会心",
+    "skills": [
+      {
+        "name": "抜刀術【技】",
+        "points": 10,
+        "description": "武器出し攻撃の会心率が +１００％される。"
+      }
+    ]
+  },
+  {
+    "system": "抜刀減気",
+    "skills": [
+      {
+        "name": "抜刀術【力】",
+        "points": 10,
+        "description": "切断属性の武器出し攻撃に めまいを誘発する力が追加され、 攻撃力が少し上がる。"
+      }
+    ]
+  },
+  {
+    "system": "納刀",
+    "skills": [
+      {
+        "name": "納刀術",
+        "points": 10,
+        "description": "武器をしまう速度が速くなる。"
+      }
+    ]
+  },
+  {
+    "system": "納刀研磨",
+    "skills": [
+      {
+        "name": "挑戦者の納刀",
+        "points": 10,
+        "description": "モンスターが怒り状態のときに 納刀すると、一定確率で 武器が研磨される。"
+      }
+    ]
+  },
+  {
+    "system": "刃鱗",
+    "skills": [
+      {
+        "name": "刃鱗磨き",
+        "points": 10,
+        "description": "抜刀中に回避行動により、 特殊効果を受けることができる。 弓は接撃ビンが強化される。"
+      }
+    ]
+  },
+  {
+    "system": "装填速度",
+    "skills": [
+      {
+        "name": "装填速度+3",
+        "points": 20,
+        "description": "ボウガンのリロードスピードが 大幅にアップする。 弓のビン装着が自動で行われる。"
+      },
+      {
+        "name": "装填速度+2",
+        "points": 15,
+        "description": "ボウガンのリロードスピードが アップする。 弓のビン装着が自動で行われる。"
+      },
+      {
+        "name": "装填速度+1",
+        "points": 10,
+        "description": "ボウガンのリロードスピードが 少しアップする。弓のビンを装着 するスピードが速くなる。"
+      },
+      {
+        "name": "装填速度-1",
+        "points": -10,
+        "description": "ボウガンのリロードスピードが 少しダウンする。弓のビンを装着 するスピードが少し遅くなる。"
+      },
+      {
+        "name": "装填速度-2",
+        "points": -15,
+        "description": "ボウガンのリロードスピードが ダウンする。弓のビンを装着 するスピードが遅くなる。"
+      },
+      {
+        "name": "装填速度-3",
+        "points": -20,
+        "description": "ボウガンのリロードスピードが 大幅ダウンする。弓のビンを装着 するスピードがかなり遅くなる。"
+      }
+    ]
+  },
+  {
+    "system": "反動",
+    "skills": [
+      {
+        "name": "反動軽減+3",
+        "points": 20,
+        "description": "ボウガンの反動を 大幅に軽減する。"
+      },
+      {
+        "name": "反動軽減+2",
+        "points": 15,
+        "description": "ボウガンの反動を軽減する。"
+      },
+      {
+        "name": "反動軽減+1",
+        "points": 10,
+        "description": "ボウガンの反動を少し軽減する。"
+      },
+      {
+        "name": "反動軽減-1",
+        "points": -10,
+        "description": "ボウガンの反動が 少し大きくなる。"
+      },
+      {
+        "name": "反動軽減-2",
+        "points": -15,
+        "description": "ボウガンの反動が大きくなる。"
+      },
+      {
+        "name": "反動軽減-3",
+        "points": -20,
+        "description": "ボウガンの反動が かなり大きくなる。"
+      }
+    ]
+  },
+  {
+    "system": "精密射撃",
+    "skills": [
+      {
+        "name": "ブレ抑制+2",
+        "points": 15,
+        "description": "射撃時のブレが大幅に減少する。"
+      },
+      {
+        "name": "ブレ抑制+1",
+        "points": 10,
+        "description": "射撃時のブレが減少する。"
+      },
+      {
+        "name": "ブレ抑制-1",
+        "points": -10,
+        "description": "射撃時のブレが増加する。"
+      },
+      {
+        "name": "ブレ抑制-2",
+        "points": -15,
+        "description": "射撃時のブレが大幅に増加する。"
+      }
+    ]
+  },
+  {
+    "system": "通常弾強化",
+    "skills": [
+      {
+        "name": "通常弾・連射矢UP",
+        "points": 10,
+        "description": "通常弾・連射矢の攻撃力が アップする。"
+      }
+    ]
+  },
+  {
+    "system": "貫通弾強化",
+    "skills": [
+      {
+        "name": "貫通弾・貫通矢UP",
+        "points": 10,
+        "description": "貫通弾・貫通矢の攻撃力が アップする。"
+      }
+    ]
+  },
+  {
+    "system": "散弾強化",
+    "skills": [
+      {
+        "name": "散弾・拡散矢UP",
+        "points": 10,
+        "description": "散弾・拡散矢の攻撃力が アップする。"
+      }
+    ]
+  },
+  {
+    "system": "重撃弾強化",
+    "skills": [
+      {
+        "name": "重撃弾・重射矢UP",
+        "points": 10,
+        "description": "重撃弾・重射矢の攻撃力が アップする。"
+      }
+    ]
+  },
+  {
+    "system": "通常弾追加",
+    "skills": [
+      {
+        "name": "通常弾全LV追加",
+        "points": 10,
+        "description": "全レベルの通常弾の装填を 可能にする。"
+      }
+    ]
+  },
+  {
+    "system": "貫通弾追加",
+    "skills": [
+      {
+        "name": "貫通弾全LV追加",
+        "points": 15,
+        "description": "全レベルの貫通弾の装填を 可能にする。"
+      },
+      {
+        "name": "貫通弾LV1追加",
+        "points": 10,
+        "description": "LV1貫通弾の装填を可能にする。"
+      }
+    ]
+  },
+  {
+    "system": "散弾追加",
+    "skills": [
+      {
+        "name": "散弾全LV追加",
+        "points": 15,
+        "description": "全レベルの散弾の装填を 可能にする。"
+      },
+      {
+        "name": "散弾LV1追加",
+        "points": 10,
+        "description": "LV1散弾の装填を可能にする。"
+      }
+    ]
+  },
+  {
+    "system": "榴弾追加",
+    "skills": [
+      {
+        "name": "徹甲榴弾全LV追加",
+        "points": 15,
+        "description": "全レベルの徹甲榴弾の装填を 可能にする。"
+      },
+      {
+        "name": "徹甲榴弾LV1追加",
+        "points": 10,
+        "description": "LV1徹甲榴弾の装填を 可能にする。"
+      }
+    ]
+  },
+  {
+    "system": "拡散弾追加",
+    "skills": [
+      {
+        "name": "拡散弾全LV追加",
+        "points": 15,
+        "description": "全レベルの拡散弾の装填を 可能にする。"
+      },
+      {
+        "name": "拡散弾LV1追加",
+        "points": 10,
+        "description": "LV1拡散弾の装填を可能にする。"
+      }
+    ]
+  },
+  {
+    "system": "毒瓶追加",
+    "skills": [
+      {
+        "name": "毒ビン追加",
+        "points": 10,
+        "description": "弓装備中、毒ビンの装着を 可能にする。"
+      }
+    ]
+  },
+  {
+    "system": "麻痺瓶追加",
+    "skills": [
+      {
+        "name": "麻痺ビン追加",
+        "points": 10,
+        "description": "弓装備中、麻痺ビンの装着を 可能にする。"
+      }
+    ]
+  },
+  {
+    "system": "睡眠瓶追加",
+    "skills": [
+      {
+        "name": "睡眠ビン追加",
+        "points": 10,
+        "description": "弓装備中、睡眠ビンの装着を 可能にする。"
+      }
+    ]
+  },
+  {
+    "system": "強撃瓶追加",
+    "skills": [
+      {
+        "name": "強撃ビン全LV追加",
+        "points": 15,
+        "description": "弓装備中、全レベルの強撃ビンの 装着を可能にする。"
+      },
+      {
+        "name": "強撃ビンLV1追加",
+        "points": 10,
+        "description": "弓装備中、LV1強撃ビンの 装着を可能にする。"
+      }
+    ]
+  },
+  {
+    "system": "属強瓶追加",
+    "skills": [
+      {
+        "name": "属強ビン全LV追加",
+        "points": 15,
+        "description": "弓装備中、全レベルの 属性強化ビンの装着を 可能にする。"
+      },
+      {
+        "name": "属強ビンLV1追加",
+        "points": 10,
+        "description": "弓装備中、LV1属性強化ビンの 装着を可能にする。"
+      }
+    ]
+  },
+  {
+    "system": "接撃瓶追加",
+    "skills": [
+      {
+        "name": "接撃ビン追加",
+        "points": 10,
+        "description": "弓装備中、接撃ビンの装着を 可能にする。"
+      }
+    ]
+  },
+  {
+    "system": "減気瓶追加",
+    "skills": [
+      {
+        "name": "減気ビン追加",
+        "points": 10,
+        "description": "弓装備中、減気ビンの装着を 可能にする。"
+      }
+    ]
+  },
+  {
+    "system": "爆破瓶追加",
+    "skills": [
+      {
+        "name": "爆破ビン追加",
+        "points": 10,
+        "description": "弓装備中、爆破ビンの装着を 可能にする。"
+      }
+    ]
+  },
+  {
+    "system": "速射",
+    "skills": [
+      {
+        "name": "連発数+1",
+        "points": 10,
+        "description": "速射の連発数を+1する。"
+      }
+    ]
+  },
+  {
+    "system": "射法",
+    "skills": [
+      {
+        "name": "弾導強化",
+        "points": 10,
+        "description": "一部の弾丸・矢の 最も威力の高い状態を、 長く持続させる。"
+      }
+    ]
+  },
+  {
+    "system": "装填数",
+    "skills": [
+      {
+        "name": "装填数UP",
+        "points": 10,
+        "description": "ボウガンとガンランスの装填数と 弓の溜め段階、盾斧のチャージ時 のエネルギー量が増える。"
+      }
+    ]
+  },
+  {
+    "system": "変則射撃",
+    "skills": [
+      {
+        "name": "特定射撃強化",
+        "points": 10,
+        "description": "ボウガンの武器内蔵弾と 弓の曲射、剛射の威力が アップする。"
+      }
+    ]
+  },
+  {
+    "system": "弾薬節約",
+    "skills": [
+      {
+        "name": "弾薬節約",
+        "points": 10,
+        "description": "射撃時、稀に弾やビンを 消費しないことがある。"
+      }
+    ]
+  },
+  {
+    "system": "達人",
+    "skills": [
+      {
+        "name": "見切り+3",
+        "points": 20,
+        "description": "会心率が３０％アップする。"
+      },
+      {
+        "name": "見切り+2",
+        "points": 15,
+        "description": "会心率が２０％アップする。"
+      },
+      {
+        "name": "見切り+1",
+        "points": 10,
+        "description": "会心率が１０％アップする。"
+      },
+      {
+        "name": "見切り-1",
+        "points": -10,
+        "description": "会心率が５％ダウンする。"
+      },
+      {
+        "name": "見切り-2",
+        "points": -15,
+        "description": "会心率が１０％ダウンする。"
+      },
+      {
+        "name": "見切り-3",
+        "points": -20,
+        "description": "会心率が１５％ダウンする。"
+      }
+    ]
+  },
+  {
+    "system": "痛撃",
+    "skills": [
+      {
+        "name": "弱点特効",
+        "points": 10,
+        "description": "モンスターを攻撃した際、 その部位に攻撃がかなり有効で あれば、会心率が上がる。"
+      }
+    ]
+  },
+  {
+    "system": "連撃",
+    "skills": [
+      {
+        "name": "連撃の心得",
+        "points": 10,
+        "description": "連続で攻撃がヒットすると 会心率が上昇する。"
+      }
+    ]
+  },
+  {
+    "system": "特殊会心",
+    "skills": [
+      {
+        "name": "会心撃【特殊】",
+        "points": 10,
+        "description": "攻撃で会心が発生した際に、 与える状態異常値（麻痺、毒、 睡眠）が高くなる。"
+      }
+    ]
+  },
+  {
+    "system": "属性会心",
+    "skills": [
+      {
+        "name": "会心撃【属性】",
+        "points": 10,
+        "description": "攻撃で会心が発生した際に、 与える属性ダメージ（火、水、 雷、氷、龍）が高くなる。"
+      }
+    ]
+  },
+  {
+    "system": "会心強化",
+    "skills": [
+      {
+        "name": "超会心",
+        "points": 10,
+        "description": "会心攻撃の際、 ダメージが増加する。"
+      }
+    ]
+  },
+  {
+    "system": "裏会心",
+    "skills": [
+      {
+        "name": "痛恨会心",
+        "points": 10,
+        "description": "マイナス会心攻撃が、 一定の確率で強力な会心攻撃になる。"
+      }
+    ]
+  },
+  {
+    "system": "溜め短縮",
+    "skills": [
+      {
+        "name": "集中",
+        "points": 10,
+        "description": "太刀、双剣、剣斧、盾斧のゲージや、 ライトボウガンの特定の狩技、大剣、 ハンマー、弓の溜め速度が速くなる。"
+      },
+      {
+        "name": "雑念",
+        "points": -10,
+        "description": "太刀、双剣、剣斧、盾斧のゲージや、 ライトボウガンの特定の狩技、大剣、 ハンマー、弓の溜め速度が遅くなる。"
+      }
+    ]
+  },
+  {
+    "system": "スタミナ",
+    "skills": [
+      {
+        "name": "ランナー",
+        "points": 10,
+        "description": "ダッシュなどの徐々にスタミナを 消費する行動のスタミナ消費量が 減少する。"
+      },
+      {
+        "name": "鈍足",
+        "points": -10,
+        "description": "ダッシュなどの徐々にスタミナを 消費する行動のスタミナ消費量が 増加する。"
+      }
+    ]
+  },
+  {
+    "system": "体術",
+    "skills": [
+      {
+        "name": "体術+2",
+        "points": 15,
+        "description": "回避時やガード時などの スタミナ消費量が かなり軽減される。"
+      },
+      {
+        "name": "体術+1",
+        "points": 10,
+        "description": "回避時やガード時などの スタミナ消費量が軽減される。"
+      },
+      {
+        "name": "体術-1",
+        "points": -10,
+        "description": "回避時やガード時などの スタミナ消費量が増加する。"
+      },
+      {
+        "name": "体術-2",
+        "points": -15,
+        "description": "回避時やガード時などの スタミナ消費量が かなり増加する。"
+      }
+    ]
+  },
+  {
+    "system": "気力回復",
+    "skills": [
+      {
+        "name": "スタミナ急速回復",
+        "points": 10,
+        "description": "スタミナの回復速度が速くなる。"
+      },
+      {
+        "name": "スタミナ回復遅延",
+        "points": -10,
+        "description": "スタミナの回復速度が遅くなる。"
+      }
+    ]
+  },
+  {
+    "system": "走行継続",
+    "skills": [
+      {
+        "name": "キープラン",
+        "points": 10,
+        "description": "ダッシュによるスタミナ消費が 一定値でストップして、 ダッシュし続けられる。"
+      }
+    ]
+  },
+  {
+    "system": "回避性能",
+    "skills": [
+      {
+        "name": "回避性能+2",
+        "points": 15,
+        "description": "回避時の無敵時間が 長くなる。"
+      },
+      {
+        "name": "回避性能+1",
+        "points": 10,
+        "description": "回避時の無敵時間が 少し長くなる。"
+      },
+      {
+        "name": "回避性能DOWN",
+        "points": -10,
+        "description": "回避時の無敵時間が短くなる。"
+      }
+    ]
+  },
+  {
+    "system": "回避距離",
+    "skills": [
+      {
+        "name": "回避距離UP",
+        "points": 10,
+        "description": "回避時の移動距離が伸びる。"
+      }
+    ]
+  },
+  {
+    "system": "泡沫",
+    "skills": [
+      {
+        "name": "泡沫の舞",
+        "points": 10,
+        "description": "回避行動で自身に泡を纏い、 泡を纏った状態になると 回避の性能が上がる。"
+      }
+    ]
+  },
+  {
+    "system": "ガード性能",
+    "skills": [
+      {
+        "name": "ガード性能+2",
+        "points": 15,
+        "description": "ガード時に大幅に のけぞりにくくなる。"
+      },
+      {
+        "name": "ガード性能+1",
+        "points": 10,
+        "description": "ガード時に のけぞりにくくなる。"
+      },
+      {
+        "name": "ガード性能-1",
+        "points": -10,
+        "description": "ガード時に のけぞりやすくなる。"
+      }
+    ]
+  },
+  {
+    "system": "ガード強化",
+    "skills": [
+      {
+        "name": "ガード強化",
+        "points": 10,
+        "description": "通常はガードできない攻撃も、 ガードできるようになる。"
+      }
+    ]
+  },
+  {
+    "system": "KO",
+    "skills": [
+      {
+        "name": "KO術",
+        "points": 10,
+        "description": "モンスターを気絶状態に しやすくなる。"
+      }
+    ]
+  },
+  {
+    "system": "減気攻撃",
+    "skills": [
+      {
+        "name": "スタミナ奪取",
+        "points": 10,
+        "description": "特定の攻撃が持つ、モンスターを 疲れさせる効果が上がる。"
+      }
+    ]
+  },
+  {
+    "system": "笛",
+    "skills": [
+      {
+        "name": "笛吹き名人",
+        "points": 10,
+        "description": "笛系アイテムが壊れにくくなり、 狩猟笛の旋律効果の持続時間が 長くなる。"
+      }
+    ]
+  },
+  {
+    "system": "砲術",
+    "skills": [
+      {
+        "name": "砲術王",
+        "points": 15,
+        "description": "バリスタ、徹甲榴弾、榴弾ビン、 砲撃などの威力が上がり、 ヒートゲージが御しやすくなる。"
+      },
+      {
+        "name": "砲術師",
+        "points": 10,
+        "description": "バリスタ、徹甲榴弾、榴弾ビン、 砲撃などの威力が少し上がり、 ヒートゲージが御しやすくなる。"
+      }
+    ]
+  },
+  {
+    "system": "重撃",
+    "skills": [
+      {
+        "name": "破壊王",
+        "points": 10,
+        "description": "モンスターの部位を 破壊しやすくなる。"
+      }
+    ]
+  },
+  {
+    "system": "爆弾強化",
+    "skills": [
+      {
+        "name": "ボマー",
+        "points": 10,
+        "description": "爆弾系のダメージが上がる。 また、爆弾系の調合成功率が １００％になる。"
+      }
+    ]
+  },
+  {
+    "system": "本気",
+    "skills": [
+      {
+        "name": "力の解放+2",
+        "points": 15,
+        "description": "特定の条件を満たすと、一定時間 プレイヤーがかなり強化される。"
+      },
+      {
+        "name": "力の解放+1",
+        "points": 10,
+        "description": "特定の条件を満たすと、一定時間 プレイヤーが強化される。"
+      }
+    ]
+  },
+  {
+    "system": "闘魂",
+    "skills": [
+      {
+        "name": "挑戦者+2",
+        "points": 15,
+        "description": "同じエリア内の大型モンスターが 怒ると、攻撃力と会心率が かなりアップする。"
+      },
+      {
+        "name": "挑戦者+1",
+        "points": 10,
+        "description": "同じエリア内の大型モンスターが 怒ると、攻撃力と会心率が アップする。"
+      }
+    ]
+  },
+  {
+    "system": "無傷",
+    "skills": [
+      {
+        "name": "フルチャージ",
+        "points": 10,
+        "description": "体力が最大の時に攻撃力が アップする。"
+      }
+    ]
+  },
+  {
+    "system": "チャンス",
+    "skills": [
+      {
+        "name": "切り札",
+        "points": 10,
+        "description": "大型モンスターとの戦いで チャンスに狩技の威力が上がる。"
+      }
+    ]
+  },
+  {
+    "system": "龍気",
+    "skills": [
+      {
+        "name": "龍気活性",
+        "points": 10,
+        "description": "体力が２/３以下になると、 龍属性やられを発症し、 属性耐性と攻撃力が上がる。"
+      }
+    ]
+  },
+  {
+    "system": "底力",
+    "skills": [
+      {
+        "name": "火事場力+2",
+        "points": 15,
+        "description": "体力が最大値の４０％以下の時に 防御力と攻撃力が大きく上がる。"
+      },
+      {
+        "name": "火事場力+1",
+        "points": 10,
+        "description": "体力が最大値の４０％以下の時に 防御力が大きく上がる。"
+      },
+      {
+        "name": "心配性",
+        "points": -10,
+        "description": "体力が最大値の４０％以下の時に 発動する、防御力の強化効果が 弱まり攻撃力も下がる。"
+      }
+    ]
+  },
+  {
+    "system": "逆境",
+    "skills": [
+      {
+        "name": "不屈",
+        "points": 10,
+        "description": "戦闘不能になる度に、 攻撃力と防御力がアップする。"
+      }
+    ]
+  },
+  {
+    "system": "逆上",
+    "skills": [
+      {
+        "name": "逆恨み",
+        "points": 10,
+        "description": "体力ゲージに赤い部分がある間 攻撃力がアップする。"
+      }
+    ]
+  },
+  {
+    "system": "窮地",
+    "skills": [
+      {
+        "name": "死中に活",
+        "points": 10,
+        "description": "状態異常中は攻撃力が アップする。"
+      }
+    ]
+  },
+  {
+    "system": "根性",
+    "skills": [
+      {
+        "name": "根性",
+        "points": 10,
+        "description": "一定以上の体力が残っている場合 それを超えるダメージを受けても 力尽きずに踏みとどまる。"
+      }
+    ]
+  },
+  {
+    "system": "気配",
+    "skills": [
+      {
+        "name": "隠密",
+        "points": 10,
+        "description": "モンスターに狙われにくくなる。"
+      },
+      {
+        "name": "挑発",
+        "points": -10,
+        "description": "モンスターに狙われやすくなる。"
+      }
+    ]
+  },
+  {
+    "system": "采配",
+    "skills": [
+      {
+        "name": "オトモへの采配",
+        "points": 10,
+        "description": "オトモの攻撃力、防御力が アップする。"
+      }
+    ]
+  },
+  {
+    "system": "号令",
+    "skills": [
+      {
+        "name": "オトモへの号令",
+        "points": 10,
+        "description": "アクション≪かけごえ≫を行うと オトモが全回復し、撤退中の オトモも復帰。連続使用不可。"
+      }
+    ]
+  },
+  {
+    "system": "乗り",
+    "skills": [
+      {
+        "name": "乗り名人",
+        "points": 10,
+        "description": "モンスターに乗りやすく、 乗り状態で成功しやすくなる。"
+      },
+      {
+        "name": "乗り下手",
+        "points": -10,
+        "description": "モンスターに乗りにくく、 乗り状態で成功しにくくなる。"
+      }
+    ]
+  },
+  {
+    "system": "跳躍",
+    "skills": [
+      {
+        "name": "飛燕",
+        "points": 10,
+        "description": "ジャンプ攻撃が強化される。"
+      }
+    ]
+  },
+  {
+    "system": "無心",
+    "skills": [
+      {
+        "name": "明鏡止水",
+        "points": 10,
+        "description": "狩技ゲージ、ブレイヴゲージ、 レンキンゲージが 溜まりやすくなる。"
+      }
+    ]
+  },
+  {
+    "system": "我慢",
+    "skills": [
+      {
+        "name": "虎視眈々",
+        "points": 10,
+        "description": "モンスターからのダメージでも、 狩技ゲージ、ブレイヴゲージ レンキンゲージが溜まる。"
+      }
+    ]
+  },
+  {
+    "system": "ＳＰ延長",
+    "skills": [
+      {
+        "name": "ＳＰ時間延長",
+        "points": 10,
+        "description": "ＳＰ狩技で発動するＳＰ状態が、 一定時間延長される。"
+      }
+    ]
+  },
+  {
+    "system": "千里眼",
+    "skills": [
+      {
+        "name": "自動マーキング",
+        "points": 15,
+        "description": "大型モンスターが、 常にペイントされた状態で マップに表示される。"
+      },
+      {
+        "name": "探知",
+        "points": 10,
+        "description": "大型モンスターをペイント時に マップに表示される情報が 増える。"
+      }
+    ]
+  },
+  {
+    "system": "観察眼",
+    "skills": [
+      {
+        "name": "捕獲の見極め",
+        "points": 10,
+        "description": "大型モンスターの捕獲可能な タイミングが分かるようになる。"
+      }
+    ]
+  },
+  {
+    "system": "狩人",
+    "skills": [
+      {
+        "name": "ハンター生活",
+        "points": 10,
+        "description": "クエスト中の釣り、肉焼きが 上手になり、地図が無くても マップが常に表示される。"
+      }
+    ]
+  },
+  {
+    "system": "運搬",
+    "skills": [
+      {
+        "name": "運搬の達人",
+        "points": 10,
+        "description": "運搬時の移動速度が上がり、 ある程度の高所から飛び降りても 運搬物を落とさなくなる。"
+      }
+    ]
+  },
+  {
+    "system": "加護",
+    "skills": [
+      {
+        "name": "精霊の加護",
+        "points": 10,
+        "description": "プレイヤーが受けるダメージを 一定確率で減少させる。"
+      },
+      {
+        "name": "悪霊の加護",
+        "points": -10,
+        "description": "プレイヤーが受けるダメージを 一定確率で増加させる。"
+      }
+    ]
+  },
+  {
+    "system": "英雄の盾",
+    "skills": [
+      {
+        "name": "英雄の護り",
+        "points": 10,
+        "description": "小さなダメージを無効化できる。"
+      }
+    ]
+  },
+  {
+    "system": "回復量",
+    "skills": [
+      {
+        "name": "体力回復量UP",
+        "points": 10,
+        "description": "体力回復がおこなわれたときに 回復量がアップする。"
+      },
+      {
+        "name": "体力回復量DOWN",
+        "points": -10,
+        "description": "体力回復がおこなわれたときに 回復量がダウンする。"
+      }
+    ]
+  },
+  {
+    "system": "回復速度",
+    "skills": [
+      {
+        "name": "回復速度+2",
+        "points": 15,
+        "description": "ダメージを受けた際の 赤ゲージ部分の回復速度が 大幅にアップする。"
+      },
+      {
+        "name": "回復速度+1",
+        "points": 10,
+        "description": "ダメージを受けた際の 赤ゲージ部分の回復速度が アップする。"
+      },
+      {
+        "name": "回復速度-1",
+        "points": -10,
+        "description": "ダメージを受けた際の 赤ゲージ部分の回復速度が ダウンする。"
+      },
+      {
+        "name": "回復速度-2",
+        "points": -15,
+        "description": "ダメージを受けた際の 赤ゲージ部分の回復速度が 大幅にダウンする。"
+      }
+    ]
+  },
+  {
+    "system": "効果持続",
+    "skills": [
+      {
+        "name": "アイテム使用強化",
+        "points": 10,
+        "description": "一部のアイテムの効果時間が 長くなる。"
+      },
+      {
+        "name": "アイテム使用弱化",
+        "points": -10,
+        "description": "一部のアイテムの効果時間が 短くなる。"
+      }
+    ]
+  },
+  {
+    "system": "広域",
+    "skills": [
+      {
+        "name": "広域化+2",
+        "points": 15,
+        "description": "一部のアイテムの効果が 同じエリア内の仲間にも 作用する。"
+      },
+      {
+        "name": "広域化+1",
+        "points": 10,
+        "description": "一部のアイテムの効果が 同じエリア内の仲間にも ある程度作用する。"
+      }
+    ]
+  },
+  {
+    "system": "腹減り",
+    "skills": [
+      {
+        "name": "腹減り無効",
+        "points": 15,
+        "description": "スタミナゲージの最大値が 時間で減少しなくなる。"
+      },
+      {
+        "name": "腹減り半減",
+        "points": 10,
+        "description": "スタミナゲージの最大値が 時間で減少する速度が半減する。"
+      },
+      {
+        "name": "腹減り倍加【小】",
+        "points": -10,
+        "description": "スタミナゲージの最大値が 時間で減少する速度が加速する。"
+      },
+      {
+        "name": "腹減り倍加【大】",
+        "points": -15,
+        "description": "スタミナゲージの最大値が 時間で減少する速度が大幅に 加速する。"
+      }
+    ]
+  },
+  {
+    "system": "食いしん坊",
+    "skills": [
+      {
+        "name": "拾い食い",
+        "points": 15,
+        "description": "どんなアイテムを食べても スタミナゲージが増加する ことがある。"
+      },
+      {
+        "name": "まんぷく",
+        "points": 10,
+        "description": "スタミナゲージの最大値が 増加する肉系アイテムの効果を アップさせる。"
+      }
+    ]
+  },
+  {
+    "system": "食事",
+    "skills": [
+      {
+        "name": "早食い+2",
+        "points": 15,
+        "description": "肉やアイテムを食べる速度が 速くなる。"
+      },
+      {
+        "name": "早食い+1",
+        "points": 10,
+        "description": "肉を食べる速度が速くなる。"
+      },
+      {
+        "name": "スローライフ",
+        "points": -10,
+        "description": "肉を食べる速度が遅くなる。"
+      }
+    ]
+  },
+  {
+    "system": "節食",
+    "skills": [
+      {
+        "name": "満足感",
+        "points": 10,
+        "description": "食べたり飲んだりするアイテムが 一定の確率で、もう一度使える。"
+      }
+    ]
+  },
+  {
+    "system": "肉食",
+    "skills": [
+      {
+        "name": "お肉大好き",
+        "points": 10,
+        "description": "生肉が食べられるようになる。 生焼け肉やこんがり肉などで 少しの間、強走効果が付く。"
+      }
+    ]
+  },
+  {
+    "system": "茸食",
+    "skills": [
+      {
+        "name": "キノコ大好き",
+        "points": 10,
+        "description": "キノコが食べられるようになり 食べることで有効な効果を 得られるようになる。"
+      }
+    ]
+  },
+  {
+    "system": "野草知識",
+    "skills": [
+      {
+        "name": "薬草超強化",
+        "points": 15,
+        "description": "薬草を食べたときの回復力が 「薬草強化」よりも さらにアップする。"
+      },
+      {
+        "name": "薬草強化",
+        "points": 10,
+        "description": "薬草を食べたときの回復力が アップする。"
+      }
+    ]
+  },
+  {
+    "system": "調合成功率",
+    "skills": [
+      {
+        "name": "調合成功率+45%",
+        "points": 15,
+        "description": "調合の成功確率が ４５％アップする。"
+      },
+      {
+        "name": "調合成功率+20%",
+        "points": 10,
+        "description": "調合の成功確率が ２０％アップする。"
+      },
+      {
+        "name": "調合成功率-10%",
+        "points": -10,
+        "description": "調合の成功確率が １０％ダウンする。"
+      },
+      {
+        "name": "調合成功率-20%",
+        "points": -15,
+        "description": "調合の成功確率が ２０％ダウンする。"
+      }
+    ]
+  },
+  {
+    "system": "調合数",
+    "skills": [
+      {
+        "name": "最大数生産",
+        "points": 10,
+        "description": "ボウガンの弾など、調合結果の 数に変動がある場合、調合の 生産数が必ず最大になる。"
+      }
+    ]
+  },
+  {
+    "system": "高速設置",
+    "skills": [
+      {
+        "name": "罠師",
+        "points": 10,
+        "description": "罠アイテムを作る調合成功率が １００％になり、罠や大型の 爆弾を設置する速度が早くなる。"
+      }
+    ]
+  },
+  {
+    "system": "採取",
+    "skills": [
+      {
+        "name": "採取+2",
+        "points": 15,
+        "description": "アイテム採集ポイントでの 採集回数が高確率で多くなる。"
+      },
+      {
+        "name": "採取+1",
+        "points": 10,
+        "description": "アイテム採集ポイントでの 採集回数が多くなりやすい。"
+      },
+      {
+        "name": "採取-1",
+        "points": -10,
+        "description": "アイテム採集ポイントでの 採集回数が少なくなりやすい。"
+      }
+    ]
+  },
+  {
+    "system": "ハチミツ",
+    "skills": [
+      {
+        "name": "ハニーハンター",
+        "points": 10,
+        "description": "ハチミツやロイヤルハニーが 一度に２個採取できる。"
+      }
+    ]
+  },
+  {
+    "system": "護石王",
+    "skills": [
+      {
+        "name": "お守りハンター",
+        "points": 15,
+        "description": "お守りが一度に２個 採掘できる…かもしれない。"
+      },
+      {
+        "name": "お守り収集",
+        "points": 10,
+        "description": "お守りが一度に２個 採掘できる……かもしれない。"
+      }
+    ]
+  },
+  {
+    "system": "気まぐれ",
+    "skills": [
+      {
+        "name": "神の気まぐれ",
+        "points": 15,
+        "description": "ピッケル、虫あみ、ブーメラン、 笛系のアイテムが、かなり壊れ にくくなる。"
+      },
+      {
+        "name": "精霊の気まぐれ",
+        "points": 10,
+        "description": "ピッケル、虫あみ、ブーメラン、 笛系のアイテムが 壊れにくくなる。"
+      },
+      {
+        "name": "悪霊の気まぐれ",
+        "points": -10,
+        "description": "ピッケル、虫あみ、ブーメラン、 笛系のアイテムが 壊れやすくなる。"
+      },
+      {
+        "name": "悪魔の気まぐれ",
+        "points": -15,
+        "description": "ピッケル、虫あみ、ブーメラン、 笛系のアイテムが、かなり壊れ やすくなる。"
+      }
+    ]
+  },
+  {
+    "system": "運気",
+    "skills": [
+      {
+        "name": "激運",
+        "points": 20,
+        "description": "クエスト報酬でもらえる アイテムの数が最高確率で 多くなる。"
+      },
+      {
+        "name": "強運",
+        "points": 15,
+        "description": "クエスト報酬でもらえる アイテムの数が高確率で 多くなる。"
+      },
+      {
+        "name": "幸運",
+        "points": 10,
+        "description": "クエスト報酬でもらえる アイテムの数が多くなりやすい。"
+      },
+      {
+        "name": "不運",
+        "points": -10,
+        "description": "クエスト報酬でもらえる アイテムの数が 少なくなりやすい。"
+      },
+      {
+        "name": "災難",
+        "points": -15,
+        "description": "クエスト報酬でもらえる アイテムの数が高確率で 少なくなる。"
+      }
+    ]
+  },
+  {
+    "system": "剥ぎ取り",
+    "skills": [
+      {
+        "name": "剥ぎ取り名人",
+        "points": 15,
+        "description": "剥ぎ取り回数が１回増加し、 剥ぎ取り中は攻撃で のけぞらなくなる。"
+      },
+      {
+        "name": "剥ぎ取り鉄人",
+        "points": 10,
+        "description": "剥ぎ取り中に攻撃を受けても のけぞらなくなる。"
+      }
+    ]
+  },
+  {
+    "system": "捕獲",
+    "skills": [
+      {
+        "name": "捕獲名人",
+        "points": 15,
+        "description": "捕獲報酬でもらえる アイテムの数が 高確率で多くなる。"
+      },
+      {
+        "name": "捕獲達人",
+        "points": 10,
+        "description": "捕獲報酬でもらえる アイテムの数が 多くなりやすい。"
+      }
+    ]
+  },
+  {
+    "system": "ベルナ",
+    "skills": [
+      {
+        "name": "ベルナの心",
+        "points": 10,
+        "description": "「火耐性【小】」と 「腹減り半減」を 合わせた効果を持つ。"
+      }
+    ]
+  },
+  {
+    "system": "ココット",
+    "skills": [
+      {
+        "name": "ココットの心",
+        "points": 10,
+        "description": "「雷耐性【小】」と 「精霊の気まぐれ」を 合わせた効果を持つ。"
+      }
+    ]
+  },
+  {
+    "system": "ポッケ",
+    "skills": [
+      {
+        "name": "ポッケの心",
+        "points": 10,
+        "description": "「氷耐性【小】」と 「まんぷく」を 合わせた効果を持つ。"
+      }
+    ]
+  },
+  {
+    "system": "ユクモ",
+    "skills": [
+      {
+        "name": "ユクモの心",
+        "points": 10,
+        "description": "「水耐性【小】」と 「ハニーハンター」を 合わせた効果を持つ。"
+      }
+    ]
+  },
+  {
+    "system": "龍識船",
+    "skills": [
+      {
+        "name": "龍識船の心",
+        "points": 10,
+        "description": "「龍耐性【小】」と 「細菌研究家」を 合わせた効果を持つ。"
+      }
+    ]
+  },
+  {
+    "system": "飛行酒場",
+    "skills": [
+      {
+        "name": "飛行酒場の心",
+        "points": 10,
+        "description": "「KO術」と 「笛吹き名人」を 合わせた効果を持つ。"
+      }
+    ]
+  },
+  {
+    "system": "紅兜",
+    "skills": [
+      {
+        "name": "紅兜の魂",
+        "points": 10,
+        "description": "「逆恨み」と 「集中」を 合わせた効果を持つ。"
+      }
+    ]
+  },
+  {
+    "system": "大雪主",
+    "skills": [
+      {
+        "name": "大雪主の魂",
+        "points": 10,
+        "description": "「回避距離UP」と 「スタミナ急速回復」を 合わせた効果を持つ。"
+      }
+    ]
+  },
+  {
+    "system": "矛砕",
+    "skills": [
+      {
+        "name": "矛砕の魂",
+        "points": 10,
+        "description": "「業物」と「反動軽減+2」 「精霊の加護」を 合わせた効果を持つ。"
+      }
+    ]
+  },
+  {
+    "system": "岩穿",
+    "skills": [
+      {
+        "name": "岩穿の魂",
+        "points": 10,
+        "description": "「火事場力+2」と 「拾い食い」を 合わせた効果を持つ。"
+      }
+    ]
+  },
+  {
+    "system": "紫毒姫",
+    "skills": [
+      {
+        "name": "紫毒姫の魂",
+        "points": 10,
+        "description": "「状態異常攻撃+2」と 「広域化+2」を 合わせた効果を持つ。"
+      }
+    ]
+  },
+  {
+    "system": "宝纏",
+    "skills": [
+      {
+        "name": "宝纏の魂",
+        "points": 10,
+        "description": "「お守りハンター」と 「腹減り無効」を 合わせた効果を持つ。"
+      }
+    ]
+  },
+  {
+    "system": "白疾風",
+    "skills": [
+      {
+        "name": "白疾風の魂",
+        "points": 10,
+        "description": "「回避性能+2」と 「見切り+3」を 合わせた効果を持つ。"
+      }
+    ]
+  },
+  {
+    "system": "隻眼",
+    "skills": [
+      {
+        "name": "隻眼の魂",
+        "points": 10,
+        "description": "「気絶無効」と 「挑戦者+2」を 合わせた効果を持つ。"
+      }
+    ]
+  },
+  {
+    "system": "黒炎王",
+    "skills": [
+      {
+        "name": "黒炎王の魂",
+        "points": 10,
+        "description": "「風圧【大】無効」と 「攻撃力UP【大】」を 合わせた効果を持つ。"
+      }
+    ]
+  },
+  {
+    "system": "金雷公",
+    "skills": [
+      {
+        "name": "金雷公の魂",
+        "points": 10,
+        "description": "「力の解放+2」と 「体術+2」を 合わせた効果を持つ。"
+      }
+    ]
+  },
+  {
+    "system": "荒鉤爪",
+    "skills": [
+      {
+        "name": "荒鉤爪の魂",
+        "points": 10,
+        "description": "「早食い+2」と 「高級耳栓」を 合わせた効果を持つ。"
+      }
+    ]
+  },
+  {
+    "system": "燼滅刃",
+    "skills": [
+      {
+        "name": "燼滅刃の魂",
+        "points": 10,
+        "description": "「斬れ味レベル+2」と「弾導 強化」、「砥石使用高速化」を 合わせた効果を持つ。"
+      }
+    ]
+  },
+  {
+    "system": "朧隠",
+    "skills": [
+      {
+        "name": "朧隠の魂",
+        "points": 10,
+        "description": "「高級耳栓」と「装填速度+3」 「心剣一体」を 合わせた効果を持つ。"
+      }
+    ]
+  },
+  {
+    "system": "鎧裂",
+    "skills": [
+      {
+        "name": "鎧裂の魂",
+        "points": 10,
+        "description": "「ガード性能+2」と 「納刀術」を 合わせた効果を持つ。"
+      }
+    ]
+  },
+  {
+    "system": "天眼",
+    "skills": [
+      {
+        "name": "天眼の魂",
+        "points": 10,
+        "description": "「見切り+3」と 「挑戦者+1」を 合わせた効果を持つ。"
+      }
+    ]
+  },
+  {
+    "system": "青電主",
+    "skills": [
+      {
+        "name": "青電主の魂",
+        "points": 10,
+        "description": "「超会心」と「連発数+1」 「斬れ味レベル+1」を 合わせた効果を持つ。"
+      }
+    ]
+  },
+  {
+    "system": "銀嶺",
+    "skills": [
+      {
+        "name": "銀嶺の魂",
+        "points": 10,
+        "description": "「ランナー」と「鈍器使い」 「通常弾・連射矢UP」を 合わせた効果を持つ。"
+      }
+    ]
+  },
+  {
+    "system": "鏖魔",
+    "skills": [
+      {
+        "name": "鏖魔の魂",
+        "points": 10,
+        "description": "「攻撃力UP【大】」と 「回避性能+2」を 合わせた効果を持つ。"
+      }
+    ]
+  },
+  {
+    "system": "真・紅兜",
+    "skills": [
+      {
+        "name": "真・紅兜の魂",
+        "points": 10,
+        "description": "「逆恨み」と「集中」 「ランナー」を 合わせた効果を持つ。"
+      }
+    ]
+  },
+  {
+    "system": "真・大雪主",
+    "skills": [
+      {
+        "name": "真・大雪主の魂",
+        "points": 10,
+        "description": "「回避距離UP」と「乗り名人」 「スタミナ急速回復」を 合わせた効果を持つ。"
+      }
+    ]
+  },
+  {
+    "system": "真・矛砕",
+    "skills": [
+      {
+        "name": "真・矛砕の魂",
+        "points": 10,
+        "description": "「業物」と「反動軽減+2」 「精霊の加護」と「体術+1」を 合わせた効果を持つ。"
+      }
+    ]
+  },
+  {
+    "system": "真・岩穿",
+    "skills": [
+      {
+        "name": "真・岩穿の魂",
+        "points": 10,
+        "description": "「火事場力+2」と「拾い食い」 「砲術王」を 合わせた効果を持つ。"
+      }
+    ]
+  },
+  {
+    "system": "真・紫毒姫",
+    "skills": [
+      {
+        "name": "真・紫毒姫の魂",
+        "points": 10,
+        "description": "「状態異常攻撃+2」と 「広域化+2」「薬草超強化」を 合わせた効果を持つ。"
+      }
+    ]
+  },
+  {
+    "system": "真・宝纏",
+    "skills": [
+      {
+        "name": "真・宝纏の魂",
+        "points": 10,
+        "description": "「お守りハンター」と 「英雄の護り」「腹減り無効」を 合わせた効果を持つ。"
+      }
+    ]
+  },
+  {
+    "system": "真・白疾風",
+    "skills": [
+      {
+        "name": "真・白疾風の魂",
+        "points": 10,
+        "description": "「回避性能+2」と「見切り+3」 「隠密」を 合わせた効果を持つ。"
+      }
+    ]
+  },
+  {
+    "system": "真・隻眼",
+    "skills": [
+      {
+        "name": "真・隻眼の魂",
+        "points": 10,
+        "description": "「気絶無効」と「挑戦者+2」 「不屈」を 合わせた効果を持つ。"
+      }
+    ]
+  },
+  {
+    "system": "真・黒炎王",
+    "skills": [
+      {
+        "name": "真・黒炎王の魂",
+        "points": 10,
+        "description": "「風圧【大】無効」と 「攻撃力UP【大】」そして 「火事場力+1」の効果を持つ。"
+      }
+    ]
+  },
+  {
+    "system": "真・金雷公",
+    "skills": [
+      {
+        "name": "真・金雷公の魂",
+        "points": 10,
+        "description": "「力の解放+2」と「体術+2」 「集中」を 合わせた効果を持つ。"
+      }
+    ]
+  },
+  {
+    "system": "真・荒鉤爪",
+    "skills": [
+      {
+        "name": "真・荒鉤爪の魂",
+        "points": 10,
+        "description": "「早食い+2」と「高級耳栓」 「ＳＰ時間延長」を 合わせた効果を持つ。"
+      }
+    ]
+  },
+  {
+    "system": "真・燼滅刃",
+    "skills": [
+      {
+        "name": "真・燼滅刃の魂",
+        "points": 10,
+        "description": "「斬れ味レベル+2」と「ボマー」 「弾導強化」と「砥石使用高速化」 を合わせた効果を持つ。"
+      }
+    ]
+  },
+  {
+    "system": "真・朧隠",
+    "skills": [
+      {
+        "name": "真・朧隠の魂",
+        "points": 10,
+        "description": "「高級耳栓」と「装填速度+3」 「心剣一体」と「罠師」を 合わせた効果を持つ。"
+      }
+    ]
+  },
+  {
+    "system": "真・鎧裂",
+    "skills": [
+      {
+        "name": "真・鎧裂の魂",
+        "points": 10,
+        "description": "「ガード性能+2」と「納刀術」 「刃鱗磨き」を 合わせた効果を持つ。"
+      }
+    ]
+  },
+  {
+    "system": "真・天眼",
+    "skills": [
+      {
+        "name": "真・天眼の魂",
+        "points": 10,
+        "description": "「見切り+3」と 「挑戦者+2」を 合わせた効果を持つ。"
+      }
+    ]
+  },
+  {
+    "system": "真・青電主",
+    "skills": [
+      {
+        "name": "真・青電主の魂",
+        "points": 10,
+        "description": "「超会心」と「連発数+1」 「斬れ味レベル+1」そして 「虎視眈々」の効果を持つ。"
+      }
+    ]
+  },
+  {
+    "system": "真・銀嶺",
+    "skills": [
+      {
+        "name": "真・銀嶺の魂",
+        "points": 10,
+        "description": "「ランナー」と「鈍器使い」 「通常弾・連射矢UP」そして 「攻撃力UP【中】」の効果。"
+      }
+    ]
+  },
+  {
+    "system": "真・鏖魔",
+    "skills": [
+      {
+        "name": "真・鏖魔の魂",
+        "points": 10,
+        "description": "「攻撃力UP【大】」 「回避性能+2」そして 「明鏡止水」の効果を持つ。"
+      }
+    ]
+  },
+  {
+    "system": "北辰納豆流",
+    "skills": [
+      {
+        "name": "ネバネバ剣法",
+        "points": 10,
+        "description": "「不屈」と「ランナー」 「スタミナ奪取」を 合わせた効果を持つ。"
+      }
+    ]
+  },
+  {
+    "system": "斬術",
+    "skills": [
+      {
+        "name": "心剣一体",
+        "points": 10,
+        "description": "「心眼」と 「業物」を 合わせた効果を持つ。"
+      }
+    ]
+  },
+  {
+    "system": "食欲",
+    "skills": [
+      {
+        "name": "グルメ",
+        "points": 10,
+        "description": "「早食い+2」と「お肉大好き」 「キノコ大好き」を 合わせた効果を持つ。"
+      }
+    ]
+  },
+  {
+    "system": "職工",
+    "skills": [
+      {
+        "name": "トラップマスター",
+        "points": 10,
+        "description": "「ボマー」と 「罠師」を 合わせた効果を持つ。"
+      }
+    ]
+  },
+  {
+    "system": "剛腕",
+    "skills": [
+      {
+        "name": "痛打",
+        "points": 10,
+        "description": "「スタミナ奪取」と 「KO術」を 合わせた効果を持つ。"
+      }
+    ]
+  },
+  {
+    "system": "祈願",
+    "skills": [
+      {
+        "name": "祝福",
+        "points": 10,
+        "description": "「体力回復量UP」と 「精霊の加護」を 合わせた効果を持つ。"
+      }
+    ]
+  },
+  {
+    "system": "裏稼業",
+    "skills": [
+      {
+        "name": "暗躍",
+        "points": 10,
+        "description": "「装填数UP」と「調合 成功率+20%」、「隠密」を 合わせた効果を持つ。"
+      }
+    ]
+  },
+  {
+    "system": "刀匠",
+    "skills": [
+      {
+        "name": "真打",
+        "points": 10,
+        "description": "「斬れ味レベル+1」と 「攻撃力UP【大】」を 合わせた効果を持つ。"
+      }
+    ]
+  },
+  {
+    "system": "射手",
+    "skills": [
+      {
+        "name": "剛弾",
+        "points": 10,
+        "description": "「通常弾・連射矢UP」と 「貫通弾・貫通矢UP」そして 「散弾・拡散矢UP」の効果。"
+      }
+    ]
+  },
+  {
+    "system": "状態耐性",
+    "skills": [
+      {
+        "name": "護法",
+        "points": 10,
+        "description": "「毒耐性」と「麻痺無効」 「睡眠無効」と「気絶無効」を 合わせた効果を持つ。"
+      }
+    ]
+  },
+  {
+    "system": "怒",
+    "skills": [
+      {
+        "name": "逆鱗",
+        "points": 10,
+        "description": "「火事場力+2」と 「根性」を 合わせた効果を持つ。"
+      }
+    ]
+  },
+  {
+    "system": "回避術",
+    "skills": [
+      {
+        "name": "軽業師",
+        "points": 10,
+        "description": "「体術+1」と 「回避性能+1」を 合わせた効果を持つ。"
+      }
+    ]
+  },
+  {
+    "system": "居合",
+    "skills": [
+      {
+        "name": "居合術【力】",
+        "points": 10,
+        "description": "「抜刀術【力】」と 「納刀術」を 合わせた効果を持つ。"
+      }
+    ]
+  },
+  {
+    "system": "頑強",
+    "skills": [
+      {
+        "name": "鉄壁",
+        "points": 10,
+        "description": "「防御力UP【中】」と 「鉄面皮」を 合わせた効果を持つ。"
+      }
+    ]
+  },
+  {
+    "system": "剛撃",
+    "skills": [
+      {
+        "name": "無慈悲",
+        "points": 10,
+        "description": "「見切り+2」と 「弱点特効」を 合わせた効果を持つ。"
+      }
+    ]
+  },
+  {
+    "system": "盾持",
+    "skills": [
+      {
+        "name": "盾使い",
+        "points": 10,
+        "description": "「ガード強化」と 「スタミナ急速回復」を 合わせた効果を持つ。"
+      }
+    ]
+  },
+  {
+    "system": "潔癖",
+    "skills": [
+      {
+        "name": "舞闘家",
+        "points": 10,
+        "description": "「フルチャージ」と 「回避距離UP」を 合わせた効果を持つ。"
+      }
+    ]
+  },
+  {
+    "system": "増幅",
+    "skills": [
+      {
+        "name": "属物強化",
+        "points": 10,
+        "description": "「属性攻撃強化」と 「アイテム使用強化」を 合わせた効果を持つ。"
+      }
+    ]
+  },
+  {
+    "system": "護石収集",
+    "skills": [
+      {
+        "name": "お守りマニア",
+        "points": 10,
+        "description": "「お守りハンター」と 「採取+1」を 合わせた効果を持つ。"
+      }
+    ]
+  },
+  {
+    "system": "強欲",
+    "skills": [
+      {
+        "name": "増収",
+        "points": 10,
+        "description": "「強運」と 「捕獲達人」を 合わせた効果を持つ。"
+      }
+    ]
+  },
+  {
+    "system": "対鋼龍",
+    "skills": [
+      {
+        "name": "霞皮の護り",
+        "points": 10,
+        "description": "「北風の狩人」 「風圧【大】無効」そして 「だるま無効」の効果を持つ。"
+      }
+    ]
+  },
+  {
+    "system": "対霞龍",
+    "skills": [
+      {
+        "name": "炎鱗の護り",
+        "points": 10,
+        "description": "「毒耐性」と「盗み無効」 「自動マーキング」を 合わせた効果を持つ。"
+      }
+    ]
+  },
+  {
+    "system": "対炎龍",
+    "skills": [
+      {
+        "name": "鋼殻の護り",
+        "points": 10,
+        "description": "「南風の狩人」 「火耐性【大】」そして 「細菌研究家」の効果を持つ。"
+      }
+    ]
+  },
+  {
+    "system": "胴系統倍加",
+    "skills": []
+  },
+  {
+    "system": "秘術",
+    "skills": [
+      {
+        "name": "スキル加点+2",
+        "points": 10,
+        "description": "装備しているスキルポイントの 合計値に+2される。"
+      }
+    ]
+  },
+  {
+    "system": "護石強化",
+    "skills": [
+      {
+        "name": "護石系統倍加",
+        "points": 10,
+        "description": "装備している護石の スキルポイントが倍になる。"
+      }
+    ]
+  }
+]

@@ -1,0 +1,1150 @@
+[
+  {
+    "name": "水狐のピアス",
+    "part": "head",
+    "type": "blade",
+    "gender": "both",
+    "rare": 0,
+    "series_id": "500b7",
+    "defense": {
+      "min": 30,
+      "max": 66
+    },
+    "resist": {
+      "fire": 0,
+      "water": 0,
+      "thunder": 0,
+      "ice": 0,
+      "dragon": 0
+    },
+    "slots": 1,
+    "skills": {
+      "水属性攻撃": 10
+    },
+    "torso_up": false
+  },
+  {
+    "name": "水狐のピアス",
+    "part": "head",
+    "type": "gun",
+    "gender": "both",
+    "rare": 0,
+    "series_id": "500b7",
+    "defense": {
+      "min": 30,
+      "max": 66
+    },
+    "resist": {
+      "fire": 0,
+      "water": 0,
+      "thunder": 0,
+      "ice": 0,
+      "dragon": 0
+    },
+    "slots": 1,
+    "skills": {
+      "水属性攻撃": 10
+    },
+    "torso_up": false
+  },
+  {
+    "name": "ココット・アルベロ",
+    "part": "head",
+    "type": "blade",
+    "gender": "both",
+    "rare": 0,
+    "series_id": "50d6e",
+    "defense": {
+      "min": 54,
+      "max": 78
+    },
+    "resist": {
+      "fire": 0,
+      "water": 0,
+      "thunder": 0,
+      "ice": 0,
+      "dragon": 0
+    },
+    "slots": 0,
+    "skills": {
+      "砲術": 15
+    },
+    "torso_up": false
+  },
+  {
+    "name": "ココット・アルベロ",
+    "part": "head",
+    "type": "gun",
+    "gender": "both",
+    "rare": 0,
+    "series_id": "50d6e",
+    "defense": {
+      "min": 54,
+      "max": 78
+    },
+    "resist": {
+      "fire": 0,
+      "water": 0,
+      "thunder": 0,
+      "ice": 0,
+      "dragon": 0
+    },
+    "slots": 0,
+    "skills": {
+      "砲術": 15
+    },
+    "torso_up": false
+  },
+  {
+    "name": "増弾のピアス",
+    "part": "head",
+    "type": "blade",
+    "gender": "both",
+    "rare": 0,
+    "series_id": "53304",
+    "defense": {
+      "min": 20,
+      "max": 56
+    },
+    "resist": {
+      "fire": 0,
+      "water": 0,
+      "thunder": 0,
+      "ice": 0,
+      "dragon": 0
+    },
+    "slots": 0,
+    "skills": {
+      "装填数": 10
+    },
+    "torso_up": false
+  },
+  {
+    "name": "増弾のピアス",
+    "part": "head",
+    "type": "gun",
+    "gender": "both",
+    "rare": 0,
+    "series_id": "53304",
+    "defense": {
+      "min": 20,
+      "max": 56
+    },
+    "resist": {
+      "fire": 0,
+      "water": 0,
+      "thunder": 0,
+      "ice": 0,
+      "dragon": 0
+    },
+    "slots": 0,
+    "skills": {
+      "装填数": 10
+    },
+    "torso_up": false
+  },
+  {
+    "name": "知略の眼鏡",
+    "part": "head",
+    "type": "blade",
+    "gender": "both",
+    "rare": 0,
+    "series_id": "53638",
+    "defense": {
+      "min": 23,
+      "max": 61
+    },
+    "resist": {
+      "fire": 0,
+      "water": 0,
+      "thunder": 0,
+      "ice": 0,
+      "dragon": 6
+    },
+    "slots": 0,
+    "skills": {
+      "調合数": 8
+    },
+    "torso_up": false
+  },
+  {
+    "name": "知略の眼鏡",
+    "part": "head",
+    "type": "gun",
+    "gender": "both",
+    "rare": 0,
+    "series_id": "53638",
+    "defense": {
+      "min": 23,
+      "max": 61
+    },
+    "resist": {
+      "fire": 0,
+      "water": 0,
+      "thunder": 0,
+      "ice": 0,
+      "dragon": 6
+    },
+    "slots": 0,
+    "skills": {
+      "調合数": 8
+    },
+    "torso_up": false
+  },
+  {
+    "name": "アイルーヘアバンド",
+    "part": "head",
+    "type": "blade",
+    "gender": "both",
+    "rare": 0,
+    "series_id": "5376b",
+    "defense": {
+      "min": 30,
+      "max": 66
+    },
+    "resist": {
+      "fire": 3,
+      "water": 3,
+      "thunder": 3,
+      "ice": 3,
+      "dragon": 3
+    },
+    "slots": 0,
+    "skills": {},
+    "torso_up": true
+  },
+  {
+    "name": "アイルーヘアバンド",
+    "part": "head",
+    "type": "gun",
+    "gender": "both",
+    "rare": 0,
+    "series_id": "5376b",
+    "defense": {
+      "min": 30,
+      "max": 66
+    },
+    "resist": {
+      "fire": 3,
+      "water": 3,
+      "thunder": 3,
+      "ice": 3,
+      "dragon": 3
+    },
+    "slots": 0,
+    "skills": {},
+    "torso_up": true
+  },
+  {
+    "name": "雷電のピアス",
+    "part": "head",
+    "type": "blade",
+    "gender": "both",
+    "rare": 0,
+    "series_id": "53ade",
+    "defense": {
+      "min": 30,
+      "max": 66
+    },
+    "resist": {
+      "fire": 0,
+      "water": 0,
+      "thunder": 0,
+      "ice": 0,
+      "dragon": 0
+    },
+    "slots": 1,
+    "skills": {
+      "雷属性攻撃": 10
+    },
+    "torso_up": false
+  },
+  {
+    "name": "雷電のピアス",
+    "part": "head",
+    "type": "gun",
+    "gender": "both",
+    "rare": 0,
+    "series_id": "53ade",
+    "defense": {
+      "min": 30,
+      "max": 66
+    },
+    "resist": {
+      "fire": 0,
+      "water": 0,
+      "thunder": 0,
+      "ice": 0,
+      "dragon": 0
+    },
+    "slots": 1,
+    "skills": {
+      "雷属性攻撃": 10
+    },
+    "torso_up": false
+  },
+  {
+    "name": "団長の腕輪Ｘ",
+    "part": "arm",
+    "type": "blade",
+    "gender": "both",
+    "rare": 0,
+    "series_id": "54604",
+    "defense": {
+      "min": 48,
+      "max": 72
+    },
+    "resist": {
+      "fire": 2,
+      "water": 2,
+      "thunder": 2,
+      "ice": 2,
+      "dragon": 2
+    },
+    "slots": 0,
+    "skills": {
+      "加護": 10
+    },
+    "torso_up": false
+  },
+  {
+    "name": "団長の腕輪Ｘ",
+    "part": "arm",
+    "type": "gun",
+    "gender": "both",
+    "rare": 0,
+    "series_id": "54604",
+    "defense": {
+      "min": 48,
+      "max": 72
+    },
+    "resist": {
+      "fire": 2,
+      "water": 2,
+      "thunder": 2,
+      "ice": 2,
+      "dragon": 2
+    },
+    "slots": 0,
+    "skills": {
+      "加護": 10
+    },
+    "torso_up": false
+  },
+  {
+    "name": "鶴寿の羽飾り",
+    "part": "head",
+    "type": "blade",
+    "gender": "both",
+    "rare": 0,
+    "series_id": "54a89",
+    "defense": {
+      "min": 20,
+      "max": 56
+    },
+    "resist": {
+      "fire": 0,
+      "water": 0,
+      "thunder": 0,
+      "ice": 0,
+      "dragon": 0
+    },
+    "slots": 0,
+    "skills": {
+      "体力": 15
+    },
+    "torso_up": false
+  },
+  {
+    "name": "鶴寿の羽飾り",
+    "part": "head",
+    "type": "gun",
+    "gender": "both",
+    "rare": 0,
+    "series_id": "54a89",
+    "defense": {
+      "min": 20,
+      "max": 56
+    },
+    "resist": {
+      "fire": 0,
+      "water": 0,
+      "thunder": 0,
+      "ice": 0,
+      "dragon": 0
+    },
+    "slots": 0,
+    "skills": {
+      "体力": 15
+    },
+    "torso_up": false
+  },
+  {
+    "name": "巨氷のピアス",
+    "part": "head",
+    "type": "blade",
+    "gender": "both",
+    "rare": 0,
+    "series_id": "5603d",
+    "defense": {
+      "min": 30,
+      "max": 66
+    },
+    "resist": {
+      "fire": 0,
+      "water": 0,
+      "thunder": 0,
+      "ice": 0,
+      "dragon": 0
+    },
+    "slots": 1,
+    "skills": {
+      "氷属性攻撃": 10
+    },
+    "torso_up": false
+  },
+  {
+    "name": "巨氷のピアス",
+    "part": "head",
+    "type": "gun",
+    "gender": "both",
+    "rare": 0,
+    "series_id": "5603d",
+    "defense": {
+      "min": 30,
+      "max": 66
+    },
+    "resist": {
+      "fire": 0,
+      "water": 0,
+      "thunder": 0,
+      "ice": 0,
+      "dragon": 0
+    },
+    "slots": 1,
+    "skills": {
+      "氷属性攻撃": 10
+    },
+    "torso_up": false
+  },
+  {
+    "name": "ベルナ・フィオーレ",
+    "part": "head",
+    "type": "blade",
+    "gender": "both",
+    "rare": 0,
+    "series_id": "566d8",
+    "defense": {
+      "min": 54,
+      "max": 78
+    },
+    "resist": {
+      "fire": 0,
+      "water": 0,
+      "thunder": 0,
+      "ice": 0,
+      "dragon": 0
+    },
+    "slots": 0,
+    "skills": {
+      "広域": 15
+    },
+    "torso_up": false
+  },
+  {
+    "name": "ベルナ・フィオーレ",
+    "part": "head",
+    "type": "gun",
+    "gender": "both",
+    "rare": 0,
+    "series_id": "566d8",
+    "defense": {
+      "min": 54,
+      "max": 78
+    },
+    "resist": {
+      "fire": 0,
+      "water": 0,
+      "thunder": 0,
+      "ice": 0,
+      "dragon": 0
+    },
+    "slots": 0,
+    "skills": {
+      "広域": 15
+    },
+    "torso_up": false
+  },
+  {
+    "name": "団長の腕輪",
+    "part": "arm",
+    "type": "blade",
+    "gender": "both",
+    "rare": 0,
+    "series_id": "57e67",
+    "defense": {
+      "min": 30,
+      "max": 66
+    },
+    "resist": {
+      "fire": 2,
+      "water": 2,
+      "thunder": 2,
+      "ice": 2,
+      "dragon": 2
+    },
+    "slots": 0,
+    "skills": {
+      "加護": 6
+    },
+    "torso_up": false
+  },
+  {
+    "name": "団長の腕輪",
+    "part": "arm",
+    "type": "gun",
+    "gender": "both",
+    "rare": 0,
+    "series_id": "57e67",
+    "defense": {
+      "min": 30,
+      "max": 66
+    },
+    "resist": {
+      "fire": 2,
+      "water": 2,
+      "thunder": 2,
+      "ice": 2,
+      "dragon": 2
+    },
+    "slots": 0,
+    "skills": {
+      "加護": 6
+    },
+    "torso_up": false
+  },
+  {
+    "name": "シャドウアイ",
+    "part": "head",
+    "type": "blade",
+    "gender": "both",
+    "rare": 0,
+    "series_id": "57e77",
+    "defense": {
+      "min": 24,
+      "max": 62
+    },
+    "resist": {
+      "fire": 4,
+      "water": 0,
+      "thunder": 2,
+      "ice": 4,
+      "dragon": 0
+    },
+    "slots": 2,
+    "skills": {
+      "気絶": 8
+    },
+    "torso_up": false
+  },
+  {
+    "name": "シャドウアイ",
+    "part": "head",
+    "type": "gun",
+    "gender": "both",
+    "rare": 0,
+    "series_id": "57e77",
+    "defense": {
+      "min": 24,
+      "max": 62
+    },
+    "resist": {
+      "fire": 4,
+      "water": 0,
+      "thunder": 2,
+      "ice": 4,
+      "dragon": 0
+    },
+    "slots": 2,
+    "skills": {
+      "気絶": 8
+    },
+    "torso_up": false
+  },
+  {
+    "name": "龍彗のピアス",
+    "part": "head",
+    "type": "blade",
+    "gender": "both",
+    "rare": 0,
+    "series_id": "58477",
+    "defense": {
+      "min": 30,
+      "max": 66
+    },
+    "resist": {
+      "fire": 0,
+      "water": 0,
+      "thunder": 0,
+      "ice": 0,
+      "dragon": 0
+    },
+    "slots": 1,
+    "skills": {
+      "龍属性攻撃": 10
+    },
+    "torso_up": false
+  },
+  {
+    "name": "龍彗のピアス",
+    "part": "head",
+    "type": "gun",
+    "gender": "both",
+    "rare": 0,
+    "series_id": "58477",
+    "defense": {
+      "min": 30,
+      "max": 66
+    },
+    "resist": {
+      "fire": 0,
+      "water": 0,
+      "thunder": 0,
+      "ice": 0,
+      "dragon": 0
+    },
+    "slots": 1,
+    "skills": {
+      "龍属性攻撃": 10
+    },
+    "torso_up": false
+  },
+  {
+    "name": "ポッケ・ネーヴェ",
+    "part": "head",
+    "type": "blade",
+    "gender": "both",
+    "rare": 0,
+    "series_id": "588d3",
+    "defense": {
+      "min": 54,
+      "max": 78
+    },
+    "resist": {
+      "fire": 0,
+      "water": 0,
+      "thunder": 0,
+      "ice": 0,
+      "dragon": 0
+    },
+    "slots": 0,
+    "skills": {
+      "寒冷適応": 10
+    },
+    "torso_up": false
+  },
+  {
+    "name": "ポッケ・ネーヴェ",
+    "part": "head",
+    "type": "gun",
+    "gender": "both",
+    "rare": 0,
+    "series_id": "588d3",
+    "defense": {
+      "min": 54,
+      "max": 78
+    },
+    "resist": {
+      "fire": 0,
+      "water": 0,
+      "thunder": 0,
+      "ice": 0,
+      "dragon": 0
+    },
+    "slots": 0,
+    "skills": {
+      "寒冷適応": 10
+    },
+    "torso_up": false
+  },
+  {
+    "name": "竜王の隻眼Ｘ",
+    "part": "head",
+    "type": "blade",
+    "gender": "both",
+    "rare": 0,
+    "series_id": "59648",
+    "defense": {
+      "min": 48,
+      "max": 72
+    },
+    "resist": {
+      "fire": 2,
+      "water": 2,
+      "thunder": 2,
+      "ice": 2,
+      "dragon": 2
+    },
+    "slots": 0,
+    "skills": {
+      "炎熱適応": 10
+    },
+    "torso_up": false
+  },
+  {
+    "name": "竜王の隻眼Ｘ",
+    "part": "head",
+    "type": "gun",
+    "gender": "both",
+    "rare": 0,
+    "series_id": "59648",
+    "defense": {
+      "min": 48,
+      "max": 72
+    },
+    "resist": {
+      "fire": 2,
+      "water": 2,
+      "thunder": 2,
+      "ice": 2,
+      "dragon": 2
+    },
+    "slots": 0,
+    "skills": {
+      "炎熱適応": 10
+    },
+    "torso_up": false
+  },
+  {
+    "name": "隼刃の羽飾り",
+    "part": "head",
+    "type": "blade",
+    "gender": "both",
+    "rare": 0,
+    "series_id": "59a7e",
+    "defense": {
+      "min": 20,
+      "max": 56
+    },
+    "resist": {
+      "fire": 0,
+      "water": 0,
+      "thunder": 0,
+      "ice": 0,
+      "dragon": 0
+    },
+    "slots": 0,
+    "skills": {
+      "達人": 15
+    },
+    "torso_up": false
+  },
+  {
+    "name": "隼刃の羽飾り",
+    "part": "head",
+    "type": "gun",
+    "gender": "both",
+    "rare": 0,
+    "series_id": "59a7e",
+    "defense": {
+      "min": 20,
+      "max": 56
+    },
+    "resist": {
+      "fire": 0,
+      "water": 0,
+      "thunder": 0,
+      "ice": 0,
+      "dragon": 0
+    },
+    "slots": 0,
+    "skills": {
+      "達人": 15
+    },
+    "torso_up": false
+  },
+  {
+    "name": "切望のピアス",
+    "part": "head",
+    "type": "blade",
+    "gender": "both",
+    "rare": 0,
+    "series_id": "59d76",
+    "defense": {
+      "min": 58,
+      "max": 82
+    },
+    "resist": {
+      "fire": 0,
+      "water": 0,
+      "thunder": 0,
+      "ice": 0,
+      "dragon": 0
+    },
+    "slots": 3,
+    "skills": {
+      "運気": 11
+    },
+    "torso_up": false
+  },
+  {
+    "name": "切望のピアス",
+    "part": "head",
+    "type": "gun",
+    "gender": "both",
+    "rare": 0,
+    "series_id": "59d76",
+    "defense": {
+      "min": 58,
+      "max": 82
+    },
+    "resist": {
+      "fire": 0,
+      "water": 0,
+      "thunder": 0,
+      "ice": 0,
+      "dragon": 0
+    },
+    "slots": 3,
+    "skills": {
+      "運気": 11
+    },
+    "torso_up": false
+  },
+  {
+    "name": "鷹見の羽飾り",
+    "part": "head",
+    "type": "blade",
+    "gender": "both",
+    "rare": 0,
+    "series_id": "5aa4a",
+    "defense": {
+      "min": 20,
+      "max": 56
+    },
+    "resist": {
+      "fire": 0,
+      "water": 0,
+      "thunder": 0,
+      "ice": 0,
+      "dragon": 0
+    },
+    "slots": 0,
+    "skills": {
+      "千里眼": 15
+    },
+    "torso_up": false
+  },
+  {
+    "name": "鷹見の羽飾り",
+    "part": "head",
+    "type": "gun",
+    "gender": "both",
+    "rare": 0,
+    "series_id": "5aa4a",
+    "defense": {
+      "min": 20,
+      "max": 56
+    },
+    "resist": {
+      "fire": 0,
+      "water": 0,
+      "thunder": 0,
+      "ice": 0,
+      "dragon": 0
+    },
+    "slots": 0,
+    "skills": {
+      "千里眼": 15
+    },
+    "torso_up": false
+  },
+  {
+    "name": "虚心のピアス",
+    "part": "head",
+    "type": "blade",
+    "gender": "both",
+    "rare": 0,
+    "series_id": "5ae4e",
+    "defense": {
+      "min": 53,
+      "max": 77
+    },
+    "resist": {
+      "fire": 0,
+      "water": 0,
+      "thunder": 0,
+      "ice": 0,
+      "dragon": 0
+    },
+    "slots": 0,
+    "skills": {
+      "無心": 10
+    },
+    "torso_up": false
+  },
+  {
+    "name": "虚心のピアス",
+    "part": "head",
+    "type": "gun",
+    "gender": "both",
+    "rare": 0,
+    "series_id": "5ae4e",
+    "defense": {
+      "min": 53,
+      "max": 77
+    },
+    "resist": {
+      "fire": 0,
+      "water": 0,
+      "thunder": 0,
+      "ice": 0,
+      "dragon": 0
+    },
+    "slots": 0,
+    "skills": {
+      "無心": 10
+    },
+    "torso_up": false
+  },
+  {
+    "name": "竜王の隻眼",
+    "part": "head",
+    "type": "blade",
+    "gender": "both",
+    "rare": 0,
+    "series_id": "5b7e0",
+    "defense": {
+      "min": 20,
+      "max": 56
+    },
+    "resist": {
+      "fire": 2,
+      "water": 2,
+      "thunder": 2,
+      "ice": 2,
+      "dragon": 2
+    },
+    "slots": 0,
+    "skills": {
+      "炎熱適応": 4
+    },
+    "torso_up": false
+  },
+  {
+    "name": "竜王の隻眼",
+    "part": "head",
+    "type": "gun",
+    "gender": "both",
+    "rare": 0,
+    "series_id": "5b7e0",
+    "defense": {
+      "min": 20,
+      "max": 56
+    },
+    "resist": {
+      "fire": 2,
+      "water": 2,
+      "thunder": 2,
+      "ice": 2,
+      "dragon": 2
+    },
+    "slots": 0,
+    "skills": {
+      "炎熱適応": 4
+    },
+    "torso_up": false
+  },
+  {
+    "name": "ユクモ・テルメ",
+    "part": "head",
+    "type": "blade",
+    "gender": "both",
+    "rare": 0,
+    "series_id": "5d0d3",
+    "defense": {
+      "min": 54,
+      "max": 78
+    },
+    "resist": {
+      "fire": 0,
+      "water": 0,
+      "thunder": 0,
+      "ice": 0,
+      "dragon": 0
+    },
+    "slots": 0,
+    "skills": {
+      "風圧": 15
+    },
+    "torso_up": false
+  },
+  {
+    "name": "ユクモ・テルメ",
+    "part": "head",
+    "type": "gun",
+    "gender": "both",
+    "rare": 0,
+    "series_id": "5d0d3",
+    "defense": {
+      "min": 54,
+      "max": 78
+    },
+    "resist": {
+      "fire": 0,
+      "water": 0,
+      "thunder": 0,
+      "ice": 0,
+      "dragon": 0
+    },
+    "slots": 0,
+    "skills": {
+      "風圧": 15
+    },
+    "torso_up": false
+  },
+  {
+    "name": "斬炎のピアス",
+    "part": "head",
+    "type": "blade",
+    "gender": "both",
+    "rare": 0,
+    "series_id": "5e6a8",
+    "defense": {
+      "min": 30,
+      "max": 66
+    },
+    "resist": {
+      "fire": 0,
+      "water": 0,
+      "thunder": 0,
+      "ice": 0,
+      "dragon": 0
+    },
+    "slots": 1,
+    "skills": {
+      "火属性攻撃": 10
+    },
+    "torso_up": false
+  },
+  {
+    "name": "斬炎のピアス",
+    "part": "head",
+    "type": "gun",
+    "gender": "both",
+    "rare": 0,
+    "series_id": "5e6a8",
+    "defense": {
+      "min": 30,
+      "max": 66
+    },
+    "resist": {
+      "fire": 0,
+      "water": 0,
+      "thunder": 0,
+      "ice": 0,
+      "dragon": 0
+    },
+    "slots": 1,
+    "skills": {
+      "火属性攻撃": 10
+    },
+    "torso_up": false
+  },
+  {
+    "name": "剣聖のピアス",
+    "part": "head",
+    "type": "blade",
+    "gender": "both",
+    "rare": 0,
+    "series_id": "5e743",
+    "defense": {
+      "min": 20,
+      "max": 92
+    },
+    "resist": {
+      "fire": 0,
+      "water": 0,
+      "thunder": 0,
+      "ice": 0,
+      "dragon": 0
+    },
+    "slots": 0,
+    "skills": {
+      "剣術": 10
+    },
+    "torso_up": false
+  },
+  {
+    "name": "剣聖のピアス",
+    "part": "head",
+    "type": "gun",
+    "gender": "both",
+    "rare": 0,
+    "series_id": "5e743",
+    "defense": {
+      "min": 20,
+      "max": 92
+    },
+    "resist": {
+      "fire": 0,
+      "water": 0,
+      "thunder": 0,
+      "ice": 0,
+      "dragon": 0
+    },
+    "slots": 0,
+    "skills": {
+      "剣術": 10
+    },
+    "torso_up": false
+  },
+  {
+    "name": "知略の眼鏡Ｘ",
+    "part": "head",
+    "type": "blade",
+    "gender": "both",
+    "rare": 0,
+    "series_id": "5eedd",
+    "defense": {
+      "min": 31,
+      "max": 58
+    },
+    "resist": {
+      "fire": 0,
+      "water": 0,
+      "thunder": 0,
+      "ice": 0,
+      "dragon": 6
+    },
+    "slots": 0,
+    "skills": {
+      "調合数": 10
+    },
+    "torso_up": false
+  },
+  {
+    "name": "知略の眼鏡Ｘ",
+    "part": "head",
+    "type": "gun",
+    "gender": "both",
+    "rare": 0,
+    "series_id": "5eedd",
+    "defense": {
+      "min": 31,
+      "max": 58
+    },
+    "resist": {
+      "fire": 0,
+      "water": 0,
+      "thunder": 0,
+      "ice": 0,
+      "dragon": 6
+    },
+    "slots": 0,
+    "skills": {
+      "調合数": 10
+    },
+    "torso_up": false
+  }
+]
