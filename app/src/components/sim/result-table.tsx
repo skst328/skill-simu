@@ -29,48 +29,49 @@ export function ResultTable({ items, footer, className }: { items: ResultItem[];
   // 詳細を出している行。保存の状態が変わったときに新しい action を使うよう、行そのものではなく key で持つ
   const [selected, setSelected] = useState<ResultItem["key"] | null>(null)
   const current = items.find((it) => it.key === selected)
-  const { bodyRef, headRef, cols } = useHeaderSync(items)
+  const { bodyRef, cols } = useHeaderSync(items)
 
   return (
     <>
       <div className={cn("flex flex-col overflow-hidden glass rounded-2xl border", className)}>
         {/*
-          見出しは、スクロールする本体の外に置く（行が見出しの下を通らないように。背景はカードと同じく透けたままにする）。
-          列の幅は本体の1行目に合わせ、横のスクロールも本体に合わせて動かす
+          見出しと本体を同じ横スクロールの中に置き、横にはブラウザがまとめて動かす（JS で後から合わせると、見出しが遅れて揺れる）。
+          縦のスクロールは本体だけにして、見出しはスクロールする本体の外に置く（行が見出しの下を通らないように。背景はカードと同じく透けたままにする）。
+          列の幅は本体の1行目に合わせる
         */}
-        <div ref={headRef} className="shrink-0 overflow-hidden border-b">
-          <table className="table-fixed text-left text-xs text-muted-foreground" style={{ width: cols.table || "100%" }}>
-            <colgroup>
-              {cols.widths.map((w, i) => (
-                <col key={i} style={{ width: w }} />
-              ))}
-            </colgroup>
-            <thead>
-              <tr>
-                {PARTS.map((p, i) => (
-                  <th key={p} className={cn(HEAD, i === 0 && "pl-4")}>
-                    {PART_LABEL[p]}
-                  </th>
+        <div className="scroll-thin flex min-h-0 flex-1 flex-col overflow-x-auto overflow-y-hidden">
+          <div className="flex min-h-0 w-max min-w-full flex-1 flex-col">
+            <div className="shrink-0 border-b">
+              <table className="table-fixed text-left text-xs text-muted-foreground" style={{ width: cols.table || undefined }}>
+                <colgroup>
+                  {cols.widths.map((w, i) => (
+                    <col key={i} style={{ width: w }} />
+                  ))}
+                </colgroup>
+                <thead>
+                  <tr>
+                    {PARTS.map((p, i) => (
+                      <th key={p} className={cn(HEAD, i === 0 && "pl-4")}>
+                        {PART_LABEL[p]}
+                      </th>
+                    ))}
+                    <th className={HEAD}>護石</th>
+                    <th />
+                  </tr>
+                </thead>
+              </table>
+            </div>
+            <div className="scroll-thin min-h-0 flex-1 overflow-y-auto">
+              <table ref={bodyRef} className="min-w-full text-xs">
+                {items.map((it) => (
+                  <Row key={it.key} result={it.result} targets={it.targets} action={it.action} onOpen={() => setSelected(it.key)} />
                 ))}
-                <th className={HEAD}>護石</th>
-                <th />
-              </tr>
-            </thead>
-          </table>
+              </table>
+            </div>
+          </div>
         </div>
-        <div
-          className="scroll-thin min-h-0 flex-1 overflow-auto"
-          onScroll={(e) => {
-            if (headRef.current) headRef.current.scrollLeft = e.currentTarget.scrollLeft
-          }}
-        >
-          <table ref={bodyRef} className="w-full text-xs">
-            {items.map((it) => (
-              <Row key={it.key} result={it.result} targets={it.targets} action={it.action} onOpen={() => setSelected(it.key)} />
-            ))}
-          </table>
-          {footer}
-        </div>
+        {/* 表の下に置くもの（さらに表示のボタン）は、横のスクロールの外に置き、いつも見えている幅に収める */}
+        {footer}
       </div>
       <ResultDetail item={current} onClose={() => setSelected(null)} />
     </>
@@ -82,7 +83,6 @@ const HEAD = "px-1.5 py-2 font-normal"
 /** 本体の表の1行目のマスの幅を測り、見出しの列の幅にする（行が入れ替わったときと、本体の幅が変わったときに測り直す） */
 function useHeaderSync(items: unknown) {
   const bodyRef = useRef<HTMLTableElement>(null)
-  const headRef = useRef<HTMLDivElement>(null)
   const [cols, setCols] = useState<{ table: number; widths: number[] }>({ table: 0, widths: [] })
   useLayoutEffect(() => {
     const table = bodyRef.current
@@ -99,7 +99,7 @@ function useHeaderSync(items: unknown) {
     ro.observe(table)
     return () => ro.disconnect()
   }, [items])
-  return { bodyRef, headRef, cols }
+  return { bodyRef, cols }
 }
 
 /** 条件のほかに発動するスキル。条件にない系統と、条件より上の段階まで届いた系統 */
