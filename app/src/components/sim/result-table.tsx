@@ -136,7 +136,7 @@ function Row({ result: r, targets, action, onOpen }: { result: Result; targets: 
       </tr>
       <tr className="group-hover:bg-accent/30">
         <td colSpan={5} className="pt-1.5 pb-3 pl-4">
-          <div className="sticky left-4 flex w-max items-center gap-4 tabular-nums">
+          <div className="flex w-max items-center gap-4 tabular-nums">
             <span className="flex items-center gap-1">
               <DefenseIcon className="size-3.5" />
               <span className="w-[3ch] text-[13px] font-medium">{r.defense}</span>
