@@ -1,5 +1,6 @@
 import { useLayoutEffect, useRef, useState } from "react"
 
+import { activeSkills, pointTotals } from "@/lib/catalog"
 import { PART_LABEL } from "@/lib/labels"
 import type { Charm as CharmData, Result } from "@/lib/solver/types"
 import { PARTS } from "@/lib/solver/types"
@@ -65,7 +66,7 @@ export function ResultTable({ items, footer, className }: { items: ResultItem[];
         >
           <table ref={bodyRef} className="w-full text-xs">
             {items.map((it) => (
-              <Row key={it.key} result={it.result} action={it.action} onOpen={() => setSelected(it.key)} />
+              <Row key={it.key} result={it.result} targets={it.targets} action={it.action} onOpen={() => setSelected(it.key)} />
             ))}
           </table>
           {footer}
@@ -101,7 +102,13 @@ function useHeaderSync(items: unknown) {
   return { bodyRef, headRef, cols }
 }
 
-function Row({ result: r, action, onOpen }: { result: Result; action?: React.ReactNode; onOpen: () => void }) {
+/** 条件のほかに発動するスキル。条件にない系統と、条件より上の段階まで届いた系統 */
+function extraSkills(r: Result, targets: Record<string, number>) {
+  return activeSkills(pointTotals(r)).filter((s) => targets[s.system] === undefined || s.points > targets[s.system])
+}
+
+function Row({ result: r, targets, action, onOpen }: { result: Result; targets: Record<string, number>; action?: React.ReactNode; onOpen: () => void }) {
+  const extra = extraSkills(r, targets)
   return (
     <tbody
       className="group cursor-pointer border-b outline-none last:border-b-0 focus-visible:bg-accent/30"
@@ -135,8 +142,11 @@ function Row({ result: r, action, onOpen }: { result: Result; action?: React.Rea
               <span className="w-[3ch] text-[13px] font-medium">{r.defense}</span>
             </span>
             <Resists result={r} />
-            {r.bodyMult > 1 && <span className="text-primary">胴系統倍加×{r.bodyMult}</span>}
-            {r.neset && <span className="text-primary">ネセト</span>}
+            {extra.map((s) => (
+              <span key={s.system} className={cn(s.negative && "text-destructive")}>
+                {s.name}
+              </span>
+            ))}
           </div>
         </td>
       </tr>

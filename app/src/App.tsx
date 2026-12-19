@@ -2,6 +2,8 @@ import { Monitor, Moon, Sun } from "lucide-react"
 import { useEffect, useRef, useState } from "react"
 
 import { Bubbles, Caustics } from "@/components/ocean/decor"
+import { FishShadows } from "@/components/ocean/fish"
+import { LightRays } from "@/components/ocean/light-rays"
 import { Logo } from "@/components/ocean/logo"
 import { CharmPage } from "@/components/sim/charm-page"
 import { ConditionPanel } from "@/components/sim/condition-panel"
@@ -107,6 +109,8 @@ export default function App() {
       {/* 背景は画面に固定する。ページ全体に付けると、検索結果でページが伸びたときに一緒に引き伸ばされる */}
       <div aria-hidden className="pointer-events-none fixed inset-0 bg-linear-to-b from-depth-top via-background to-depth-bottom">
         <Caustics />
+        <FishShadows />
+        <LightRays />
         <Bubbles />
       </div>
 

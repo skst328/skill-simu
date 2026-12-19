@@ -43,8 +43,6 @@ function Body({ item: { result: r, targets, action } }: { item: ResultItem }) {
         <span className="text-xs">
           <Resists result={r} />
         </span>
-        {r.bodyMult > 1 && <span className="text-xs text-primary">胴系統倍加×{r.bodyMult}</span>}
-        {r.neset && <span className="text-xs text-primary">ネセト</span>}
         <span className="ml-auto">{action}</span>
       </div>
       <div className="grid gap-x-8 gap-y-6 p-5 text-xs md:grid-cols-[auto_1fr]">

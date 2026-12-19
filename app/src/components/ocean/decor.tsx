@@ -28,27 +28,37 @@ export function Bubbles() {
   return (
     <div aria-hidden className="pointer-events-none absolute inset-0 overflow-hidden">
       {BUBBLES.map((b, i) => {
-        const style = {
+        // 横の揺れは外側の列ごと動かし、中の泡は昇るだけにする
+        const sway = {
           left: b.left,
+          "--sway": `${b.sway}px`,
+          "--sway-dur": `${b.dur / 5}s`,
+          "--delay": `-${b.delay}s`,
+        } as CSSProperties
+        const style = {
           width: b.size,
           height: b.size,
           "--dur": `${b.dur}s`,
           "--delay": `-${b.delay}s`,
-          "--sway": `${b.sway}px`,
           "--pop-y": b.popY,
         } as CSSProperties
-        if (!b.popY) return <span key={i} className="bubble" style={style} />
         return (
-          <span key={i} className="bubble-pop" style={style}>
-            <span className="bubble-pop-body" />
-            <span className="bubble-pop-ring" />
-            {DROPS.map(([x, y], j) => (
-              <span
-                key={j}
-                className="bubble-pop-drop"
-                style={{ "--dx": `${x * b.size}px`, "--dy": `${y * b.size}px` } as CSSProperties}
-              />
-            ))}
+          <span key={i} className="bubble-sway" style={sway}>
+            {b.popY ? (
+              <span className="bubble-pop" style={style}>
+                <span className="bubble-pop-body" />
+                <span className="bubble-pop-ring" />
+                {DROPS.map(([x, y], j) => (
+                  <span
+                    key={j}
+                    className="bubble-pop-drop"
+                    style={{ "--dx": `${x * b.size}px`, "--dy": `${y * b.size}px` } as CSSProperties}
+                  />
+                ))}
+              </span>
+            ) : (
+              <span className="bubble" style={style} />
+            )}
           </span>
         )
       })}
