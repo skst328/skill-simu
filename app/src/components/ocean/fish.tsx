@@ -65,8 +65,8 @@ function makeShadow(kind: Shadow["kind"]): Shadow {
     ...base,
     shape: "fish",
     width,
-    // 小さい魚ほど遠くにいるように、薄く、少しぼかす
     duration: rand(9000, 15000),
+    // 小さい魚ほど遠くにいるように、薄く、少しぼかす
     blur: width < 30 ? 1.5 : 0.5,
     opacity: width < 30 ? 0.6 : 1,
     members: [{ x: 0, y: 0, scale: 1, delay: 0 }],

@@ -178,7 +178,7 @@ export function ConditionPanel({ value, onChange, charms, onSearch, onSearchExtr
 /** 区画ごとのクリア（見出しの右に出す） */
 function ClearButton({ label, onClick }: { label: string; onClick: () => void }) {
   return (
-    <Button variant="ghost" size="icon-sm" onClick={onClick} aria-label={label} title={label} className="text-muted-foreground">
+    <Button variant="outline" size="icon-sm" onClick={onClick} aria-label={label} title={label} className="text-muted-foreground">
       <RotateCcw />
     </Button>
   )

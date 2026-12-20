@@ -1,4 +1,4 @@
-import { Minus, Plus, X } from "lucide-react"
+import { Minus, Plus, Trash2 } from "lucide-react"
 import { useState } from "react"
 
 import { Button } from "@/components/ui/button"
@@ -10,6 +10,7 @@ import {
   ComboboxItem,
   ComboboxList,
 } from "@/components/ui/combobox"
+import { Dialog, DialogClose, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog"
 import { Input } from "@/components/ui/input"
 import { levelsOf, normalize } from "@/lib/catalog"
 import {
@@ -64,6 +65,7 @@ export function CharmPage({ store }: { store: ReturnType<typeof useCharms> }) {
 
 function CharmRow({ charm: c, onRemove }: { charm: RegisteredCharm; onRemove: () => void }) {
   const label = charmLabel(toCharm(c))
+  const [confirming, setConfirming] = useState(false)
   return (
     <div className="flex min-h-11 items-center gap-3 rounded-md px-2 py-1.5">
       {/* 第1スキル・第2スキル・スロットを決まった幅の列にして、行どうしで位置をそろえる */}
@@ -72,15 +74,36 @@ function CharmRow({ charm: c, onRemove }: { charm: RegisteredCharm; onRemove: ()
         {c.skill2 ? <SkillText s={c.skill2} /> : <span className="h-[1.5px] w-3 rounded-full bg-muted-foreground/50" aria-label="第2スキルなし" />}
         <Slots n={c.slots} />
       </div>
-      <button
-        type="button"
-        onClick={onRemove}
-        className="grid size-7 shrink-0 place-items-center rounded-md text-muted-foreground hover:bg-accent hover:text-foreground"
+      <Button
+        variant="outline"
+        size="icon-sm"
+        onClick={() => setConfirming(true)}
+        className="text-muted-foreground"
         aria-label={`${label} を削除`}
         title="削除"
       >
-        <X className="size-4" />
-      </button>
+        <Trash2 />
+      </Button>
+      <Dialog open={confirming} onOpenChange={setConfirming}>
+        <DialogContent showCloseButton={false}>
+          <DialogHeader>
+            <DialogTitle>護石を削除しますか？</DialogTitle>
+            <DialogDescription>{label}</DialogDescription>
+          </DialogHeader>
+          <DialogFooter>
+            <DialogClose render={<Button variant="outline" />}>やめる</DialogClose>
+            <Button
+              variant="destructive"
+              onClick={() => {
+                setConfirming(false)
+                onRemove()
+              }}
+            >
+              削除する
+            </Button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
     </div>
   )
 }
@@ -139,8 +162,8 @@ function AddForm({ store }: { store: ReturnType<typeof useCharms> }) {
     setS1(null)
     setS2(null)
     setSlots(0)
-    // 続けて登録しやすいように、第1スキルの入力欄に戻る
-    document.getElementById(SKILL1_INPUT)?.focus()
+    // 続けて登録しやすいように、第1スキルの入力欄に戻る。タッチの端末では、キーボードが開いてしまうので戻らない
+    if (matchMedia("(pointer: fine)").matches) document.getElementById(SKILL1_INPUT)?.focus()
   }
 
   return (

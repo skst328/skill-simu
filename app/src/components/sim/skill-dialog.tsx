@@ -1,5 +1,5 @@
 import { Check, Search, Star } from "lucide-react"
-import { useState } from "react"
+import { useRef, useState } from "react"
 
 import { Button } from "@/components/ui/button"
 import { Checkbox } from "@/components/ui/checkbox"
@@ -23,6 +23,8 @@ interface Props {
  */
 export function SkillDialog({ open, onOpenChange, value, onChange }: Props) {
   const [query, setQuery] = useState("")
+  const popupRef = useRef<HTMLDivElement>(null)
+  const inputRef = useRef<HTMLInputElement>(null)
   // 開き直しても、前に見ていたタブのままにする（お気に入りから選ぶ人は毎回そこから選ぶので）
   const [tab, setTab] = useState<"all" | "favorites">("all")
   const [favorites, toggleFavorite] = useFavorites()
@@ -58,13 +60,18 @@ export function SkillDialog({ open, onOpenChange, value, onChange }: Props) {
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="flex h-[min(44rem,calc(100svh-2rem))] flex-col gap-0 p-0 sm:max-w-xl">
+      <DialogContent
+        ref={popupRef}
+        // マウスのある端末では、すぐ打てるよう入力欄にフォーカスを置く。タッチの端末では、いきなりキーボードが開かないように置かない
+        initialFocus={() => (matchMedia("(pointer: fine)").matches ? inputRef.current : popupRef.current)}
+        className="flex h-[min(44rem,calc(100svh-2rem))] flex-col gap-0 p-0 sm:max-w-xl"
+      >
         <div className="space-y-3 border-b p-4">
           <DialogTitle>スキル</DialogTitle>
           <div className="relative">
             <Search className="pointer-events-none absolute top-1/2 left-2.5 size-4 -translate-y-1/2 text-muted-foreground" />
             <Input
-              autoFocus
+              ref={inputRef}
               placeholder="スキル名で絞り込み（例: 見切り）"
               className="pl-8"
               value={query}

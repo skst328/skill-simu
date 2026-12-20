@@ -24,7 +24,7 @@ export function MySetPage({ store }: { store: ReturnType<typeof useMySets> }) {
             targets: s.targets,
             action: (
               <Button
-                variant="ghost"
+                variant="outline"
                 size="icon-sm"
                 onClick={() => remove(s.id)}
                 aria-label="マイセットから削除"

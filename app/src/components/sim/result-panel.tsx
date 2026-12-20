@@ -159,7 +159,7 @@ function SaveButton({ saved, onClick }: { saved: boolean; onClick: () => void })
   const label = saved ? "マイセットから外す" : "マイセットに保存"
   return (
     <Button
-      variant="ghost"
+      variant="outline"
       size="icon-sm"
       onClick={onClick}
       aria-label={label}
