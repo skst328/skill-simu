@@ -45,6 +45,7 @@ export function ConditionSheet({ panelRef, ...props }: PanelProps & { panelRef: 
             {...props}
             onSearch={close(props.onSearch)}
             onSearchExtra={close(props.onSearchExtra)}
+            onSearchCharms={close(props.onSearchCharms)}
             className="min-h-0 flex-1 rounded-none border-0 bg-transparent backdrop-blur-none"
           />
         </DialogContent>

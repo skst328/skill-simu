@@ -3,11 +3,17 @@ import { useMemo, useState } from "react"
 import { Button } from "@/components/ui/button"
 import { findSkill } from "@/lib/catalog"
 import { setKey, type useMySets } from "@/lib/myset"
+import type { NeededCharm } from "@/lib/solver/charm-search"
 import type { SolverState } from "@/lib/solver/useSolver"
 import { cn } from "@/lib/utils"
+import { NeededCharms } from "./needed-charms"
 import { ResultTable } from "./result-table"
 
 const PAGE = 50
+const RUNNING_LABEL = { search: "検索中…", extra: "追加スキルを検索中…", charms: "護石を検索中…" }
+
+/** スキルもスロットも要らない = 護石なしで組める */
+const isEmptyCharm = (c: NeededCharm) => !c.skill1 && !c.skill2 && c.slots === 0
 
 interface Props {
   state: SolverState
@@ -36,7 +42,7 @@ export function ResultPanel({ state, onReset, skills, onToggleSkill, mysets }: P
       <div className="flex min-h-9 flex-wrap items-center gap-3 px-1">
         <Summary state={state} />
         <div className="ml-auto flex items-center gap-2">
-          {(state.status === "done" || state.status === "extra" || state.status === "error") && (
+          {(state.status === "done" || state.status === "extra" || state.status === "charms" || state.status === "error") && (
             <Button variant="outline" size="sm" onClick={onReset}>
               結果をクリア
             </Button>
@@ -46,10 +52,18 @@ export function ResultPanel({ state, onReset, skills, onToggleSkill, mysets }: P
 
       {state.status === "extra" ? (
         <ExtraSkills names={state.names} skills={skills} onToggle={onToggleSkill} />
+      ) : state.status === "charms" ? (
+        state.charms.length === 0 ? (
+          <Empty>組める護石はありませんでした</Empty>
+        ) : state.charms.some(isEmptyCharm) ? (
+          <Empty>護石なしで組めます</Empty>
+        ) : (
+          <NeededCharms charms={state.charms} />
+        )
       ) : state.status !== "done" ? (
         <Empty>
           {state.status === "running"
-            ? <Running label={state.kind === "extra" ? "追加スキルを検索中…" : "検索中…"} />
+            ? <Running label={RUNNING_LABEL[state.kind]} />
             : state.status === "error"
               ? state.message
               : "スキルを選んで検索すると、ここに装備の組み合わせが出ます。"}
@@ -87,6 +101,14 @@ function Summary({ state }: { state: SolverState }) {
     return (
       <span className="text-sm">
         追加できるスキル <span className="font-semibold tabular-nums">{extraBySystem(state.names).length}</span> 件
+        <span className="ml-2 text-xs text-muted-foreground tabular-nums">{(state.ms / 1000).toFixed(3)} 秒</span>
+      </span>
+    )
+  }
+  if (state.status === "charms") {
+    return (
+      <span className="text-sm">
+        必要な護石 <span className="font-semibold tabular-nums">{state.charms.filter((c) => !isEmptyCharm(c)).length}</span> 件
         <span className="ml-2 text-xs text-muted-foreground tabular-nums">{(state.ms / 1000).toFixed(3)} 秒</span>
       </span>
     )

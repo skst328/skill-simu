@@ -1,22 +1,9 @@
 // 検索結果を、検索の処理とは別に一から足し直して検算する: node scripts/verify.ts
-import { readFileSync } from "node:fs"
 import { solve } from "../src/lib/solver/solve.ts"
-import type { Armor, Decoration, Query, Result, SkillSystem } from "../src/lib/solver/types.ts"
+import type { Query, Result } from "../src/lib/solver/types.ts"
+import { data, decoByName, targetsOf } from "./common.ts"
 
-const load = <T>(f: string): T => JSON.parse(readFileSync(new URL(`../data/${f}`, import.meta.url), "utf8"))
-// armor_manual.json は armor.json にない防具を足すためのもの
-const data = { armor: [...load<Armor[]>("armor.json"), ...load<Armor[]>("armor_manual.json")], decorations: load<Decoration[]>("decorations.json") }
-const skills = load<SkillSystem[]>("skills.json")
-const decoByName = new Map(data.decorations.map((d) => [d.name, d]))
-
-function targetsOf(names: string[]) {
-  const t: Record<string, number> = {}
-  for (const n of names) {
-    const sys = skills.find((s) => s.skills.some((x) => x.name === n))!
-    t[sys.system] = sys.skills.find((x) => x.name === n)!.points
-  }
-  return t
-}
+let failed = 0
 
 /** 系統ごとの合計ポイント。胴系統倍加・ネセトもゲームのルールどおりに足す */
 function totals(r: Result, q: Query): Record<string, number> {
@@ -32,10 +19,10 @@ function totals(r: Result, q: Query): Record<string, number> {
   const charmDecos: Record<string, number> = {}
   for (const d of r.decos) if (d.place === "charm") for (const [k, v] of Object.entries(decoByName.get(d.name)!.skills)) charmDecos[k] = (charmDecos[k] ?? 0) + v * d.count
   for (const d of r.decos) if (d.place === "normal") add(decoByName.get(d.name)!.skills, d.count)
-  // ネセト一式: 秘術10 → スキル加点+2（全系統 +2）、それで護石強化が10になれば護石系統倍加
+  // 秘術が10ポイントあれば、どの系統も2ポイント増える。増えたあとの護石強化が10ポイントあれば、護石のポイントとスロットは2倍に数える
   const bonus = (t["秘術"] ?? 0) >= 10 ? 2 : 0
   const charmMult = (t["護石強化"] ?? 0) + bonus >= 10 ? 2 : 1
-  if (charmMult === 1 && charmDecos && Object.keys(charmDecos).length) throw new Error("護石系統倍加がないのに charm の装飾品がある")
+  if (charmMult === 1 && Object.keys(charmDecos).length) throw new Error("護石系統倍加がないのに charm の装飾品がある")
   add(q.charm.skills, charmMult)
   add(charmDecos, charmMult)
   if (bonus) for (const k of Object.keys(q.targets)) t[k] = (t[k] ?? 0) + bonus
@@ -76,10 +63,10 @@ function check(label: string, q: Query) {
       if (bad <= 3) console.log(`  NG ${r.armors.map((a) => a.name).join("/")}: ${errors.join(", ")}`)
     }
   }
+  if (bad) failed++
   const torsoN = results.filter((r) => r.bodyMult > 1).length
   const nesetN = results.filter((r) => r.neset).length
   console.log(`${label}: ${results.length} 件を検算 → ${bad ? `${bad} 件おかしい` : "すべて正しい"}（${stats.ms.toFixed(0)} ms、胴系統倍加 ${torsoN} 件、ネセト ${nesetN} 件）`)
-  return results
 }
 
 const charm = { skills: { 痛撃: 6 }, slots: 3 }
@@ -91,3 +78,4 @@ check("ネセトが効きそうな条件", { job: "blade", gender: "male", weapo
 check("胴系統倍加（上限2万件）", { job: "blade", gender: "male", weaponSlots: 3, charm: { skills: {}, slots: 0 }, targets: targetsOf(["見切り+3", "攻撃力UP【大】"]), limit: 20000 })
 check("ネセト（上限2万件）", { job: "blade", gender: "male", weaponSlots: 3, charm: { skills: { 痛撃: 6 }, slots: 3 }, targets: targetsOf(["弱点特効", "見切り+3", "挑戦者+2"]), limit: 20000 })
 check("ネセト ガンナー（上限2万件）", { job: "gun", gender: "male", weaponSlots: 3, charm: { skills: { 痛撃: 6 }, slots: 3 }, targets: targetsOf(["弱点特効", "見切り+3", "弾導強化"]), limit: 20000 })
+process.exit(failed ? 1 : 0)

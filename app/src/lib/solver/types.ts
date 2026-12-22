@@ -95,6 +95,8 @@ export interface Result {
   alternatives: Armor[][]
   /** この組み合わせで使う護石 */
   charm: Charm
+  /** この組み合わせで届かせた系統と必要ポイント。複合スキルで条件を満たしたときは、検索の条件と違う。古いマイセットにはない */
+  targets?: Record<string, number>
 }
 
 export interface SolveStats {

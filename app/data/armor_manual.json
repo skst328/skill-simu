@@ -1,5 +1,481 @@
 [
   {
+    "name": "チェーンヘッド",
+    "part": "head",
+    "type": "blade",
+    "gender": "both",
+    "rare": 0,
+    "series_id": "05eb5",
+    "defense": {
+      "min": 2,
+      "max": 26
+    },
+    "resist": {
+      "fire": 0,
+      "water": 0,
+      "thunder": 1,
+      "ice": 0,
+      "dragon": 0
+    },
+    "slots": 3,
+    "skills": {},
+    "torso_up": false
+  },
+  {
+    "name": "チェーンヘッド",
+    "part": "head",
+    "type": "gun",
+    "gender": "both",
+    "rare": 0,
+    "series_id": "05eb5",
+    "defense": {
+      "min": 2,
+      "max": 26
+    },
+    "resist": {
+      "fire": 0,
+      "water": 0,
+      "thunder": 1,
+      "ice": 0,
+      "dragon": 0
+    },
+    "slots": 3,
+    "skills": {},
+    "torso_up": false
+  },
+  {
+    "name": "チェーンベスト",
+    "part": "body",
+    "type": "blade",
+    "gender": "both",
+    "rare": 0,
+    "series_id": "05eb5",
+    "defense": {
+      "min": 2,
+      "max": 26
+    },
+    "resist": {
+      "fire": 0,
+      "water": 0,
+      "thunder": 1,
+      "ice": 0,
+      "dragon": 0
+    },
+    "slots": 1,
+    "skills": {
+      "体力": 3
+    },
+    "torso_up": false
+  },
+  {
+    "name": "チェーンベスト",
+    "part": "body",
+    "type": "gun",
+    "gender": "both",
+    "rare": 0,
+    "series_id": "05eb5",
+    "defense": {
+      "min": 2,
+      "max": 26
+    },
+    "resist": {
+      "fire": 0,
+      "water": 0,
+      "thunder": 1,
+      "ice": 0,
+      "dragon": 0
+    },
+    "slots": 1,
+    "skills": {
+      "体力": 3
+    },
+    "torso_up": false
+  },
+  {
+    "name": "チェーングラブ",
+    "part": "arm",
+    "type": "blade",
+    "gender": "both",
+    "rare": 0,
+    "series_id": "05eb5",
+    "defense": {
+      "min": 2,
+      "max": 26
+    },
+    "resist": {
+      "fire": 0,
+      "water": 0,
+      "thunder": 1,
+      "ice": 0,
+      "dragon": 0
+    },
+    "slots": 1,
+    "skills": {
+      "体力": 2
+    },
+    "torso_up": false
+  },
+  {
+    "name": "チェーングラブ",
+    "part": "arm",
+    "type": "gun",
+    "gender": "both",
+    "rare": 0,
+    "series_id": "05eb5",
+    "defense": {
+      "min": 2,
+      "max": 26
+    },
+    "resist": {
+      "fire": 0,
+      "water": 0,
+      "thunder": 1,
+      "ice": 0,
+      "dragon": 0
+    },
+    "slots": 1,
+    "skills": {
+      "体力": 2
+    },
+    "torso_up": false
+  },
+  {
+    "name": "チェーンベルト",
+    "part": "waist",
+    "type": "blade",
+    "gender": "both",
+    "rare": 0,
+    "series_id": "05eb5",
+    "defense": {
+      "min": 2,
+      "max": 26
+    },
+    "resist": {
+      "fire": 0,
+      "water": 0,
+      "thunder": 1,
+      "ice": 0,
+      "dragon": 0
+    },
+    "slots": 1,
+    "skills": {
+      "野草知識": 2
+    },
+    "torso_up": false
+  },
+  {
+    "name": "チェーンベルト",
+    "part": "waist",
+    "type": "gun",
+    "gender": "both",
+    "rare": 0,
+    "series_id": "05eb5",
+    "defense": {
+      "min": 2,
+      "max": 26
+    },
+    "resist": {
+      "fire": 0,
+      "water": 0,
+      "thunder": 1,
+      "ice": 0,
+      "dragon": 0
+    },
+    "slots": 1,
+    "skills": {
+      "野草知識": 2
+    },
+    "torso_up": false
+  },
+  {
+    "name": "チェーンパンツ",
+    "part": "leg",
+    "type": "blade",
+    "gender": "both",
+    "rare": 0,
+    "series_id": "05eb5",
+    "defense": {
+      "min": 2,
+      "max": 26
+    },
+    "resist": {
+      "fire": 0,
+      "water": 0,
+      "thunder": 1,
+      "ice": 0,
+      "dragon": 0
+    },
+    "slots": 0,
+    "skills": {
+      "体力": 5
+    },
+    "torso_up": false
+  },
+  {
+    "name": "チェーンパンツ",
+    "part": "leg",
+    "type": "gun",
+    "gender": "both",
+    "rare": 0,
+    "series_id": "05eb5",
+    "defense": {
+      "min": 2,
+      "max": 26
+    },
+    "resist": {
+      "fire": 0,
+      "water": 0,
+      "thunder": 1,
+      "ice": 0,
+      "dragon": 0
+    },
+    "slots": 0,
+    "skills": {
+      "体力": 5
+    },
+    "torso_up": false
+  },
+  {
+    "name": "レザーヘッド",
+    "part": "head",
+    "type": "blade",
+    "gender": "both",
+    "rare": 0,
+    "series_id": "454d5",
+    "defense": {
+      "min": 1,
+      "max": 25
+    },
+    "resist": {
+      "fire": 0,
+      "water": 0,
+      "thunder": 0,
+      "ice": 0,
+      "dragon": 0
+    },
+    "slots": 1,
+    "skills": {
+      "気まぐれ": 2
+    },
+    "torso_up": false
+  },
+  {
+    "name": "レザーヘッド",
+    "part": "head",
+    "type": "gun",
+    "gender": "both",
+    "rare": 0,
+    "series_id": "454d5",
+    "defense": {
+      "min": 1,
+      "max": 25
+    },
+    "resist": {
+      "fire": 0,
+      "water": 0,
+      "thunder": 0,
+      "ice": 0,
+      "dragon": 0
+    },
+    "slots": 1,
+    "skills": {
+      "気まぐれ": 2
+    },
+    "torso_up": false
+  },
+  {
+    "name": "レザーベスト",
+    "part": "body",
+    "type": "blade",
+    "gender": "both",
+    "rare": 0,
+    "series_id": "454d5",
+    "defense": {
+      "min": 1,
+      "max": 25
+    },
+    "resist": {
+      "fire": 0,
+      "water": 0,
+      "thunder": 0,
+      "ice": 0,
+      "dragon": 0
+    },
+    "slots": 0,
+    "skills": {
+      "気まぐれ": 5
+    },
+    "torso_up": false
+  },
+  {
+    "name": "レザーベスト",
+    "part": "body",
+    "type": "gun",
+    "gender": "both",
+    "rare": 0,
+    "series_id": "454d5",
+    "defense": {
+      "min": 1,
+      "max": 25
+    },
+    "resist": {
+      "fire": 0,
+      "water": 0,
+      "thunder": 0,
+      "ice": 0,
+      "dragon": 0
+    },
+    "slots": 0,
+    "skills": {
+      "気まぐれ": 5
+    },
+    "torso_up": false
+  },
+  {
+    "name": "レザーグラブ",
+    "part": "arm",
+    "type": "blade",
+    "gender": "both",
+    "rare": 0,
+    "series_id": "454d5",
+    "defense": {
+      "min": 1,
+      "max": 25
+    },
+    "resist": {
+      "fire": 0,
+      "water": 0,
+      "thunder": 0,
+      "ice": 0,
+      "dragon": 0
+    },
+    "slots": 1,
+    "skills": {
+      "気まぐれ": 3
+    },
+    "torso_up": false
+  },
+  {
+    "name": "レザーグラブ",
+    "part": "arm",
+    "type": "gun",
+    "gender": "both",
+    "rare": 0,
+    "series_id": "454d5",
+    "defense": {
+      "min": 1,
+      "max": 25
+    },
+    "resist": {
+      "fire": 0,
+      "water": 0,
+      "thunder": 0,
+      "ice": 0,
+      "dragon": 0
+    },
+    "slots": 1,
+    "skills": {
+      "気まぐれ": 3
+    },
+    "torso_up": false
+  },
+  {
+    "name": "レザーベルト",
+    "part": "waist",
+    "type": "blade",
+    "gender": "both",
+    "rare": 0,
+    "series_id": "454d5",
+    "defense": {
+      "min": 1,
+      "max": 25
+    },
+    "resist": {
+      "fire": 0,
+      "water": 0,
+      "thunder": 0,
+      "ice": 0,
+      "dragon": 0
+    },
+    "slots": 2,
+    "skills": {
+      "採取": 2
+    },
+    "torso_up": false
+  },
+  {
+    "name": "レザーベルト",
+    "part": "waist",
+    "type": "gun",
+    "gender": "both",
+    "rare": 0,
+    "series_id": "454d5",
+    "defense": {
+      "min": 1,
+      "max": 25
+    },
+    "resist": {
+      "fire": 0,
+      "water": 0,
+      "thunder": 0,
+      "ice": 0,
+      "dragon": 0
+    },
+    "slots": 2,
+    "skills": {
+      "採取": 2
+    },
+    "torso_up": false
+  },
+  {
+    "name": "レザーパンツ",
+    "part": "leg",
+    "type": "blade",
+    "gender": "both",
+    "rare": 0,
+    "series_id": "454d5",
+    "defense": {
+      "min": 1,
+      "max": 25
+    },
+    "resist": {
+      "fire": 0,
+      "water": 0,
+      "thunder": 0,
+      "ice": 0,
+      "dragon": 0
+    },
+    "slots": 1,
+    "skills": {
+      "採取": 3
+    },
+    "torso_up": false
+  },
+  {
+    "name": "レザーパンツ",
+    "part": "leg",
+    "type": "gun",
+    "gender": "both",
+    "rare": 0,
+    "series_id": "454d5",
+    "defense": {
+      "min": 1,
+      "max": 25
+    },
+    "resist": {
+      "fire": 0,
+      "water": 0,
+      "thunder": 0,
+      "ice": 0,
+      "dragon": 0
+    },
+    "slots": 1,
+    "skills": {
+      "採取": 3
+    },
+    "torso_up": false
+  },
+  {
     "name": "水狐のピアス",
     "part": "head",
     "type": "blade",
@@ -236,6 +712,54 @@
     "torso_up": true
   },
   {
+    "name": "ジャギィフェイク",
+    "part": "head",
+    "type": "blade",
+    "gender": "both",
+    "rare": 0,
+    "series_id": "53a0e",
+    "defense": {
+      "min": 27,
+      "max": 65
+    },
+    "resist": {
+      "fire": -2,
+      "water": 0,
+      "thunder": 0,
+      "ice": 0,
+      "dragon": 0
+    },
+    "slots": 0,
+    "skills": {
+      "逆境": 8
+    },
+    "torso_up": false
+  },
+  {
+    "name": "ジャギィフェイク",
+    "part": "head",
+    "type": "gun",
+    "gender": "both",
+    "rare": 0,
+    "series_id": "53a0e",
+    "defense": {
+      "min": 27,
+      "max": 65
+    },
+    "resist": {
+      "fire": -2,
+      "water": 0,
+      "thunder": 0,
+      "ice": 0,
+      "dragon": 0
+    },
+    "slots": 0,
+    "skills": {
+      "逆境": 8
+    },
+    "torso_up": false
+  },
+  {
     "name": "雷電のピアス",
     "part": "head",
     "type": "blade",
@@ -280,6 +804,200 @@
     "slots": 1,
     "skills": {
       "雷属性攻撃": 10
+    },
+    "torso_up": false
+  },
+  {
+    "name": "アイアンベルト",
+    "part": "waist",
+    "type": "blade",
+    "gender": "both",
+    "rare": 0,
+    "series_id": "53d65",
+    "defense": {
+      "min": 5,
+      "max": 29
+    },
+    "resist": {
+      "fire": 0,
+      "water": 0,
+      "thunder": 3,
+      "ice": 0,
+      "dragon": 0
+    },
+    "slots": 1,
+    "skills": {
+      "対防御DOWN": 8
+    },
+    "torso_up": false
+  },
+  {
+    "name": "アイアンベルト",
+    "part": "waist",
+    "type": "gun",
+    "gender": "both",
+    "rare": 0,
+    "series_id": "53d65",
+    "defense": {
+      "min": 5,
+      "max": 29
+    },
+    "resist": {
+      "fire": 0,
+      "water": 0,
+      "thunder": 3,
+      "ice": 0,
+      "dragon": 0
+    },
+    "slots": 1,
+    "skills": {
+      "対防御DOWN": 8
+    },
+    "torso_up": false
+  },
+  {
+    "name": "ガルルガフェイク",
+    "part": "head",
+    "type": "blade",
+    "gender": "both",
+    "rare": 0,
+    "series_id": "53d97",
+    "defense": {
+      "min": 13,
+      "max": 38
+    },
+    "resist": {
+      "fire": 3,
+      "water": -1,
+      "thunder": 2,
+      "ice": 0,
+      "dragon": 0
+    },
+    "slots": 0,
+    "skills": {
+      "聴覚保護": 7,
+      "加護": -5
+    },
+    "torso_up": false
+  },
+  {
+    "name": "ガルルガフェイク",
+    "part": "head",
+    "type": "gun",
+    "gender": "both",
+    "rare": 0,
+    "series_id": "53d97",
+    "defense": {
+      "min": 13,
+      "max": 38
+    },
+    "resist": {
+      "fire": 3,
+      "water": -1,
+      "thunder": 2,
+      "ice": 0,
+      "dragon": 0
+    },
+    "slots": 0,
+    "skills": {
+      "聴覚保護": 7,
+      "加護": -5
+    },
+    "torso_up": false
+  },
+  {
+    "name": "ジャギィＸフェイク",
+    "part": "head",
+    "type": "blade",
+    "gender": "both",
+    "rare": 0,
+    "series_id": "5437b",
+    "defense": {
+      "min": 46,
+      "max": 73
+    },
+    "resist": {
+      "fire": -2,
+      "water": 0,
+      "thunder": 0,
+      "ice": 0,
+      "dragon": 0
+    },
+    "slots": 0,
+    "skills": {
+      "逆境": 10
+    },
+    "torso_up": false
+  },
+  {
+    "name": "ジャギィＸフェイク",
+    "part": "head",
+    "type": "gun",
+    "gender": "both",
+    "rare": 0,
+    "series_id": "5437b",
+    "defense": {
+      "min": 46,
+      "max": 73
+    },
+    "resist": {
+      "fire": -2,
+      "water": 0,
+      "thunder": 0,
+      "ice": 0,
+      "dragon": 0
+    },
+    "slots": 0,
+    "skills": {
+      "逆境": 10
+    },
+    "torso_up": false
+  },
+  {
+    "name": "ガーグァＳフェイク",
+    "part": "head",
+    "type": "blade",
+    "gender": "both",
+    "rare": 0,
+    "series_id": "54480",
+    "defense": {
+      "min": 15,
+      "max": 53
+    },
+    "resist": {
+      "fire": -3,
+      "water": -2,
+      "thunder": -2,
+      "ice": 1,
+      "dragon": 0
+    },
+    "slots": 1,
+    "skills": {
+      "観察眼": 8
+    },
+    "torso_up": false
+  },
+  {
+    "name": "ガーグァＳフェイク",
+    "part": "head",
+    "type": "gun",
+    "gender": "both",
+    "rare": 0,
+    "series_id": "54480",
+    "defense": {
+      "min": 15,
+      "max": 53
+    },
+    "resist": {
+      "fire": -3,
+      "water": -2,
+      "thunder": -2,
+      "ice": 1,
+      "dragon": 0
+    },
+    "slots": 1,
+    "skills": {
+      "観察眼": 8
     },
     "torso_up": false
   },
@@ -332,6 +1050,226 @@
     "torso_up": false
   },
   {
+    "name": "三眼のピアス",
+    "part": "head",
+    "type": "blade",
+    "gender": "both",
+    "rare": 0,
+    "series_id": "54743",
+    "defense": {
+      "min": 15,
+      "max": 51
+    },
+    "resist": {
+      "fire": 0,
+      "water": 0,
+      "thunder": 0,
+      "ice": 0,
+      "dragon": 0
+    },
+    "slots": 3,
+    "skills": {},
+    "torso_up": false
+  },
+  {
+    "name": "三眼のピアス",
+    "part": "head",
+    "type": "gun",
+    "gender": "both",
+    "rare": 0,
+    "series_id": "54743",
+    "defense": {
+      "min": 15,
+      "max": 51
+    },
+    "resist": {
+      "fire": 0,
+      "water": 0,
+      "thunder": 0,
+      "ice": 0,
+      "dragon": 0
+    },
+    "slots": 3,
+    "skills": {},
+    "torso_up": false
+  },
+  {
+    "name": "三眼の首飾り",
+    "part": "body",
+    "type": "blade",
+    "gender": "both",
+    "rare": 0,
+    "series_id": "54743",
+    "defense": {
+      "min": 15,
+      "max": 51
+    },
+    "resist": {
+      "fire": 0,
+      "water": 0,
+      "thunder": 0,
+      "ice": 0,
+      "dragon": 0
+    },
+    "slots": 3,
+    "skills": {},
+    "torso_up": false
+  },
+  {
+    "name": "三眼の首飾り",
+    "part": "body",
+    "type": "gun",
+    "gender": "both",
+    "rare": 0,
+    "series_id": "54743",
+    "defense": {
+      "min": 15,
+      "max": 51
+    },
+    "resist": {
+      "fire": 0,
+      "water": 0,
+      "thunder": 0,
+      "ice": 0,
+      "dragon": 0
+    },
+    "slots": 3,
+    "skills": {},
+    "torso_up": false
+  },
+  {
+    "name": "三眼の腕輪",
+    "part": "arm",
+    "type": "blade",
+    "gender": "both",
+    "rare": 0,
+    "series_id": "54743",
+    "defense": {
+      "min": 15,
+      "max": 51
+    },
+    "resist": {
+      "fire": 0,
+      "water": 0,
+      "thunder": 0,
+      "ice": 0,
+      "dragon": 0
+    },
+    "slots": 3,
+    "skills": {},
+    "torso_up": false
+  },
+  {
+    "name": "三眼の腕輪",
+    "part": "arm",
+    "type": "gun",
+    "gender": "both",
+    "rare": 0,
+    "series_id": "54743",
+    "defense": {
+      "min": 15,
+      "max": 51
+    },
+    "resist": {
+      "fire": 0,
+      "water": 0,
+      "thunder": 0,
+      "ice": 0,
+      "dragon": 0
+    },
+    "slots": 3,
+    "skills": {},
+    "torso_up": false
+  },
+  {
+    "name": "三眼の腰飾り",
+    "part": "waist",
+    "type": "blade",
+    "gender": "both",
+    "rare": 0,
+    "series_id": "54743",
+    "defense": {
+      "min": 15,
+      "max": 51
+    },
+    "resist": {
+      "fire": 0,
+      "water": 0,
+      "thunder": 0,
+      "ice": 0,
+      "dragon": 0
+    },
+    "slots": 3,
+    "skills": {},
+    "torso_up": false
+  },
+  {
+    "name": "三眼の腰飾り",
+    "part": "waist",
+    "type": "gun",
+    "gender": "both",
+    "rare": 0,
+    "series_id": "54743",
+    "defense": {
+      "min": 15,
+      "max": 51
+    },
+    "resist": {
+      "fire": 0,
+      "water": 0,
+      "thunder": 0,
+      "ice": 0,
+      "dragon": 0
+    },
+    "slots": 3,
+    "skills": {},
+    "torso_up": false
+  },
+  {
+    "name": "三眼の足輪",
+    "part": "leg",
+    "type": "blade",
+    "gender": "both",
+    "rare": 0,
+    "series_id": "54743",
+    "defense": {
+      "min": 15,
+      "max": 51
+    },
+    "resist": {
+      "fire": 0,
+      "water": 0,
+      "thunder": 0,
+      "ice": 0,
+      "dragon": 0
+    },
+    "slots": 3,
+    "skills": {},
+    "torso_up": false
+  },
+  {
+    "name": "三眼の足輪",
+    "part": "leg",
+    "type": "gun",
+    "gender": "both",
+    "rare": 0,
+    "series_id": "54743",
+    "defense": {
+      "min": 15,
+      "max": 51
+    },
+    "resist": {
+      "fire": 0,
+      "water": 0,
+      "thunder": 0,
+      "ice": 0,
+      "dragon": 0
+    },
+    "slots": 3,
+    "skills": {},
+    "torso_up": false
+  },
+  {
     "name": "鶴寿の羽飾り",
     "part": "head",
     "type": "blade",
@@ -376,6 +1314,54 @@
     "slots": 0,
     "skills": {
       "体力": 15
+    },
+    "torso_up": false
+  },
+  {
+    "name": "ガーグァフェイク",
+    "part": "head",
+    "type": "blade",
+    "gender": "both",
+    "rare": 0,
+    "series_id": "54bd5",
+    "defense": {
+      "min": 8,
+      "max": 33
+    },
+    "resist": {
+      "fire": -3,
+      "water": -2,
+      "thunder": -2,
+      "ice": 1,
+      "dragon": 0
+    },
+    "slots": 0,
+    "skills": {
+      "観察眼": 7
+    },
+    "torso_up": false
+  },
+  {
+    "name": "ガーグァフェイク",
+    "part": "head",
+    "type": "gun",
+    "gender": "both",
+    "rare": 0,
+    "series_id": "54bd5",
+    "defense": {
+      "min": 8,
+      "max": 33
+    },
+    "resist": {
+      "fire": -3,
+      "water": -2,
+      "thunder": -2,
+      "ice": 1,
+      "dragon": 0
+    },
+    "slots": 0,
+    "skills": {
+      "観察眼": 7
     },
     "torso_up": false
   },
@@ -428,6 +1414,56 @@
     "torso_up": false
   },
   {
+    "name": "ファンゴＸフェイク",
+    "part": "head",
+    "type": "blade",
+    "gender": "both",
+    "rare": 0,
+    "series_id": "560ea",
+    "defense": {
+      "min": 44,
+      "max": 71
+    },
+    "resist": {
+      "fire": 0,
+      "water": 4,
+      "thunder": -2,
+      "ice": 0,
+      "dragon": 0
+    },
+    "slots": 0,
+    "skills": {
+      "底力": 9,
+      "加護": -3
+    },
+    "torso_up": false
+  },
+  {
+    "name": "ファンゴＸフェイク",
+    "part": "head",
+    "type": "gun",
+    "gender": "both",
+    "rare": 0,
+    "series_id": "560ea",
+    "defense": {
+      "min": 44,
+      "max": 71
+    },
+    "resist": {
+      "fire": 0,
+      "water": 4,
+      "thunder": -2,
+      "ice": 0,
+      "dragon": 0
+    },
+    "slots": 0,
+    "skills": {
+      "底力": 9,
+      "加護": -3
+    },
+    "torso_up": false
+  },
+  {
     "name": "ベルナ・フィオーレ",
     "part": "head",
     "type": "blade",
@@ -472,6 +1508,700 @@
     "slots": 0,
     "skills": {
       "広域": 15
+    },
+    "torso_up": false
+  },
+  {
+    "name": "アイルーフェイク",
+    "part": "head",
+    "type": "blade",
+    "gender": "both",
+    "rare": 0,
+    "series_id": "56b95",
+    "defense": {
+      "min": 8,
+      "max": 33
+    },
+    "resist": {
+      "fire": 2,
+      "water": 2,
+      "thunder": 2,
+      "ice": 0,
+      "dragon": 2
+    },
+    "slots": 0,
+    "skills": {
+      "爆弾強化": 7
+    },
+    "torso_up": false
+  },
+  {
+    "name": "アイルーフェイク",
+    "part": "head",
+    "type": "gun",
+    "gender": "both",
+    "rare": 0,
+    "series_id": "56b95",
+    "defense": {
+      "min": 8,
+      "max": 33
+    },
+    "resist": {
+      "fire": 2,
+      "water": 2,
+      "thunder": 2,
+      "ice": 0,
+      "dragon": 2
+    },
+    "slots": 0,
+    "skills": {
+      "爆弾強化": 7
+    },
+    "torso_up": false
+  },
+  {
+    "name": "ロックラックＸスーツ",
+    "part": "body",
+    "type": "blade",
+    "gender": "both",
+    "rare": 0,
+    "series_id": "5703b",
+    "defense": {
+      "min": 36,
+      "max": 63
+    },
+    "resist": {
+      "fire": 1,
+      "water": 0,
+      "thunder": 0,
+      "ice": 0,
+      "dragon": 2
+    },
+    "slots": 1,
+    "skills": {
+      "運搬": 6,
+      "耐暑": 2
+    },
+    "torso_up": false
+  },
+  {
+    "name": "ロックラックＸスーツ",
+    "part": "body",
+    "type": "gun",
+    "gender": "both",
+    "rare": 0,
+    "series_id": "5703b",
+    "defense": {
+      "min": 36,
+      "max": 63
+    },
+    "resist": {
+      "fire": 1,
+      "water": 0,
+      "thunder": 0,
+      "ice": 0,
+      "dragon": 2
+    },
+    "slots": 1,
+    "skills": {
+      "運搬": 6,
+      "耐暑": 2
+    },
+    "torso_up": false
+  },
+  {
+    "name": "ロックラックＸコイル",
+    "part": "waist",
+    "type": "blade",
+    "gender": "both",
+    "rare": 0,
+    "series_id": "5703b",
+    "defense": {
+      "min": 36,
+      "max": 63
+    },
+    "resist": {
+      "fire": 1,
+      "water": 0,
+      "thunder": 0,
+      "ice": 0,
+      "dragon": 2
+    },
+    "slots": 1,
+    "skills": {
+      "運搬": 3,
+      "耐暑": 4
+    },
+    "torso_up": false
+  },
+  {
+    "name": "ロックラックＸコイル",
+    "part": "waist",
+    "type": "gun",
+    "gender": "both",
+    "rare": 0,
+    "series_id": "5703b",
+    "defense": {
+      "min": 36,
+      "max": 63
+    },
+    "resist": {
+      "fire": 1,
+      "water": 0,
+      "thunder": 0,
+      "ice": 0,
+      "dragon": 2
+    },
+    "slots": 1,
+    "skills": {
+      "運搬": 3,
+      "耐暑": 4
+    },
+    "torso_up": false
+  },
+  {
+    "name": "ロックラックＸブーツ",
+    "part": "leg",
+    "type": "blade",
+    "gender": "both",
+    "rare": 0,
+    "series_id": "5703b",
+    "defense": {
+      "min": 36,
+      "max": 63
+    },
+    "resist": {
+      "fire": 1,
+      "water": 0,
+      "thunder": 0,
+      "ice": 0,
+      "dragon": 2
+    },
+    "slots": 1,
+    "skills": {
+      "運搬": 4,
+      "耐暑": 4
+    },
+    "torso_up": false
+  },
+  {
+    "name": "ロックラックＸブーツ",
+    "part": "leg",
+    "type": "gun",
+    "gender": "both",
+    "rare": 0,
+    "series_id": "5703b",
+    "defense": {
+      "min": 36,
+      "max": 63
+    },
+    "resist": {
+      "fire": 1,
+      "water": 0,
+      "thunder": 0,
+      "ice": 0,
+      "dragon": 2
+    },
+    "slots": 1,
+    "skills": {
+      "運搬": 4,
+      "耐暑": 4
+    },
+    "torso_up": false
+  },
+  {
+    "name": "最高級ユアミタオル",
+    "part": "head",
+    "type": "blade",
+    "gender": "both",
+    "rare": 0,
+    "series_id": "5737e",
+    "defense": {
+      "min": 42,
+      "max": 69
+    },
+    "resist": {
+      "fire": -2,
+      "water": -2,
+      "thunder": -2,
+      "ice": -2,
+      "dragon": 0
+    },
+    "slots": 1,
+    "skills": {
+      "剥ぎ取り": 3,
+      "泡沫": 3,
+      "水属性攻撃": 3
+    },
+    "torso_up": false
+  },
+  {
+    "name": "最高級ユアミタオル",
+    "part": "head",
+    "type": "gun",
+    "gender": "both",
+    "rare": 0,
+    "series_id": "5737e",
+    "defense": {
+      "min": 42,
+      "max": 69
+    },
+    "resist": {
+      "fire": -2,
+      "water": -2,
+      "thunder": -2,
+      "ice": -2,
+      "dragon": 0
+    },
+    "slots": 1,
+    "skills": {
+      "剥ぎ取り": 3,
+      "泡沫": 3,
+      "水属性攻撃": 3
+    },
+    "torso_up": false
+  },
+  {
+    "name": "最高級ユアミスガタ",
+    "part": "body",
+    "type": "blade",
+    "gender": "both",
+    "rare": 0,
+    "series_id": "5737e",
+    "defense": {
+      "min": 42,
+      "max": 69
+    },
+    "resist": {
+      "fire": -2,
+      "water": -2,
+      "thunder": -2,
+      "ice": -2,
+      "dragon": 0
+    },
+    "slots": 1,
+    "skills": {
+      "剥ぎ取り": 3,
+      "泡沫": 3,
+      "水属性攻撃": 1
+    },
+    "torso_up": false
+  },
+  {
+    "name": "最高級ユアミスガタ",
+    "part": "body",
+    "type": "gun",
+    "gender": "both",
+    "rare": 0,
+    "series_id": "5737e",
+    "defense": {
+      "min": 42,
+      "max": 69
+    },
+    "resist": {
+      "fire": -2,
+      "water": -2,
+      "thunder": -2,
+      "ice": -2,
+      "dragon": 0
+    },
+    "slots": 1,
+    "skills": {
+      "剥ぎ取り": 3,
+      "泡沫": 3,
+      "水属性攻撃": 1
+    },
+    "torso_up": false
+  },
+  {
+    "name": "最高級ユアミリスト",
+    "part": "arm",
+    "type": "blade",
+    "gender": "both",
+    "rare": 0,
+    "series_id": "5737e",
+    "defense": {
+      "min": 42,
+      "max": 69
+    },
+    "resist": {
+      "fire": -2,
+      "water": -2,
+      "thunder": -2,
+      "ice": -2,
+      "dragon": 0
+    },
+    "slots": 2,
+    "skills": {
+      "剥ぎ取り": 4,
+      "泡沫": 2,
+      "水属性攻撃": 2
+    },
+    "torso_up": false
+  },
+  {
+    "name": "最高級ユアミリスト",
+    "part": "arm",
+    "type": "gun",
+    "gender": "both",
+    "rare": 0,
+    "series_id": "5737e",
+    "defense": {
+      "min": 42,
+      "max": 69
+    },
+    "resist": {
+      "fire": -2,
+      "water": -2,
+      "thunder": -2,
+      "ice": -2,
+      "dragon": 0
+    },
+    "slots": 2,
+    "skills": {
+      "剥ぎ取り": 4,
+      "泡沫": 2,
+      "水属性攻撃": 2
+    },
+    "torso_up": false
+  },
+  {
+    "name": "最高級ユアミサンダル",
+    "part": "leg",
+    "type": "blade",
+    "gender": "both",
+    "rare": 0,
+    "series_id": "5737e",
+    "defense": {
+      "min": 42,
+      "max": 69
+    },
+    "resist": {
+      "fire": -2,
+      "water": -2,
+      "thunder": -2,
+      "ice": -2,
+      "dragon": 0
+    },
+    "slots": 1,
+    "skills": {
+      "剥ぎ取り": 5,
+      "泡沫": 2,
+      "水属性攻撃": 3
+    },
+    "torso_up": false
+  },
+  {
+    "name": "最高級ユアミサンダル",
+    "part": "leg",
+    "type": "gun",
+    "gender": "both",
+    "rare": 0,
+    "series_id": "5737e",
+    "defense": {
+      "min": 42,
+      "max": 69
+    },
+    "resist": {
+      "fire": -2,
+      "water": -2,
+      "thunder": -2,
+      "ice": -2,
+      "dragon": 0
+    },
+    "slots": 1,
+    "skills": {
+      "剥ぎ取り": 5,
+      "泡沫": 2,
+      "水属性攻撃": 3
+    },
+    "torso_up": false
+  },
+  {
+    "name": "モスフェイク",
+    "part": "head",
+    "type": "blade",
+    "gender": "both",
+    "rare": 0,
+    "series_id": "577b5",
+    "defense": {
+      "min": 5,
+      "max": 29
+    },
+    "resist": {
+      "fire": 0,
+      "water": 0,
+      "thunder": 0,
+      "ice": 0,
+      "dragon": 0
+    },
+    "slots": 1,
+    "skills": {
+      "食いしん坊": 6
+    },
+    "torso_up": false
+  },
+  {
+    "name": "モスフェイク",
+    "part": "head",
+    "type": "gun",
+    "gender": "both",
+    "rare": 0,
+    "series_id": "577b5",
+    "defense": {
+      "min": 5,
+      "max": 29
+    },
+    "resist": {
+      "fire": 0,
+      "water": 0,
+      "thunder": 0,
+      "ice": 0,
+      "dragon": 0
+    },
+    "slots": 1,
+    "skills": {
+      "食いしん坊": 6
+    },
+    "torso_up": false
+  },
+  {
+    "name": "モスブレスト",
+    "part": "body",
+    "type": "blade",
+    "gender": "both",
+    "rare": 0,
+    "series_id": "577b5",
+    "defense": {
+      "min": 5,
+      "max": 29
+    },
+    "resist": {
+      "fire": 0,
+      "water": 0,
+      "thunder": 0,
+      "ice": 0,
+      "dragon": 0
+    },
+    "slots": 1,
+    "skills": {
+      "食いしん坊": 2
+    },
+    "torso_up": false
+  },
+  {
+    "name": "モスブレスト",
+    "part": "body",
+    "type": "gun",
+    "gender": "both",
+    "rare": 0,
+    "series_id": "577b5",
+    "defense": {
+      "min": 5,
+      "max": 29
+    },
+    "resist": {
+      "fire": 0,
+      "water": 0,
+      "thunder": 0,
+      "ice": 0,
+      "dragon": 0
+    },
+    "slots": 1,
+    "skills": {
+      "食いしん坊": 2
+    },
+    "torso_up": false
+  },
+  {
+    "name": "モスパンチ",
+    "part": "arm",
+    "type": "blade",
+    "gender": "both",
+    "rare": 0,
+    "series_id": "577b5",
+    "defense": {
+      "min": 5,
+      "max": 29
+    },
+    "resist": {
+      "fire": 0,
+      "water": 0,
+      "thunder": 0,
+      "ice": 0,
+      "dragon": 0
+    },
+    "slots": 1,
+    "skills": {
+      "食いしん坊": 4
+    },
+    "torso_up": false
+  },
+  {
+    "name": "モスパンチ",
+    "part": "arm",
+    "type": "gun",
+    "gender": "both",
+    "rare": 0,
+    "series_id": "577b5",
+    "defense": {
+      "min": 5,
+      "max": 29
+    },
+    "resist": {
+      "fire": 0,
+      "water": 0,
+      "thunder": 0,
+      "ice": 0,
+      "dragon": 0
+    },
+    "slots": 1,
+    "skills": {
+      "食いしん坊": 4
+    },
+    "torso_up": false
+  },
+  {
+    "name": "モスヒップ",
+    "part": "waist",
+    "type": "blade",
+    "gender": "both",
+    "rare": 0,
+    "series_id": "577b5",
+    "defense": {
+      "min": 5,
+      "max": 29
+    },
+    "resist": {
+      "fire": 0,
+      "water": 0,
+      "thunder": 0,
+      "ice": 0,
+      "dragon": 0
+    },
+    "slots": 2,
+    "skills": {
+      "食いしん坊": 1
+    },
+    "torso_up": false
+  },
+  {
+    "name": "モスヒップ",
+    "part": "waist",
+    "type": "gun",
+    "gender": "both",
+    "rare": 0,
+    "series_id": "577b5",
+    "defense": {
+      "min": 5,
+      "max": 29
+    },
+    "resist": {
+      "fire": 0,
+      "water": 0,
+      "thunder": 0,
+      "ice": 0,
+      "dragon": 0
+    },
+    "slots": 2,
+    "skills": {
+      "食いしん坊": 1
+    },
+    "torso_up": false
+  },
+  {
+    "name": "モスフット",
+    "part": "leg",
+    "type": "blade",
+    "gender": "both",
+    "rare": 0,
+    "series_id": "577b5",
+    "defense": {
+      "min": 5,
+      "max": 29
+    },
+    "resist": {
+      "fire": 0,
+      "water": 0,
+      "thunder": 0,
+      "ice": 0,
+      "dragon": 0
+    },
+    "slots": 0,
+    "skills": {
+      "食いしん坊": 3
+    },
+    "torso_up": false
+  },
+  {
+    "name": "モスフット",
+    "part": "leg",
+    "type": "gun",
+    "gender": "both",
+    "rare": 0,
+    "series_id": "577b5",
+    "defense": {
+      "min": 5,
+      "max": 29
+    },
+    "resist": {
+      "fire": 0,
+      "water": 0,
+      "thunder": 0,
+      "ice": 0,
+      "dragon": 0
+    },
+    "slots": 0,
+    "skills": {
+      "食いしん坊": 3
+    },
+    "torso_up": false
+  },
+  {
+    "name": "アイアンＳベルト",
+    "part": "waist",
+    "type": "blade",
+    "gender": "both",
+    "rare": 0,
+    "series_id": "57db9",
+    "defense": {
+      "min": 16,
+      "max": 54
+    },
+    "resist": {
+      "fire": 0,
+      "water": 0,
+      "thunder": 3,
+      "ice": 0,
+      "dragon": 0
+    },
+    "slots": 0,
+    "skills": {
+      "対防御DOWN": 10
+    },
+    "torso_up": false
+  },
+  {
+    "name": "アイアンＳベルト",
+    "part": "waist",
+    "type": "gun",
+    "gender": "both",
+    "rare": 0,
+    "series_id": "57db9",
+    "defense": {
+      "min": 16,
+      "max": 54
+    },
+    "resist": {
+      "fire": 0,
+      "water": 0,
+      "thunder": 3,
+      "ice": 0,
+      "dragon": 0
+    },
+    "slots": 0,
+    "skills": {
+      "対防御DOWN": 10
     },
     "torso_up": false
   },
@@ -620,6 +2350,294 @@
     "torso_up": false
   },
   {
+    "name": "リモスＸフェイク",
+    "part": "head",
+    "type": "blade",
+    "gender": "both",
+    "rare": 0,
+    "series_id": "58497",
+    "defense": {
+      "min": 48,
+      "max": 90
+    },
+    "resist": {
+      "fire": -2,
+      "water": 2,
+      "thunder": -2,
+      "ice": -2,
+      "dragon": 0
+    },
+    "slots": 1,
+    "skills": {
+      "千里眼": 10
+    },
+    "torso_up": false
+  },
+  {
+    "name": "リモスＸフェイク",
+    "part": "head",
+    "type": "gun",
+    "gender": "both",
+    "rare": 0,
+    "series_id": "58497",
+    "defense": {
+      "min": 48,
+      "max": 90
+    },
+    "resist": {
+      "fire": -2,
+      "water": 2,
+      "thunder": -2,
+      "ice": -2,
+      "dragon": 0
+    },
+    "slots": 1,
+    "skills": {
+      "千里眼": 10
+    },
+    "torso_up": false
+  },
+  {
+    "name": "モスＳフェイク",
+    "part": "head",
+    "type": "blade",
+    "gender": "both",
+    "rare": 0,
+    "series_id": "5870b",
+    "defense": {
+      "min": 19,
+      "max": 57
+    },
+    "resist": {
+      "fire": 0,
+      "water": 0,
+      "thunder": 0,
+      "ice": 0,
+      "dragon": 0
+    },
+    "slots": 1,
+    "skills": {
+      "茸食": 2
+    },
+    "torso_up": false
+  },
+  {
+    "name": "モスＳフェイク",
+    "part": "head",
+    "type": "gun",
+    "gender": "both",
+    "rare": 0,
+    "series_id": "5870b",
+    "defense": {
+      "min": 19,
+      "max": 57
+    },
+    "resist": {
+      "fire": 0,
+      "water": 0,
+      "thunder": 0,
+      "ice": 0,
+      "dragon": 0
+    },
+    "slots": 1,
+    "skills": {
+      "茸食": 2
+    },
+    "torso_up": false
+  },
+  {
+    "name": "モスＳブレスト",
+    "part": "body",
+    "type": "blade",
+    "gender": "both",
+    "rare": 0,
+    "series_id": "5870b",
+    "defense": {
+      "min": 19,
+      "max": 57
+    },
+    "resist": {
+      "fire": 0,
+      "water": 0,
+      "thunder": 0,
+      "ice": 0,
+      "dragon": 0
+    },
+    "slots": 1,
+    "skills": {
+      "茸食": 1
+    },
+    "torso_up": false
+  },
+  {
+    "name": "モスＳブレスト",
+    "part": "body",
+    "type": "gun",
+    "gender": "both",
+    "rare": 0,
+    "series_id": "5870b",
+    "defense": {
+      "min": 19,
+      "max": 57
+    },
+    "resist": {
+      "fire": 0,
+      "water": 0,
+      "thunder": 0,
+      "ice": 0,
+      "dragon": 0
+    },
+    "slots": 1,
+    "skills": {
+      "茸食": 1
+    },
+    "torso_up": false
+  },
+  {
+    "name": "モスＳパンチ",
+    "part": "arm",
+    "type": "blade",
+    "gender": "both",
+    "rare": 0,
+    "series_id": "5870b",
+    "defense": {
+      "min": 19,
+      "max": 57
+    },
+    "resist": {
+      "fire": 0,
+      "water": 0,
+      "thunder": 0,
+      "ice": 0,
+      "dragon": 0
+    },
+    "slots": 1,
+    "skills": {
+      "茸食": 2
+    },
+    "torso_up": false
+  },
+  {
+    "name": "モスＳパンチ",
+    "part": "arm",
+    "type": "gun",
+    "gender": "both",
+    "rare": 0,
+    "series_id": "5870b",
+    "defense": {
+      "min": 19,
+      "max": 57
+    },
+    "resist": {
+      "fire": 0,
+      "water": 0,
+      "thunder": 0,
+      "ice": 0,
+      "dragon": 0
+    },
+    "slots": 1,
+    "skills": {
+      "茸食": 2
+    },
+    "torso_up": false
+  },
+  {
+    "name": "モスＳヒップ",
+    "part": "waist",
+    "type": "blade",
+    "gender": "both",
+    "rare": 0,
+    "series_id": "5870b",
+    "defense": {
+      "min": 19,
+      "max": 57
+    },
+    "resist": {
+      "fire": 0,
+      "water": 0,
+      "thunder": 0,
+      "ice": 0,
+      "dragon": 0
+    },
+    "slots": 2,
+    "skills": {
+      "茸食": 1
+    },
+    "torso_up": false
+  },
+  {
+    "name": "モスＳヒップ",
+    "part": "waist",
+    "type": "gun",
+    "gender": "both",
+    "rare": 0,
+    "series_id": "5870b",
+    "defense": {
+      "min": 19,
+      "max": 57
+    },
+    "resist": {
+      "fire": 0,
+      "water": 0,
+      "thunder": 0,
+      "ice": 0,
+      "dragon": 0
+    },
+    "slots": 2,
+    "skills": {
+      "茸食": 1
+    },
+    "torso_up": false
+  },
+  {
+    "name": "モスＳフット",
+    "part": "leg",
+    "type": "blade",
+    "gender": "both",
+    "rare": 0,
+    "series_id": "5870b",
+    "defense": {
+      "min": 19,
+      "max": 57
+    },
+    "resist": {
+      "fire": 0,
+      "water": 0,
+      "thunder": 0,
+      "ice": 0,
+      "dragon": 0
+    },
+    "slots": 0,
+    "skills": {
+      "茸食": 4
+    },
+    "torso_up": false
+  },
+  {
+    "name": "モスＳフット",
+    "part": "leg",
+    "type": "gun",
+    "gender": "both",
+    "rare": 0,
+    "series_id": "5870b",
+    "defense": {
+      "min": 19,
+      "max": 57
+    },
+    "resist": {
+      "fire": 0,
+      "water": 0,
+      "thunder": 0,
+      "ice": 0,
+      "dragon": 0
+    },
+    "slots": 0,
+    "skills": {
+      "茸食": 4
+    },
+    "torso_up": false
+  },
+  {
     "name": "ポッケ・ネーヴェ",
     "part": "head",
     "type": "blade",
@@ -664,6 +2682,206 @@
     "slots": 0,
     "skills": {
       "寒冷適応": 10
+    },
+    "torso_up": false
+  },
+  {
+    "name": "高級ユアミタオル",
+    "part": "head",
+    "type": "blade",
+    "gender": "both",
+    "rare": 0,
+    "series_id": "594a3",
+    "defense": {
+      "min": 15,
+      "max": 53
+    },
+    "resist": {
+      "fire": -2,
+      "water": -2,
+      "thunder": -2,
+      "ice": -2,
+      "dragon": 0
+    },
+    "slots": 1,
+    "skills": {
+      "剥ぎ取り": 3,
+      "泡沫": 2
+    },
+    "torso_up": false
+  },
+  {
+    "name": "高級ユアミタオル",
+    "part": "head",
+    "type": "gun",
+    "gender": "both",
+    "rare": 0,
+    "series_id": "594a3",
+    "defense": {
+      "min": 15,
+      "max": 53
+    },
+    "resist": {
+      "fire": -2,
+      "water": -2,
+      "thunder": -2,
+      "ice": -2,
+      "dragon": 0
+    },
+    "slots": 1,
+    "skills": {
+      "剥ぎ取り": 3,
+      "泡沫": 2
+    },
+    "torso_up": false
+  },
+  {
+    "name": "高級ユアミスガタ",
+    "part": "body",
+    "type": "blade",
+    "gender": "both",
+    "rare": 0,
+    "series_id": "594a3",
+    "defense": {
+      "min": 15,
+      "max": 53
+    },
+    "resist": {
+      "fire": -2,
+      "water": -2,
+      "thunder": -2,
+      "ice": -2,
+      "dragon": 0
+    },
+    "slots": 1,
+    "skills": {
+      "剥ぎ取り": 2,
+      "泡沫": 3
+    },
+    "torso_up": false
+  },
+  {
+    "name": "高級ユアミスガタ",
+    "part": "body",
+    "type": "gun",
+    "gender": "both",
+    "rare": 0,
+    "series_id": "594a3",
+    "defense": {
+      "min": 15,
+      "max": 53
+    },
+    "resist": {
+      "fire": -2,
+      "water": -2,
+      "thunder": -2,
+      "ice": -2,
+      "dragon": 0
+    },
+    "slots": 1,
+    "skills": {
+      "剥ぎ取り": 2,
+      "泡沫": 3
+    },
+    "torso_up": false
+  },
+  {
+    "name": "高級ユアミリスト",
+    "part": "arm",
+    "type": "blade",
+    "gender": "both",
+    "rare": 0,
+    "series_id": "594a3",
+    "defense": {
+      "min": 15,
+      "max": 53
+    },
+    "resist": {
+      "fire": -2,
+      "water": -2,
+      "thunder": -2,
+      "ice": -2,
+      "dragon": 0
+    },
+    "slots": 1,
+    "skills": {
+      "剥ぎ取り": 3,
+      "泡沫": 2
+    },
+    "torso_up": false
+  },
+  {
+    "name": "高級ユアミリスト",
+    "part": "arm",
+    "type": "gun",
+    "gender": "both",
+    "rare": 0,
+    "series_id": "594a3",
+    "defense": {
+      "min": 15,
+      "max": 53
+    },
+    "resist": {
+      "fire": -2,
+      "water": -2,
+      "thunder": -2,
+      "ice": -2,
+      "dragon": 0
+    },
+    "slots": 1,
+    "skills": {
+      "剥ぎ取り": 3,
+      "泡沫": 2
+    },
+    "torso_up": false
+  },
+  {
+    "name": "高級ユアミサンダル",
+    "part": "leg",
+    "type": "blade",
+    "gender": "both",
+    "rare": 0,
+    "series_id": "594a3",
+    "defense": {
+      "min": 15,
+      "max": 53
+    },
+    "resist": {
+      "fire": -2,
+      "water": -2,
+      "thunder": -2,
+      "ice": -2,
+      "dragon": 0
+    },
+    "slots": 1,
+    "skills": {
+      "剥ぎ取り": 3,
+      "泡沫": 2
+    },
+    "torso_up": false
+  },
+  {
+    "name": "高級ユアミサンダル",
+    "part": "leg",
+    "type": "gun",
+    "gender": "both",
+    "rare": 0,
+    "series_id": "594a3",
+    "defense": {
+      "min": 15,
+      "max": 53
+    },
+    "resist": {
+      "fire": -2,
+      "water": -2,
+      "thunder": -2,
+      "ice": -2,
+      "dragon": 0
+    },
+    "slots": 1,
+    "skills": {
+      "剥ぎ取り": 3,
+      "泡沫": 2
     },
     "torso_up": false
   },
@@ -716,6 +2934,254 @@
     "torso_up": false
   },
   {
+    "name": "ロックラックＳスーツ",
+    "part": "body",
+    "type": "blade",
+    "gender": "both",
+    "rare": 0,
+    "series_id": "598b9",
+    "defense": {
+      "min": 15,
+      "max": 53
+    },
+    "resist": {
+      "fire": 1,
+      "water": 0,
+      "thunder": 0,
+      "ice": 0,
+      "dragon": 2
+    },
+    "slots": 1,
+    "skills": {
+      "運搬": 3,
+      "耐暑": 2
+    },
+    "torso_up": false
+  },
+  {
+    "name": "ロックラックＳスーツ",
+    "part": "body",
+    "type": "gun",
+    "gender": "both",
+    "rare": 0,
+    "series_id": "598b9",
+    "defense": {
+      "min": 15,
+      "max": 53
+    },
+    "resist": {
+      "fire": 1,
+      "water": 0,
+      "thunder": 0,
+      "ice": 0,
+      "dragon": 2
+    },
+    "slots": 1,
+    "skills": {
+      "運搬": 3,
+      "耐暑": 2
+    },
+    "torso_up": false
+  },
+  {
+    "name": "ロックラックＳコイル",
+    "part": "waist",
+    "type": "blade",
+    "gender": "both",
+    "rare": 0,
+    "series_id": "598b9",
+    "defense": {
+      "min": 15,
+      "max": 53
+    },
+    "resist": {
+      "fire": 1,
+      "water": 0,
+      "thunder": 0,
+      "ice": 0,
+      "dragon": 2
+    },
+    "slots": 1,
+    "skills": {
+      "運搬": 3,
+      "耐暑": 4
+    },
+    "torso_up": false
+  },
+  {
+    "name": "ロックラックＳコイル",
+    "part": "waist",
+    "type": "gun",
+    "gender": "both",
+    "rare": 0,
+    "series_id": "598b9",
+    "defense": {
+      "min": 15,
+      "max": 53
+    },
+    "resist": {
+      "fire": 1,
+      "water": 0,
+      "thunder": 0,
+      "ice": 0,
+      "dragon": 2
+    },
+    "slots": 1,
+    "skills": {
+      "運搬": 3,
+      "耐暑": 4
+    },
+    "torso_up": false
+  },
+  {
+    "name": "ロックラックＳブーツ",
+    "part": "leg",
+    "type": "blade",
+    "gender": "both",
+    "rare": 0,
+    "series_id": "598b9",
+    "defense": {
+      "min": 15,
+      "max": 53
+    },
+    "resist": {
+      "fire": 1,
+      "water": 0,
+      "thunder": 0,
+      "ice": 0,
+      "dragon": 2
+    },
+    "slots": 1,
+    "skills": {
+      "運搬": 4,
+      "耐暑": 4
+    },
+    "torso_up": false
+  },
+  {
+    "name": "ロックラックＳブーツ",
+    "part": "leg",
+    "type": "gun",
+    "gender": "both",
+    "rare": 0,
+    "series_id": "598b9",
+    "defense": {
+      "min": 15,
+      "max": 53
+    },
+    "resist": {
+      "fire": 1,
+      "water": 0,
+      "thunder": 0,
+      "ice": 0,
+      "dragon": 2
+    },
+    "slots": 1,
+    "skills": {
+      "運搬": 4,
+      "耐暑": 4
+    },
+    "torso_up": false
+  },
+  {
+    "name": "リモスＳフェイク",
+    "part": "head",
+    "type": "blade",
+    "gender": "both",
+    "rare": 0,
+    "series_id": "59979",
+    "defense": {
+      "min": 15,
+      "max": 53
+    },
+    "resist": {
+      "fire": -2,
+      "water": 2,
+      "thunder": -2,
+      "ice": -2,
+      "dragon": 0
+    },
+    "slots": 1,
+    "skills": {
+      "千里眼": 8
+    },
+    "torso_up": false
+  },
+  {
+    "name": "リモスＳフェイク",
+    "part": "head",
+    "type": "gun",
+    "gender": "both",
+    "rare": 0,
+    "series_id": "59979",
+    "defense": {
+      "min": 15,
+      "max": 53
+    },
+    "resist": {
+      "fire": -2,
+      "water": 2,
+      "thunder": -2,
+      "ice": -2,
+      "dragon": 0
+    },
+    "slots": 1,
+    "skills": {
+      "千里眼": 8
+    },
+    "torso_up": false
+  },
+  {
+    "name": "ファンゴＳフェイク",
+    "part": "head",
+    "type": "blade",
+    "gender": "both",
+    "rare": 0,
+    "series_id": "599a4",
+    "defense": {
+      "min": 20,
+      "max": 58
+    },
+    "resist": {
+      "fire": 0,
+      "water": 4,
+      "thunder": -2,
+      "ice": 0,
+      "dragon": 0
+    },
+    "slots": 0,
+    "skills": {
+      "底力": 8,
+      "加護": -3
+    },
+    "torso_up": false
+  },
+  {
+    "name": "ファンゴＳフェイク",
+    "part": "head",
+    "type": "gun",
+    "gender": "both",
+    "rare": 0,
+    "series_id": "599a4",
+    "defense": {
+      "min": 20,
+      "max": 58
+    },
+    "resist": {
+      "fire": 0,
+      "water": 4,
+      "thunder": -2,
+      "ice": 0,
+      "dragon": 0
+    },
+    "slots": 0,
+    "skills": {
+      "底力": 8,
+      "加護": -3
+    },
+    "torso_up": false
+  },
+  {
     "name": "隼刃の羽飾り",
     "part": "head",
     "type": "blade",
@@ -764,6 +3230,54 @@
     "torso_up": false
   },
   {
+    "name": "リモスフェイク",
+    "part": "head",
+    "type": "blade",
+    "gender": "both",
+    "rare": 0,
+    "series_id": "59b75",
+    "defense": {
+      "min": 8,
+      "max": 33
+    },
+    "resist": {
+      "fire": -2,
+      "water": 2,
+      "thunder": -2,
+      "ice": -2,
+      "dragon": 0
+    },
+    "slots": 0,
+    "skills": {
+      "千里眼": 7
+    },
+    "torso_up": false
+  },
+  {
+    "name": "リモスフェイク",
+    "part": "head",
+    "type": "gun",
+    "gender": "both",
+    "rare": 0,
+    "series_id": "59b75",
+    "defense": {
+      "min": 8,
+      "max": 33
+    },
+    "resist": {
+      "fire": -2,
+      "water": 2,
+      "thunder": -2,
+      "ice": -2,
+      "dragon": 0
+    },
+    "slots": 0,
+    "skills": {
+      "千里眼": 7
+    },
+    "torso_up": false
+  },
+  {
     "name": "切望のピアス",
     "part": "head",
     "type": "blade",
@@ -808,6 +3322,248 @@
     "slots": 3,
     "skills": {
       "運気": 11
+    },
+    "torso_up": false
+  },
+  {
+    "name": "ユアミタオル",
+    "part": "head",
+    "type": "blade",
+    "gender": "both",
+    "rare": 0,
+    "series_id": "5a034",
+    "defense": {
+      "min": 10,
+      "max": 35
+    },
+    "resist": {
+      "fire": -2,
+      "water": -2,
+      "thunder": -2,
+      "ice": -2,
+      "dragon": 0
+    },
+    "slots": 0,
+    "skills": {
+      "剥ぎ取り": 3
+    },
+    "torso_up": false
+  },
+  {
+    "name": "ユアミタオル",
+    "part": "head",
+    "type": "gun",
+    "gender": "both",
+    "rare": 0,
+    "series_id": "5a034",
+    "defense": {
+      "min": 10,
+      "max": 35
+    },
+    "resist": {
+      "fire": -2,
+      "water": -2,
+      "thunder": -2,
+      "ice": -2,
+      "dragon": 0
+    },
+    "slots": 0,
+    "skills": {
+      "剥ぎ取り": 3
+    },
+    "torso_up": false
+  },
+  {
+    "name": "ユアミスガタ",
+    "part": "body",
+    "type": "blade",
+    "gender": "both",
+    "rare": 0,
+    "series_id": "5a034",
+    "defense": {
+      "min": 10,
+      "max": 35
+    },
+    "resist": {
+      "fire": -2,
+      "water": -2,
+      "thunder": -2,
+      "ice": -2,
+      "dragon": 0
+    },
+    "slots": 0,
+    "skills": {
+      "剥ぎ取り": 2
+    },
+    "torso_up": false
+  },
+  {
+    "name": "ユアミスガタ",
+    "part": "body",
+    "type": "gun",
+    "gender": "both",
+    "rare": 0,
+    "series_id": "5a034",
+    "defense": {
+      "min": 10,
+      "max": 35
+    },
+    "resist": {
+      "fire": -2,
+      "water": -2,
+      "thunder": -2,
+      "ice": -2,
+      "dragon": 0
+    },
+    "slots": 0,
+    "skills": {
+      "剥ぎ取り": 2
+    },
+    "torso_up": false
+  },
+  {
+    "name": "ユアミリスト",
+    "part": "arm",
+    "type": "blade",
+    "gender": "both",
+    "rare": 0,
+    "series_id": "5a034",
+    "defense": {
+      "min": 10,
+      "max": 35
+    },
+    "resist": {
+      "fire": -2,
+      "water": -2,
+      "thunder": -2,
+      "ice": -2,
+      "dragon": 0
+    },
+    "slots": 0,
+    "skills": {
+      "剥ぎ取り": 3
+    },
+    "torso_up": false
+  },
+  {
+    "name": "ユアミリスト",
+    "part": "arm",
+    "type": "gun",
+    "gender": "both",
+    "rare": 0,
+    "series_id": "5a034",
+    "defense": {
+      "min": 10,
+      "max": 35
+    },
+    "resist": {
+      "fire": -2,
+      "water": -2,
+      "thunder": -2,
+      "ice": -2,
+      "dragon": 0
+    },
+    "slots": 0,
+    "skills": {
+      "剥ぎ取り": 3
+    },
+    "torso_up": false
+  },
+  {
+    "name": "ユアミサンダル",
+    "part": "leg",
+    "type": "blade",
+    "gender": "both",
+    "rare": 0,
+    "series_id": "5a034",
+    "defense": {
+      "min": 10,
+      "max": 35
+    },
+    "resist": {
+      "fire": -2,
+      "water": -2,
+      "thunder": -2,
+      "ice": -2,
+      "dragon": 0
+    },
+    "slots": 0,
+    "skills": {
+      "剥ぎ取り": 3
+    },
+    "torso_up": false
+  },
+  {
+    "name": "ユアミサンダル",
+    "part": "leg",
+    "type": "gun",
+    "gender": "both",
+    "rare": 0,
+    "series_id": "5a034",
+    "defense": {
+      "min": 10,
+      "max": 35
+    },
+    "resist": {
+      "fire": -2,
+      "water": -2,
+      "thunder": -2,
+      "ice": -2,
+      "dragon": 0
+    },
+    "slots": 0,
+    "skills": {
+      "剥ぎ取り": 3
+    },
+    "torso_up": false
+  },
+  {
+    "name": "ガルルガＸフェイク",
+    "part": "head",
+    "type": "blade",
+    "gender": "both",
+    "rare": 0,
+    "series_id": "5a6b4",
+    "defense": {
+      "min": 51,
+      "max": 78
+    },
+    "resist": {
+      "fire": 3,
+      "water": -1,
+      "thunder": 2,
+      "ice": 0,
+      "dragon": 0
+    },
+    "slots": 0,
+    "skills": {
+      "聴覚保護": 10,
+      "加護": -5
+    },
+    "torso_up": false
+  },
+  {
+    "name": "ガルルガＸフェイク",
+    "part": "head",
+    "type": "gun",
+    "gender": "both",
+    "rare": 0,
+    "series_id": "5a6b4",
+    "defense": {
+      "min": 51,
+      "max": 78
+    },
+    "resist": {
+      "fire": 3,
+      "water": -1,
+      "thunder": 2,
+      "ice": 0,
+      "dragon": 0
+    },
+    "slots": 0,
+    "skills": {
+      "聴覚保護": 10,
+      "加護": -5
     },
     "torso_up": false
   },
@@ -956,6 +3712,54 @@
     "torso_up": false
   },
   {
+    "name": "ガルルガＳフェイク",
+    "part": "head",
+    "type": "blade",
+    "gender": "both",
+    "rare": 0,
+    "series_id": "5bd0a",
+    "defense": {
+      "min": 30,
+      "max": 68
+    },
+    "resist": {
+      "fire": 3,
+      "water": -1,
+      "thunder": 2,
+      "ice": 0,
+      "dragon": 0
+    },
+    "slots": 0,
+    "skills": {
+      "聴覚保護": 7
+    },
+    "torso_up": false
+  },
+  {
+    "name": "ガルルガＳフェイク",
+    "part": "head",
+    "type": "gun",
+    "gender": "both",
+    "rare": 0,
+    "series_id": "5bd0a",
+    "defense": {
+      "min": 30,
+      "max": 68
+    },
+    "resist": {
+      "fire": 3,
+      "water": -1,
+      "thunder": 2,
+      "ice": 0,
+      "dragon": 0
+    },
+    "slots": 0,
+    "skills": {
+      "聴覚保護": 7
+    },
+    "torso_up": false
+  },
+  {
     "name": "ユクモ・テルメ",
     "part": "head",
     "type": "blade",
@@ -1000,6 +3804,644 @@
     "slots": 0,
     "skills": {
       "風圧": 15
+    },
+    "torso_up": false
+  },
+  {
+    "name": "ガーグァＸフェイク",
+    "part": "head",
+    "type": "blade",
+    "gender": "both",
+    "rare": 0,
+    "series_id": "5d366",
+    "defense": {
+      "min": 34,
+      "max": 61
+    },
+    "resist": {
+      "fire": -3,
+      "water": -2,
+      "thunder": -2,
+      "ice": 1,
+      "dragon": 0
+    },
+    "slots": 1,
+    "skills": {
+      "観察眼": 10
+    },
+    "torso_up": false
+  },
+  {
+    "name": "ガーグァＸフェイク",
+    "part": "head",
+    "type": "gun",
+    "gender": "both",
+    "rare": 0,
+    "series_id": "5d366",
+    "defense": {
+      "min": 34,
+      "max": 61
+    },
+    "resist": {
+      "fire": -3,
+      "water": -2,
+      "thunder": -2,
+      "ice": 1,
+      "dragon": 0
+    },
+    "slots": 1,
+    "skills": {
+      "観察眼": 10
+    },
+    "torso_up": false
+  },
+  {
+    "name": "モスＸフェイク",
+    "part": "head",
+    "type": "blade",
+    "gender": "both",
+    "rare": 0,
+    "series_id": "5d3b6",
+    "defense": {
+      "min": 33,
+      "max": 60
+    },
+    "resist": {
+      "fire": 0,
+      "water": 0,
+      "thunder": 0,
+      "ice": 0,
+      "dragon": 0
+    },
+    "slots": 1,
+    "skills": {
+      "茸食": 3,
+      "食事": 1
+    },
+    "torso_up": false
+  },
+  {
+    "name": "モスＸフェイク",
+    "part": "head",
+    "type": "gun",
+    "gender": "both",
+    "rare": 0,
+    "series_id": "5d3b6",
+    "defense": {
+      "min": 33,
+      "max": 60
+    },
+    "resist": {
+      "fire": 0,
+      "water": 0,
+      "thunder": 0,
+      "ice": 0,
+      "dragon": 0
+    },
+    "slots": 1,
+    "skills": {
+      "茸食": 3,
+      "食事": 1
+    },
+    "torso_up": false
+  },
+  {
+    "name": "モスＸブレスト",
+    "part": "body",
+    "type": "blade",
+    "gender": "both",
+    "rare": 0,
+    "series_id": "5d3b6",
+    "defense": {
+      "min": 33,
+      "max": 60
+    },
+    "resist": {
+      "fire": 0,
+      "water": 0,
+      "thunder": 0,
+      "ice": 0,
+      "dragon": 0
+    },
+    "slots": 2,
+    "skills": {
+      "茸食": 2,
+      "食事": 1
+    },
+    "torso_up": false
+  },
+  {
+    "name": "モスＸブレスト",
+    "part": "body",
+    "type": "gun",
+    "gender": "both",
+    "rare": 0,
+    "series_id": "5d3b6",
+    "defense": {
+      "min": 33,
+      "max": 60
+    },
+    "resist": {
+      "fire": 0,
+      "water": 0,
+      "thunder": 0,
+      "ice": 0,
+      "dragon": 0
+    },
+    "slots": 2,
+    "skills": {
+      "茸食": 2,
+      "食事": 1
+    },
+    "torso_up": false
+  },
+  {
+    "name": "モスＸパンチ",
+    "part": "arm",
+    "type": "blade",
+    "gender": "both",
+    "rare": 0,
+    "series_id": "5d3b6",
+    "defense": {
+      "min": 33,
+      "max": 60
+    },
+    "resist": {
+      "fire": 0,
+      "water": 0,
+      "thunder": 0,
+      "ice": 0,
+      "dragon": 0
+    },
+    "slots": 1,
+    "skills": {
+      "茸食": 3,
+      "食事": 2
+    },
+    "torso_up": false
+  },
+  {
+    "name": "モスＸパンチ",
+    "part": "arm",
+    "type": "gun",
+    "gender": "both",
+    "rare": 0,
+    "series_id": "5d3b6",
+    "defense": {
+      "min": 33,
+      "max": 60
+    },
+    "resist": {
+      "fire": 0,
+      "water": 0,
+      "thunder": 0,
+      "ice": 0,
+      "dragon": 0
+    },
+    "slots": 1,
+    "skills": {
+      "茸食": 3,
+      "食事": 2
+    },
+    "torso_up": false
+  },
+  {
+    "name": "モスＸヒップ",
+    "part": "waist",
+    "type": "blade",
+    "gender": "both",
+    "rare": 0,
+    "series_id": "5d3b6",
+    "defense": {
+      "min": 33,
+      "max": 60
+    },
+    "resist": {
+      "fire": 0,
+      "water": 0,
+      "thunder": 0,
+      "ice": 0,
+      "dragon": 0
+    },
+    "slots": 2,
+    "skills": {
+      "茸食": 2,
+      "食事": 1
+    },
+    "torso_up": false
+  },
+  {
+    "name": "モスＸヒップ",
+    "part": "waist",
+    "type": "gun",
+    "gender": "both",
+    "rare": 0,
+    "series_id": "5d3b6",
+    "defense": {
+      "min": 33,
+      "max": 60
+    },
+    "resist": {
+      "fire": 0,
+      "water": 0,
+      "thunder": 0,
+      "ice": 0,
+      "dragon": 0
+    },
+    "slots": 2,
+    "skills": {
+      "茸食": 2,
+      "食事": 1
+    },
+    "torso_up": false
+  },
+  {
+    "name": "モスＸフット",
+    "part": "leg",
+    "type": "blade",
+    "gender": "both",
+    "rare": 0,
+    "series_id": "5d3b6",
+    "defense": {
+      "min": 33,
+      "max": 60
+    },
+    "resist": {
+      "fire": 0,
+      "water": 0,
+      "thunder": 0,
+      "ice": 0,
+      "dragon": 0
+    },
+    "slots": 0,
+    "skills": {
+      "茸食": 5,
+      "食事": 1
+    },
+    "torso_up": false
+  },
+  {
+    "name": "モスＸフット",
+    "part": "leg",
+    "type": "gun",
+    "gender": "both",
+    "rare": 0,
+    "series_id": "5d3b6",
+    "defense": {
+      "min": 33,
+      "max": 60
+    },
+    "resist": {
+      "fire": 0,
+      "water": 0,
+      "thunder": 0,
+      "ice": 0,
+      "dragon": 0
+    },
+    "slots": 0,
+    "skills": {
+      "茸食": 5,
+      "食事": 1
+    },
+    "torso_up": false
+  },
+  {
+    "name": "スキンライトＳベルト",
+    "part": "waist",
+    "type": "blade",
+    "gender": "both",
+    "rare": 0,
+    "series_id": "5dae0",
+    "defense": {
+      "min": 15,
+      "max": 53
+    },
+    "resist": {
+      "fire": 0,
+      "water": 0,
+      "thunder": 0,
+      "ice": 0,
+      "dragon": 0
+    },
+    "slots": 0,
+    "skills": {
+      "睡眠": 10
+    },
+    "torso_up": false
+  },
+  {
+    "name": "スキンライトＳベルト",
+    "part": "waist",
+    "type": "gun",
+    "gender": "both",
+    "rare": 0,
+    "series_id": "5dae0",
+    "defense": {
+      "min": 15,
+      "max": 53
+    },
+    "resist": {
+      "fire": 0,
+      "water": 0,
+      "thunder": 0,
+      "ice": 0,
+      "dragon": 0
+    },
+    "slots": 0,
+    "skills": {
+      "睡眠": 10
+    },
+    "torso_up": false
+  },
+  {
+    "name": "ブレイブヘッド",
+    "part": "head",
+    "type": "blade",
+    "gender": "both",
+    "rare": 0,
+    "series_id": "5db85",
+    "defense": {
+      "min": 8,
+      "max": 33
+    },
+    "resist": {
+      "fire": 0,
+      "water": 0,
+      "thunder": 0,
+      "ice": 0,
+      "dragon": 0
+    },
+    "slots": 2,
+    "skills": {
+      "火属性攻撃": 3
+    },
+    "torso_up": false
+  },
+  {
+    "name": "ブレイブヘッド",
+    "part": "head",
+    "type": "gun",
+    "gender": "both",
+    "rare": 0,
+    "series_id": "5db85",
+    "defense": {
+      "min": 8,
+      "max": 33
+    },
+    "resist": {
+      "fire": 0,
+      "water": 0,
+      "thunder": 0,
+      "ice": 0,
+      "dragon": 0
+    },
+    "slots": 2,
+    "skills": {
+      "火属性攻撃": 3
+    },
+    "torso_up": false
+  },
+  {
+    "name": "ブレイブベスト",
+    "part": "body",
+    "type": "blade",
+    "gender": "both",
+    "rare": 0,
+    "series_id": "5db85",
+    "defense": {
+      "min": 8,
+      "max": 33
+    },
+    "resist": {
+      "fire": 0,
+      "water": 0,
+      "thunder": 0,
+      "ice": 0,
+      "dragon": 0
+    },
+    "slots": 1,
+    "skills": {
+      "乗り": 3
+    },
+    "torso_up": false
+  },
+  {
+    "name": "ブレイブベスト",
+    "part": "body",
+    "type": "gun",
+    "gender": "both",
+    "rare": 0,
+    "series_id": "5db85",
+    "defense": {
+      "min": 8,
+      "max": 33
+    },
+    "resist": {
+      "fire": 0,
+      "water": 0,
+      "thunder": 0,
+      "ice": 0,
+      "dragon": 0
+    },
+    "slots": 1,
+    "skills": {
+      "乗り": 3
+    },
+    "torso_up": false
+  },
+  {
+    "name": "ブレイブグラブ",
+    "part": "arm",
+    "type": "blade",
+    "gender": "both",
+    "rare": 0,
+    "series_id": "5db85",
+    "defense": {
+      "min": 8,
+      "max": 33
+    },
+    "resist": {
+      "fire": 0,
+      "water": 0,
+      "thunder": 0,
+      "ice": 0,
+      "dragon": 0
+    },
+    "slots": 0,
+    "skills": {
+      "乗り": 5
+    },
+    "torso_up": false
+  },
+  {
+    "name": "ブレイブグラブ",
+    "part": "arm",
+    "type": "gun",
+    "gender": "both",
+    "rare": 0,
+    "series_id": "5db85",
+    "defense": {
+      "min": 8,
+      "max": 33
+    },
+    "resist": {
+      "fire": 0,
+      "water": 0,
+      "thunder": 0,
+      "ice": 0,
+      "dragon": 0
+    },
+    "slots": 0,
+    "skills": {
+      "乗り": 5
+    },
+    "torso_up": false
+  },
+  {
+    "name": "ブレイブベルト",
+    "part": "waist",
+    "type": "blade",
+    "gender": "both",
+    "rare": 0,
+    "series_id": "5db85",
+    "defense": {
+      "min": 8,
+      "max": 33
+    },
+    "resist": {
+      "fire": 0,
+      "water": 0,
+      "thunder": 0,
+      "ice": 0,
+      "dragon": 0
+    },
+    "slots": 1,
+    "skills": {
+      "乗り": 2,
+      "火属性攻撃": 3
+    },
+    "torso_up": false
+  },
+  {
+    "name": "ブレイブベルト",
+    "part": "waist",
+    "type": "gun",
+    "gender": "both",
+    "rare": 0,
+    "series_id": "5db85",
+    "defense": {
+      "min": 8,
+      "max": 33
+    },
+    "resist": {
+      "fire": 0,
+      "water": 0,
+      "thunder": 0,
+      "ice": 0,
+      "dragon": 0
+    },
+    "slots": 1,
+    "skills": {
+      "乗り": 2,
+      "火属性攻撃": 3
+    },
+    "torso_up": false
+  },
+  {
+    "name": "ブレイブパンツ",
+    "part": "leg",
+    "type": "blade",
+    "gender": "both",
+    "rare": 0,
+    "series_id": "5db85",
+    "defense": {
+      "min": 8,
+      "max": 33
+    },
+    "resist": {
+      "fire": 0,
+      "water": 0,
+      "thunder": 0,
+      "ice": 0,
+      "dragon": 0
+    },
+    "slots": 1,
+    "skills": {
+      "火属性攻撃": 4
+    },
+    "torso_up": false
+  },
+  {
+    "name": "ブレイブパンツ",
+    "part": "leg",
+    "type": "gun",
+    "gender": "both",
+    "rare": 0,
+    "series_id": "5db85",
+    "defense": {
+      "min": 8,
+      "max": 33
+    },
+    "resist": {
+      "fire": 0,
+      "water": 0,
+      "thunder": 0,
+      "ice": 0,
+      "dragon": 0
+    },
+    "slots": 1,
+    "skills": {
+      "火属性攻撃": 4
+    },
+    "torso_up": false
+  },
+  {
+    "name": "ブルファンゴフェイク",
+    "part": "head",
+    "type": "blade",
+    "gender": "both",
+    "rare": 0,
+    "series_id": "5e0b5",
+    "defense": {
+      "min": 8,
+      "max": 32
+    },
+    "resist": {
+      "fire": 0,
+      "water": 4,
+      "thunder": -2,
+      "ice": 0,
+      "dragon": 0
+    },
+    "slots": 0,
+    "skills": {
+      "底力": 7,
+      "加護": -3
+    },
+    "torso_up": false
+  },
+  {
+    "name": "ブルファンゴフェイク",
+    "part": "head",
+    "type": "gun",
+    "gender": "both",
+    "rare": 0,
+    "series_id": "5e0b5",
+    "defense": {
+      "min": 8,
+      "max": 32
+    },
+    "resist": {
+      "fire": 0,
+      "water": 4,
+      "thunder": -2,
+      "ice": 0,
+      "dragon": 0
+    },
+    "slots": 0,
+    "skills": {
+      "底力": 7,
+      "加護": -3
     },
     "torso_up": false
   },
@@ -1100,6 +4542,102 @@
     "torso_up": false
   },
   {
+    "name": "スキンライトベルト",
+    "part": "waist",
+    "type": "blade",
+    "gender": "both",
+    "rare": 0,
+    "series_id": "5eab5",
+    "defense": {
+      "min": 5,
+      "max": 29
+    },
+    "resist": {
+      "fire": 0,
+      "water": 0,
+      "thunder": 0,
+      "ice": 0,
+      "dragon": 0
+    },
+    "slots": 1,
+    "skills": {
+      "睡眠": 8
+    },
+    "torso_up": false
+  },
+  {
+    "name": "スキンライトベルト",
+    "part": "waist",
+    "type": "gun",
+    "gender": "both",
+    "rare": 0,
+    "series_id": "5eab5",
+    "defense": {
+      "min": 5,
+      "max": 29
+    },
+    "resist": {
+      "fire": 0,
+      "water": 0,
+      "thunder": 0,
+      "ice": 0,
+      "dragon": 0
+    },
+    "slots": 1,
+    "skills": {
+      "睡眠": 8
+    },
+    "torso_up": false
+  },
+  {
+    "name": "アイルーＳフェイク",
+    "part": "head",
+    "type": "blade",
+    "gender": "both",
+    "rare": 0,
+    "series_id": "5eb40",
+    "defense": {
+      "min": 15,
+      "max": 53
+    },
+    "resist": {
+      "fire": 2,
+      "water": 2,
+      "thunder": 2,
+      "ice": 0,
+      "dragon": 2
+    },
+    "slots": 1,
+    "skills": {
+      "爆弾強化": 8
+    },
+    "torso_up": false
+  },
+  {
+    "name": "アイルーＳフェイク",
+    "part": "head",
+    "type": "gun",
+    "gender": "both",
+    "rare": 0,
+    "series_id": "5eb40",
+    "defense": {
+      "min": 15,
+      "max": 53
+    },
+    "resist": {
+      "fire": 2,
+      "water": 2,
+      "thunder": 2,
+      "ice": 0,
+      "dragon": 2
+    },
+    "slots": 1,
+    "skills": {
+      "爆弾強化": 8
+    },
+    "torso_up": false
+  },
+  {
     "name": "知略の眼鏡Ｘ",
     "part": "head",
     "type": "blade",
@@ -1144,6 +4682,880 @@
     "slots": 0,
     "skills": {
       "調合数": 10
+    },
+    "torso_up": false
+  },
+  {
+    "name": "ベルダーターバン",
+    "part": "head",
+    "type": "blade",
+    "gender": "both",
+    "rare": 0,
+    "series_id": "a5365",
+    "defense": {
+      "min": 2,
+      "max": 26
+    },
+    "resist": {
+      "fire": 0,
+      "water": 1,
+      "thunder": 0,
+      "ice": 0,
+      "dragon": 0
+    },
+    "slots": 1,
+    "skills": {
+      "加護": 3
+    },
+    "torso_up": false
+  },
+  {
+    "name": "ベルダーターバン",
+    "part": "head",
+    "type": "gun",
+    "gender": "both",
+    "rare": 0,
+    "series_id": "a5365",
+    "defense": {
+      "min": 2,
+      "max": 26
+    },
+    "resist": {
+      "fire": 0,
+      "water": 1,
+      "thunder": 0,
+      "ice": 0,
+      "dragon": 0
+    },
+    "slots": 1,
+    "skills": {
+      "加護": 3
+    },
+    "torso_up": false
+  },
+  {
+    "name": "ベルダーメイル",
+    "part": "body",
+    "type": "blade",
+    "gender": "both",
+    "rare": 0,
+    "series_id": "a5365",
+    "defense": {
+      "min": 2,
+      "max": 26
+    },
+    "resist": {
+      "fire": 0,
+      "water": 1,
+      "thunder": 0,
+      "ice": 0,
+      "dragon": 0
+    },
+    "slots": 1,
+    "skills": {
+      "加護": 2
+    },
+    "torso_up": false
+  },
+  {
+    "name": "ベルダーメイル",
+    "part": "body",
+    "type": "gun",
+    "gender": "both",
+    "rare": 0,
+    "series_id": "a5365",
+    "defense": {
+      "min": 2,
+      "max": 26
+    },
+    "resist": {
+      "fire": 0,
+      "water": 1,
+      "thunder": 0,
+      "ice": 0,
+      "dragon": 0
+    },
+    "slots": 1,
+    "skills": {
+      "加護": 2
+    },
+    "torso_up": false
+  },
+  {
+    "name": "ベルダーアーム",
+    "part": "arm",
+    "type": "blade",
+    "gender": "both",
+    "rare": 0,
+    "series_id": "a5365",
+    "defense": {
+      "min": 2,
+      "max": 26
+    },
+    "resist": {
+      "fire": 0,
+      "water": 1,
+      "thunder": 0,
+      "ice": 0,
+      "dragon": 0
+    },
+    "slots": 1,
+    "skills": {
+      "加護": 2
+    },
+    "torso_up": false
+  },
+  {
+    "name": "ベルダーアーム",
+    "part": "arm",
+    "type": "gun",
+    "gender": "both",
+    "rare": 0,
+    "series_id": "a5365",
+    "defense": {
+      "min": 2,
+      "max": 26
+    },
+    "resist": {
+      "fire": 0,
+      "water": 1,
+      "thunder": 0,
+      "ice": 0,
+      "dragon": 0
+    },
+    "slots": 1,
+    "skills": {
+      "加護": 2
+    },
+    "torso_up": false
+  },
+  {
+    "name": "ベルダーベルト",
+    "part": "waist",
+    "type": "blade",
+    "gender": "both",
+    "rare": 0,
+    "series_id": "a5365",
+    "defense": {
+      "min": 2,
+      "max": 26
+    },
+    "resist": {
+      "fire": 0,
+      "water": 1,
+      "thunder": 0,
+      "ice": 0,
+      "dragon": 0
+    },
+    "slots": 1,
+    "skills": {
+      "笛": 6
+    },
+    "torso_up": false
+  },
+  {
+    "name": "ベルダーベルト",
+    "part": "waist",
+    "type": "gun",
+    "gender": "both",
+    "rare": 0,
+    "series_id": "a5365",
+    "defense": {
+      "min": 2,
+      "max": 26
+    },
+    "resist": {
+      "fire": 0,
+      "water": 1,
+      "thunder": 0,
+      "ice": 0,
+      "dragon": 0
+    },
+    "slots": 1,
+    "skills": {
+      "笛": 6
+    },
+    "torso_up": false
+  },
+  {
+    "name": "ベルダーグリーヴ",
+    "part": "leg",
+    "type": "blade",
+    "gender": "both",
+    "rare": 0,
+    "series_id": "a5365",
+    "defense": {
+      "min": 2,
+      "max": 26
+    },
+    "resist": {
+      "fire": 0,
+      "water": 1,
+      "thunder": 0,
+      "ice": 0,
+      "dragon": 0
+    },
+    "slots": 0,
+    "skills": {
+      "加護": 3
+    },
+    "torso_up": false
+  },
+  {
+    "name": "ベルダーグリーヴ",
+    "part": "leg",
+    "type": "gun",
+    "gender": "both",
+    "rare": 0,
+    "series_id": "a5365",
+    "defense": {
+      "min": 2,
+      "max": 26
+    },
+    "resist": {
+      "fire": 0,
+      "water": 1,
+      "thunder": 0,
+      "ice": 0,
+      "dragon": 0
+    },
+    "slots": 0,
+    "skills": {
+      "加護": 3
+    },
+    "torso_up": false
+  },
+  {
+    "name": "ロックラックスーツ",
+    "part": "body",
+    "type": "blade",
+    "gender": "both",
+    "rare": 0,
+    "series_id": "b57b5",
+    "defense": {
+      "min": 2,
+      "max": 26
+    },
+    "resist": {
+      "fire": 1,
+      "water": 0,
+      "thunder": 0,
+      "ice": 0,
+      "dragon": 2
+    },
+    "slots": 1,
+    "skills": {
+      "運搬": 3,
+      "耐暑": 1
+    },
+    "torso_up": false
+  },
+  {
+    "name": "ロックラックスーツ",
+    "part": "body",
+    "type": "gun",
+    "gender": "both",
+    "rare": 0,
+    "series_id": "b57b5",
+    "defense": {
+      "min": 2,
+      "max": 26
+    },
+    "resist": {
+      "fire": 1,
+      "water": 0,
+      "thunder": 0,
+      "ice": 0,
+      "dragon": 2
+    },
+    "slots": 1,
+    "skills": {
+      "運搬": 3,
+      "耐暑": 1
+    },
+    "torso_up": false
+  },
+  {
+    "name": "ロックラックコイル",
+    "part": "waist",
+    "type": "blade",
+    "gender": "both",
+    "rare": 0,
+    "series_id": "b57b5",
+    "defense": {
+      "min": 2,
+      "max": 26
+    },
+    "resist": {
+      "fire": 1,
+      "water": 0,
+      "thunder": 0,
+      "ice": 0,
+      "dragon": 2
+    },
+    "slots": 0,
+    "skills": {
+      "運搬": 3,
+      "耐暑": 2
+    },
+    "torso_up": false
+  },
+  {
+    "name": "ロックラックコイル",
+    "part": "waist",
+    "type": "gun",
+    "gender": "both",
+    "rare": 0,
+    "series_id": "b57b5",
+    "defense": {
+      "min": 2,
+      "max": 26
+    },
+    "resist": {
+      "fire": 1,
+      "water": 0,
+      "thunder": 0,
+      "ice": 0,
+      "dragon": 2
+    },
+    "slots": 0,
+    "skills": {
+      "運搬": 3,
+      "耐暑": 2
+    },
+    "torso_up": false
+  },
+  {
+    "name": "ロックラックブーツ",
+    "part": "leg",
+    "type": "blade",
+    "gender": "both",
+    "rare": 0,
+    "series_id": "b57b5",
+    "defense": {
+      "min": 2,
+      "max": 26
+    },
+    "resist": {
+      "fire": 1,
+      "water": 0,
+      "thunder": 0,
+      "ice": 0,
+      "dragon": 2
+    },
+    "slots": 0,
+    "skills": {
+      "運搬": 4,
+      "耐暑": 1
+    },
+    "torso_up": false
+  },
+  {
+    "name": "ロックラックブーツ",
+    "part": "leg",
+    "type": "gun",
+    "gender": "both",
+    "rare": 0,
+    "series_id": "b57b5",
+    "defense": {
+      "min": 2,
+      "max": 26
+    },
+    "resist": {
+      "fire": 1,
+      "water": 0,
+      "thunder": 0,
+      "ice": 0,
+      "dragon": 2
+    },
+    "slots": 0,
+    "skills": {
+      "運搬": 4,
+      "耐暑": 1
+    },
+    "torso_up": false
+  },
+  {
+    "name": "マフモフフード",
+    "part": "head",
+    "type": "blade",
+    "gender": "both",
+    "rare": 0,
+    "series_id": "d5845",
+    "defense": {
+      "min": 2,
+      "max": 26
+    },
+    "resist": {
+      "fire": -1,
+      "water": 0,
+      "thunder": 0,
+      "ice": 2,
+      "dragon": 0
+    },
+    "slots": 2,
+    "skills": {
+      "耐寒": 1
+    },
+    "torso_up": false
+  },
+  {
+    "name": "マフモフフード",
+    "part": "head",
+    "type": "gun",
+    "gender": "both",
+    "rare": 0,
+    "series_id": "d5845",
+    "defense": {
+      "min": 2,
+      "max": 26
+    },
+    "resist": {
+      "fire": -1,
+      "water": 0,
+      "thunder": 0,
+      "ice": 2,
+      "dragon": 0
+    },
+    "slots": 2,
+    "skills": {
+      "耐寒": 1
+    },
+    "torso_up": false
+  },
+  {
+    "name": "マフモフジャケット",
+    "part": "body",
+    "type": "blade",
+    "gender": "both",
+    "rare": 0,
+    "series_id": "d5845",
+    "defense": {
+      "min": 2,
+      "max": 26
+    },
+    "resist": {
+      "fire": -1,
+      "water": 0,
+      "thunder": 0,
+      "ice": 2,
+      "dragon": 0
+    },
+    "slots": 0,
+    "skills": {
+      "耐寒": 6
+    },
+    "torso_up": false
+  },
+  {
+    "name": "マフモフジャケット",
+    "part": "body",
+    "type": "gun",
+    "gender": "both",
+    "rare": 0,
+    "series_id": "d5845",
+    "defense": {
+      "min": 2,
+      "max": 26
+    },
+    "resist": {
+      "fire": -1,
+      "water": 0,
+      "thunder": 0,
+      "ice": 2,
+      "dragon": 0
+    },
+    "slots": 0,
+    "skills": {
+      "耐寒": 6
+    },
+    "torso_up": false
+  },
+  {
+    "name": "マフモフミトン",
+    "part": "arm",
+    "type": "blade",
+    "gender": "both",
+    "rare": 0,
+    "series_id": "d5845",
+    "defense": {
+      "min": 2,
+      "max": 26
+    },
+    "resist": {
+      "fire": -1,
+      "water": 0,
+      "thunder": 0,
+      "ice": 2,
+      "dragon": 0
+    },
+    "slots": 2,
+    "skills": {
+      "耐寒": 2
+    },
+    "torso_up": false
+  },
+  {
+    "name": "マフモフミトン",
+    "part": "arm",
+    "type": "gun",
+    "gender": "both",
+    "rare": 0,
+    "series_id": "d5845",
+    "defense": {
+      "min": 2,
+      "max": 26
+    },
+    "resist": {
+      "fire": -1,
+      "water": 0,
+      "thunder": 0,
+      "ice": 2,
+      "dragon": 0
+    },
+    "slots": 2,
+    "skills": {
+      "耐寒": 2
+    },
+    "torso_up": false
+  },
+  {
+    "name": "マフモフコート",
+    "part": "waist",
+    "type": "blade",
+    "gender": "both",
+    "rare": 0,
+    "series_id": "d5845",
+    "defense": {
+      "min": 2,
+      "max": 26
+    },
+    "resist": {
+      "fire": -1,
+      "water": 0,
+      "thunder": 0,
+      "ice": 2,
+      "dragon": 0
+    },
+    "slots": 1,
+    "skills": {
+      "耐寒": 2
+    },
+    "torso_up": false
+  },
+  {
+    "name": "マフモフコート",
+    "part": "waist",
+    "type": "gun",
+    "gender": "both",
+    "rare": 0,
+    "series_id": "d5845",
+    "defense": {
+      "min": 2,
+      "max": 26
+    },
+    "resist": {
+      "fire": -1,
+      "water": 0,
+      "thunder": 0,
+      "ice": 2,
+      "dragon": 0
+    },
+    "slots": 1,
+    "skills": {
+      "耐寒": 2
+    },
+    "torso_up": false
+  },
+  {
+    "name": "マフモフブーツ",
+    "part": "leg",
+    "type": "blade",
+    "gender": "both",
+    "rare": 0,
+    "series_id": "d5845",
+    "defense": {
+      "min": 2,
+      "max": 26
+    },
+    "resist": {
+      "fire": -1,
+      "water": 0,
+      "thunder": 0,
+      "ice": 2,
+      "dragon": 0
+    },
+    "slots": 0,
+    "skills": {
+      "耐寒": 4
+    },
+    "torso_up": false
+  },
+  {
+    "name": "マフモフブーツ",
+    "part": "leg",
+    "type": "gun",
+    "gender": "both",
+    "rare": 0,
+    "series_id": "d5845",
+    "defense": {
+      "min": 2,
+      "max": 26
+    },
+    "resist": {
+      "fire": -1,
+      "water": 0,
+      "thunder": 0,
+      "ice": 2,
+      "dragon": 0
+    },
+    "slots": 0,
+    "skills": {
+      "耐寒": 4
+    },
+    "torso_up": false
+  },
+  {
+    "name": "ユクモノカサ",
+    "part": "head",
+    "type": "blade",
+    "gender": "both",
+    "rare": 0,
+    "series_id": "d5d85",
+    "defense": {
+      "min": 2,
+      "max": 26
+    },
+    "resist": {
+      "fire": 0,
+      "water": 0,
+      "thunder": 1,
+      "ice": 0,
+      "dragon": 0
+    },
+    "slots": 1,
+    "skills": {
+      "達人": 2
+    },
+    "torso_up": false
+  },
+  {
+    "name": "ユクモノカサ",
+    "part": "head",
+    "type": "gun",
+    "gender": "both",
+    "rare": 0,
+    "series_id": "d5d85",
+    "defense": {
+      "min": 2,
+      "max": 26
+    },
+    "resist": {
+      "fire": 0,
+      "water": 0,
+      "thunder": 1,
+      "ice": 0,
+      "dragon": 0
+    },
+    "slots": 1,
+    "skills": {
+      "達人": 2
+    },
+    "torso_up": false
+  },
+  {
+    "name": "ユクモノドウギ",
+    "part": "body",
+    "type": "blade",
+    "gender": "both",
+    "rare": 0,
+    "series_id": "d5d85",
+    "defense": {
+      "min": 2,
+      "max": 26
+    },
+    "resist": {
+      "fire": 0,
+      "water": 0,
+      "thunder": 1,
+      "ice": 0,
+      "dragon": 0
+    },
+    "slots": 0,
+    "skills": {
+      "達人": 4,
+      "回避性能": 2
+    },
+    "torso_up": false
+  },
+  {
+    "name": "ユクモノドウギ",
+    "part": "body",
+    "type": "gun",
+    "gender": "both",
+    "rare": 0,
+    "series_id": "d5d85",
+    "defense": {
+      "min": 2,
+      "max": 26
+    },
+    "resist": {
+      "fire": 0,
+      "water": 0,
+      "thunder": 1,
+      "ice": 0,
+      "dragon": 0
+    },
+    "slots": 0,
+    "skills": {
+      "達人": 4,
+      "回避性能": 2
+    },
+    "torso_up": false
+  },
+  {
+    "name": "ユクモノコテ",
+    "part": "arm",
+    "type": "blade",
+    "gender": "both",
+    "rare": 0,
+    "series_id": "d5d85",
+    "defense": {
+      "min": 2,
+      "max": 26
+    },
+    "resist": {
+      "fire": 0,
+      "water": 0,
+      "thunder": 1,
+      "ice": 0,
+      "dragon": 0
+    },
+    "slots": 1,
+    "skills": {
+      "達人": 2,
+      "回避性能": 1
+    },
+    "torso_up": false
+  },
+  {
+    "name": "ユクモノコテ",
+    "part": "arm",
+    "type": "gun",
+    "gender": "both",
+    "rare": 0,
+    "series_id": "d5d85",
+    "defense": {
+      "min": 2,
+      "max": 26
+    },
+    "resist": {
+      "fire": 0,
+      "water": 0,
+      "thunder": 1,
+      "ice": 0,
+      "dragon": 0
+    },
+    "slots": 1,
+    "skills": {
+      "達人": 2,
+      "回避性能": 1
+    },
+    "torso_up": false
+  },
+  {
+    "name": "ユクモノオビ",
+    "part": "waist",
+    "type": "blade",
+    "gender": "both",
+    "rare": 0,
+    "series_id": "d5d85",
+    "defense": {
+      "min": 2,
+      "max": 26
+    },
+    "resist": {
+      "fire": 0,
+      "water": 0,
+      "thunder": 1,
+      "ice": 0,
+      "dragon": 0
+    },
+    "slots": 1,
+    "skills": {
+      "達人": 2
+    },
+    "torso_up": false
+  },
+  {
+    "name": "ユクモノオビ",
+    "part": "waist",
+    "type": "gun",
+    "gender": "both",
+    "rare": 0,
+    "series_id": "d5d85",
+    "defense": {
+      "min": 2,
+      "max": 26
+    },
+    "resist": {
+      "fire": 0,
+      "water": 0,
+      "thunder": 1,
+      "ice": 0,
+      "dragon": 0
+    },
+    "slots": 1,
+    "skills": {
+      "達人": 2
+    },
+    "torso_up": false
+  },
+  {
+    "name": "ユクモノハカマ",
+    "part": "leg",
+    "type": "blade",
+    "gender": "both",
+    "rare": 0,
+    "series_id": "d5d85",
+    "defense": {
+      "min": 2,
+      "max": 26
+    },
+    "resist": {
+      "fire": 0,
+      "water": 0,
+      "thunder": 1,
+      "ice": 0,
+      "dragon": 0
+    },
+    "slots": 2,
+    "skills": {
+      "回避性能": 2
+    },
+    "torso_up": false
+  },
+  {
+    "name": "ユクモノハカマ",
+    "part": "leg",
+    "type": "gun",
+    "gender": "both",
+    "rare": 0,
+    "series_id": "d5d85",
+    "defense": {
+      "min": 2,
+      "max": 26
+    },
+    "resist": {
+      "fire": 0,
+      "water": 0,
+      "thunder": 1,
+      "ice": 0,
+      "dragon": 0
+    },
+    "slots": 2,
+    "skills": {
+      "回避性能": 2
     },
     "torso_up": false
   }

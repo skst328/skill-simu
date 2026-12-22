@@ -1,23 +1,7 @@
 // 検索の速さを測る: node scripts/bench.ts
-import { readFileSync } from "node:fs"
 import { charmLabel, solve } from "../src/lib/solver/solve.ts"
-import type { Armor, Decoration, Gender, Job, Query, SkillSystem } from "../src/lib/solver/types.ts"
-
-const load = <T>(f: string): T => JSON.parse(readFileSync(new URL(`../data/${f}`, import.meta.url), "utf8"))
-// armor_manual.json は armor.json にない防具を足すためのもの
-const data = { armor: [...load<Armor[]>("armor.json"), ...load<Armor[]>("armor_manual.json")], decorations: load<Decoration[]>("decorations.json") }
-const skills = load<SkillSystem[]>("skills.json")
-
-// 発動スキル名 → { 系統: 必要ポイント }
-function targetsOf(names: string[]): Record<string, number> {
-  const t: Record<string, number> = {}
-  for (const n of names) {
-    const sys = skills.find((s) => s.skills.some((x) => x.name === n))
-    if (!sys) throw new Error(`スキルが見つかりません: ${n}`)
-    t[sys.system] = sys.skills.find((x) => x.name === n)!.points
-  }
-  return t
-}
+import type { Gender, Job, Query } from "../src/lib/solver/types.ts"
+import { data, targetsOf } from "./common.ts"
 
 const charm = { skills: { 痛撃: 6 }, slots: 3 }
 const cases: { label: string; job: Job; gender: Gender; weaponSlots: number; skills: string[] }[] = [

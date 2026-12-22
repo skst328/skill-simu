@@ -6,17 +6,9 @@ import { useCallback, useEffect, useState } from "react"
 
 import amuletsJson from "../../data/amulets.json"
 import { skillSystems } from "./catalog"
+import type { AmuletData, Range } from "./solver/charm-search"
 import type { Charm } from "./solver/types"
 
-interface Range {
-  min: number
-  max: number
-}
-interface AmuletData {
-  /** 鑑定前の名前（なぞのお守り など）。画面には出さない */
-  types: string[]
-  systems: { system: string; ranges: Record<string, { skill1?: Range; skill2?: Range }> }[]
-}
 const amulets = amuletsJson as unknown as AmuletData
 const rangesOf = new Map(amulets.systems.map((s) => [s.system, s.ranges]))
 

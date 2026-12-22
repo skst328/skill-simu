@@ -173,7 +173,7 @@ function Row({ result: r, targets, mixed, action, onOpen }: RowProps) {
           {mixed && (
             <div className="mb-1.5 flex w-max items-center gap-4">
               <span className="text-muted-foreground">武器スロ{weaponSlots || "なし"}</span>
-              <SkillNames skills={allSkills(r, targets)} />
+              <SkillNames skills={allSkills(r, r.targets ?? targets)} />
             </div>
           )}
           <div className="flex w-max items-center gap-4 tabular-nums">

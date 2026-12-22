@@ -48,7 +48,7 @@ function Body({ item: { result: r, targets, action } }: { item: ResultItem }) {
       </div>
       <div className="grid gap-x-8 gap-y-6 p-5 text-xs md:grid-cols-[auto_1fr]">
         <Equipment result={r} />
-        <Points result={r} targets={targets} />
+        <Points result={r} targets={r.targets ?? targets} />
       </div>
     </>
   )

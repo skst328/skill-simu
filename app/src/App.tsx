@@ -22,6 +22,7 @@ import { useMySets } from "@/lib/myset"
 import { usePanelOpen } from "@/lib/panel"
 import { cn } from "@/lib/utils"
 import { type ThemeMode, useThemeMode } from "@/lib/theme"
+import { version } from "../package.json"
 
 const THEME_NEXT: Record<ThemeMode, ThemeMode> = { system: "light", light: "dark", dark: "system" }
 const THEME_LABEL: Record<ThemeMode, string> = { system: "システムに合わせる", light: "ライト", dark: "ダーク" }
@@ -71,7 +72,7 @@ export default function App() {
   const [conditions, setConditions] = useState<Conditions>(loadConditions)
   const { job, gender } = conditions
   useEffect(() => saveProfile({ job, gender }), [job, gender])
-  const { state, run, runExtra, reset } = useSolver()
+  const { state, run, runExtra, runCharms, reset } = useSolver()
   const charms = useCharms()
   const mysets = useMySets()
   const [tab, setTab] = useTab()
@@ -101,6 +102,12 @@ export default function App() {
       runExtra(toQuery(conditions, charms.charms), extraCandidates)
       showResults()
     },
+    onSearchCharms: () => {
+      // 登録した護石は使わない
+      const { job, gender, weaponSlots, targets, minDefense, minResist } = toQuery(conditions, [])
+      runCharms({ job, gender, weaponSlots, targets, minDefense, minResist })
+      showResults()
+    },
   }
   return (
     // 検索タブ（横に並べる幅があるとき）は、ページ全体を画面の高さに収め、条件欄と結果欄をそれぞれの中でスクロールさせる。
@@ -115,7 +122,7 @@ export default function App() {
       </div>
 
       {/*
-        ヘッダーは1行にまとめる（ロゴ・タブ・出典・表示モード）。縦の場所を結果の表に回すため。
+        ヘッダーは1行にまとめる（ロゴ・タブ・出典・バージョン・表示モード）。縦の場所を結果の表に回すため。
         下に区切り線を引き、選んでいるタブだけ青い下線を線に重ねる
       */}
       <header className="relative z-10 mx-auto w-full max-w-7xl px-3 pt-2 sm:px-6">
@@ -144,6 +151,8 @@ export default function App() {
           </nav>
           <div className="ml-auto flex shrink-0 items-center gap-3 pb-1.5">
             <span className="hidden text-xs text-muted-foreground md:inline">{CREDIT}</span>
+            {/* 幅が 360px より狭いと、タブに重なる */}
+            <span className="text-xs text-muted-foreground tabular-nums max-[359px]:hidden">v{version}</span>
             <ThemeSwitch />
           </div>
         </div>

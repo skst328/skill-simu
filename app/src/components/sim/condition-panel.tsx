@@ -1,4 +1,4 @@
-import { ListPlus, Minus, Plus, RotateCcw, Search, X } from "lucide-react"
+import { Gem, ListPlus, Minus, Plus, RotateCcw, Search, X } from "lucide-react"
 import { useState } from "react"
 
 import { Button } from "@/components/ui/button"
@@ -19,11 +19,12 @@ interface Props {
   charms: ReturnType<typeof useCharms>
   onSearch: () => void
   onSearchExtra: () => void
+  onSearchCharms: () => void
   running: boolean
   className?: string
 }
 
-export function ConditionPanel({ value, onChange, charms, onSearch, onSearchExtra, running, className }: Props) {
+export function ConditionPanel({ value, onChange, charms, onSearch, onSearchExtra, onSearchCharms, running, className }: Props) {
   const [dialogOpen, setDialogOpen] = useState(false)
   const charmCount = charms.charms.length
   // 絞り込みを初期値から変えているか（変えているときだけクリアを出す）
@@ -155,8 +156,8 @@ export function ConditionPanel({ value, onChange, charms, onSearch, onSearchExtr
         </Section>
       </div>
 
-      <div className="flex gap-2 border-t p-3">
-        <Button size="lg" className="flex-1" disabled={systems.length === 0 || running} onClick={onSearch}>
+      <div className="grid grid-cols-2 gap-2 border-t p-3">
+        <Button size="lg" className="col-span-2" disabled={systems.length === 0 || running} onClick={onSearch}>
           <Search />
           {running ? "検索中…" : "検索する"}
         </Button>
@@ -169,6 +170,16 @@ export function ConditionPanel({ value, onChange, charms, onSearch, onSearchExtr
         >
           <ListPlus />
           追加スキル
+        </Button>
+        <Button
+          variant="outline"
+          size="lg"
+          disabled={systems.length === 0 || running}
+          onClick={onSearchCharms}
+          title="今の条件を組める護石を探す"
+        >
+          <Gem />
+          護石検索
         </Button>
       </div>
     </aside>

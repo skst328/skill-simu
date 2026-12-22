@@ -8,6 +8,8 @@
  * 4. 5部位が決まったら、足りないポイントを空きスロットの装飾品で埋められるかを調べる。
  *    答えは「足りないポイント + 空きスロットの構成」ごとに覚えて使い回す。
  * 5. 胴系統倍加（倍加にする部位の組み合わせごと）とネセト一式は、場合分けして別に解く。
+ *
+ * solve は系統ごとの必要ポイントだけを見る。複合スキルで条件を満たす組み方は、solveCharms などが条件を書き換えて探す（compound.ts）。
  */
 import type {
   Armor,
@@ -21,11 +23,13 @@ import type {
   Result,
   SolveStats,
 } from "./types.ts"
+import { type Compound, covers, type Targets, targetsKey, waysToMeet, withCompound } from "./compound.ts"
 import { ELEMENTS, PARTS } from "./types.ts"
 
 export interface SolverData {
   armor: Armor[]
   decorations: Decoration[]
+  compounds: Compound[]
 }
 
 type Vec = number[]
@@ -39,7 +43,7 @@ interface Group {
 }
 
 /** スロットの置き場所。b[c-1] = 容量 c のスロットの数 */
-interface Pool {
+export interface Pool {
   b: [number, number, number]
   mult: number
   place: DecoPlace
@@ -119,7 +123,7 @@ function paretoFront(groups: Group[]): Group[] {
  * 系統 j の値を lo[j]..hi[j] に収めて、混合基数で1つの整数に詰める。
  * 2^53 を超えるときだけ文字列にする（系統がとても多いとき）。
  */
-function makeKey(lo: number[], hi: number[], poolRadix: number) {
+export function makeKey(lo: number[], hi: number[], poolRadix: number) {
   const D = lo.length
   const mul = new Array<number>(D)
   let total = poolRadix
@@ -146,7 +150,7 @@ function makeKey(lo: number[], hi: number[], poolRadix: number) {
 }
 
 /** 足りないポイントを、空きスロットに入る装飾品で埋める。使うスロットが最少（同じならマイナスが最少）の組み方を返す */
-function makeDecoSolver(decorations: Decoration[], systems: string[], stats: SolveStats, maxCapacity: number) {
+export function makeDecoSolver(decorations: Decoration[], systems: string[], stats: SolveStats, maxCapacity: number) {
   const D = systems.length
   const decos = decorations
     .map((d, index) => ({
@@ -404,12 +408,18 @@ function makeDecoSolver(decorations: Decoration[], systems: string[], stats: Sol
   // 防具の探索の上限計算用: 系統 j を1スロットあたり最大何ポイント得られるか
   /** 系統 j を r ポイント以上にするのに要るスロットの最少（minSlots の表を引く） */
   const slotsFor = (j: number, r: number) => minSlots[j * (MAX_NEED + 1) + Math.min(r, MAX_NEED)]
-  return { context, bestRatio: ratio[0], floor, singlePositive, slotsFor }
+  /** 不足 need を埋めるのに要るスロットの下限 */
+  const lowerSlots = (need: ArrayLike<number>) => {
+    let lower = 0
+    if (singlePositive) for (let j = 0; j < D; j++) if (need[j] > 0) lower += slotsFor(j, need[j])
+    return lower
+  }
+  return { context, bestRatio: ratio[0], floor, singlePositive, slotsFor, lowerSlots }
 }
 
 /** 職と性別で着られる防具（部位ごと）と、ネセト一式の防具（部位ごと）。追加スキル検索では何百回も使うので、職と性別ごとに覚えておく */
 const wearableCache = new WeakMap<SolverData, Map<string, { parts: Armor[][]; neset: Armor[][] }>>()
-function wearable(data: SolverData, q: Query) {
+export function wearable(data: SolverData, q: Pick<Query, "job" | "gender" | "armors">) {
   let byKey = wearableCache.get(data)
   if (!byKey) wearableCache.set(data, (byKey = new Map()))
   const key = `${q.job},${q.gender}`
@@ -431,6 +441,8 @@ function wearable(data: SolverData, q: Query) {
   return { parts: w.parts.map((list) => list.filter((a) => allowed.has(a))), neset: w.neset.map((list) => list.filter((a) => allowed.has(a))) }
 }
 
+export const emptyStats = (): SolveStats => ({ armorNodes: 0, decoSolves: 0, decoCacheHits: 0, feasibleCombos: 0, totalRows: 0, truncated: false, ms: 0 })
+
 /** 条件を満たす組み合わせに出てくる防具を集めるときの入れ物。組み合わせが cap を超えたら集めるのをやめる */
 interface Usage {
   cap: number
@@ -441,7 +453,7 @@ interface Usage {
 
 export function solve(data: SolverData, q: Query, usage?: Usage): { results: Result[]; stats: SolveStats } {
   const t0 = performance.now()
-  const stats: SolveStats = { armorNodes: 0, decoSolves: 0, decoCacheHits: 0, feasibleCombos: 0, totalRows: 0, truncated: false, ms: 0 }
+  const stats = emptyStats()
   const limit = q.limit ?? 500
   const minDefense = q.minDefense ?? 0
   const rowFilter: RowFilter = { minDefense, minResist: q.minResist ?? {} }
@@ -458,22 +470,14 @@ export function solve(data: SolverData, q: Query, usage?: Usage): { results: Res
     return t.length ? groupArmors(t, systems) : []
   })
 
-  // 場合分け: 通常 + 胴系統倍加（頭・腕・腰・脚のどこを倍加防具にするか）
-  const runs: Run[] = []
-  const multParts = [0, 2, 3, 4]
-  for (let mask = 0; mask < 16; mask++) {
-    const groups = normalGroups.slice()
-    let k = 0
-    let ok = true
-    multParts.forEach((p, i) => {
-      if (!(mask >> i & 1)) return
-      if (!torsoGroups[p].length) ok = false
-      groups[p] = torsoGroups[p]
-      k++
-    })
-    if (ok) runs.push({ groups, bodyMult: k + 1, charmMult: 1, need: target, neset: false })
-  }
-  // ネセト一式: 秘術10 → スキル加点+2（全系統 +2）、護石強化 8+2=10 → 護石系統倍加（護石のポイント2倍）
+  // 胴系統倍加の防具は、着けた部位の数だけ胴の倍率を上げる。
+  // 倍加なしから始めて、部位ごとに「その部位を倍加防具に替えた場合」を足していく
+  const runs: Run[] = [{ groups: normalGroups, bodyMult: 1, charmMult: 1, need: target, neset: false }]
+  torsoGroups.forEach((torso, part) => {
+    if (PARTS[part] === "body" || !torso.length) return
+    runs.push(...runs.map((r) => ({ ...r, groups: r.groups.with(part, torso), bodyMult: r.bodyMult + 1 })))
+  })
+  // ネセトを5部位そろえると、どの系統も2ポイント増え、護石のポイントとスロットは2倍に数える
   if (neset.every((list) => list.length === 1)) {
     runs.push({
       groups: neset.map((list) => groupArmors(list, systems)),
@@ -731,7 +735,7 @@ export function solve(data: SolverData, q: Query, usage?: Usage): { results: Res
   }
 
   stats.totalRows = top.length
-  const results = top.map((row) => toResult(row, data, q.charm))
+  const results = top.map((row) => toResult(row, data, q))
   stats.ms = performance.now() - t0
   return { results, stats }
 }
@@ -802,7 +806,7 @@ function addRows(c: Combo, top: TopRow[], limit: number, seen: Set<string>, stat
   walk(0, 0)
 }
 
-function toResult({ def, combo, armors, alternatives }: TopRow, data: SolverData, charm: Charm): Result {
+function toResult({ def, combo, armors, alternatives }: TopRow, data: SolverData, q: Query): Result {
   const resist = Object.fromEntries(ELEMENTS.map((e) => [e, armors.reduce((s, a) => s + a.resist[e], 0)])) as Record<Element, number>
   const decos: DecoUse[] = combo.sol.picks.map((pk) => ({
     name: data.decorations[pk.deco].name,
@@ -819,7 +823,8 @@ function toResult({ def, combo, armors, alternatives }: TopRow, data: SolverData
     usedSlots: combo.sol.used,
     totalSlots: combo.totalSlots,
     alternatives,
-    charm,
+    charm: q.charm,
+    targets: q.targets,
   }
 }
 
@@ -830,35 +835,63 @@ function toResult({ def, combo, armors, alternatives }: TopRow, data: SolverData
  * 同じなら先に登録したものを残す
  */
 function usefulCharms(charms: Charm[], systems: string[]): Charm[] {
-  const covers = (a: Charm, b: Charm) => a.slots >= b.slots && systems.every((s) => (a.skills[s] ?? 0) >= (b.skills[s] ?? 0))
+  const atLeast = (a: Charm, b: Charm) => a.slots >= b.slots && systems.every((s) => (a.skills[s] ?? 0) >= (b.skills[s] ?? 0))
   const minus = (c: Charm) => Object.values(c.skills).reduce((t, v) => t + Math.min(0, v), 0)
   const before = (d: Charm, j: number, c: Charm, i: number) => minus(d) > minus(c) || (minus(d) === minus(c) && j < i)
-  return charms.filter((c, i) => !charms.some((d, j) => j !== i && covers(d, c) && (!covers(c, d) || before(d, j, c, i))))
+  return charms.filter((c, i) => !charms.some((d, j) => j !== i && atLeast(d, c) && (!atLeast(c, d) || before(d, j, c, i))))
+}
+
+/** どの系統のポイントもスロットも、charms の中の最大をとった護石。これで組めなければ、charms のどれでも組めない */
+function bestOf(charms: Charm[]): Charm {
+  const best: Charm = { skills: {}, slots: 0 }
+  for (const c of charms) {
+    best.slots = Math.max(best.slots, c.slots)
+    for (const [s, p] of Object.entries(c.skills)) best.skills[s] = Math.max(best.skills[s] ?? 0, p)
+  }
+  return best
+}
+
+const canBuild = (data: SolverData, q: Query) => solve(data, { ...q, limit: 1, exists: true }).results.length > 0
+
+/** a の組み合わせ（ほかの候補も含む）が、すべて b の行に入っているか */
+function within(a: Result, b: Result): boolean {
+  const has = (p: number, x: Armor) => b.armors[p] === x || b.alternatives[p].includes(x)
+  return a.charm === b.charm && a.armors.every((x, p) => has(p, x)) && a.alternatives.every((list, p) => list.every((x) => has(p, x)))
 }
 
 /**
- * 登録した護石をまとめて検索する。護石ごとに上位 limit 件を集め、防御力の高い順に limit 件にまとめる
- * （どの護石の上位 limit 件にも入らない組み合わせは、まとめた上位 limit 件にも入らない）
+ * 登録した護石をまとめて検索する。条件の満たし方と護石の組ごとに上位 limit 件を集め、防御力の高い順に limit 件にまとめる
+ * （どの組の上位 limit 件にも入らない組み合わせは、まとめた上位 limit 件にも入らない）
  */
 export function solveCharms(data: SolverData, q: MultiQuery): { results: Result[]; stats: SolveStats } {
   const t0 = performance.now()
   const limit = q.limit ?? 500
-  const stats: SolveStats = { armorNodes: 0, decoSolves: 0, decoCacheHits: 0, feasibleCombos: 0, totalRows: 0, truncated: false, ms: 0 }
+  const stats = emptyStats()
+  const best = bestOf(q.charms)
   let all: Result[] = []
-  for (const charm of usefulCharms(q.charms, Object.keys(q.targets))) {
-    const r = solve(data, { ...q, charm })
-    stats.armorNodes += r.stats.armorNodes
-    stats.decoSolves += r.stats.decoSolves
-    stats.decoCacheHits += r.stats.decoCacheHits
-    stats.feasibleCombos += r.stats.feasibleCombos
-    stats.truncated ||= r.stats.truncated
-    all = all.concat(r.results)
-  }
-  // 同じ防御力なら、登録の順（先に登録した護石）を前にする。sort は安定なので並びが保たれる
-  all.sort((a, b) => b.defense - a.defense)
-  if (all.length > limit) {
-    all.length = limit
-    stats.truncated = true
+  for (const targets of waysToMeet(q.targets, data.compounds, (t) => canBuild(data, { ...q, charm: best, targets: t }))) {
+    const charms = usefulCharms(q.charms, Object.keys(targets))
+    if (charms.length > 1 && !canBuild(data, { ...q, charm: best, targets })) continue
+    for (const charm of charms) {
+      // すでに limit 件を超えているなら、その最後の行より防御力の低い組み合わせは探さなくてよい
+      const minDefense = stats.truncated && all.length === limit ? Math.max(q.minDefense ?? 0, all[limit - 1].defense) : q.minDefense
+      const r = solve(data, { ...q, charm, targets, minDefense })
+      stats.armorNodes += r.stats.armorNodes
+      stats.decoSolves += r.stats.decoSolves
+      stats.decoCacheHits += r.stats.decoCacheHits
+      stats.feasibleCombos += r.stats.feasibleCombos
+      stats.truncated ||= r.stats.truncated
+      // 同じ組み合わせが、別の満たし方でも見つかることがある
+      const others = all.filter((x) => x.targets !== targets && x.charm === charm)
+      const added = r.results.filter((x) => !others.some((o) => within(x, o)))
+      const covered = new Set(others.filter((o) => added.some((x) => within(o, x))))
+      // 同じ防御力なら、先に見つけたもの（そのままの条件、先に登録した護石）を前にする。sort は安定なので並びが保たれる
+      all = all.filter((x) => !covered.has(x)).concat(added).sort((a, b) => b.defense - a.defense)
+      if (all.length > limit) {
+        all.length = limit
+        stats.truncated = true
+      }
+    }
   }
   stats.totalRows = all.length
   stats.ms = performance.now() - t0
@@ -888,22 +921,41 @@ export function searchExtraSkills(
   candidates: ExtraCandidate[],
 ): { names: string[]; ms: number } {
   const t0 = performance.now()
-  const charms = usefulCharms(q.charms, Object.keys(q.targets))
+  const { compounds } = data
+  const best = bestOf(q.charms)
+  const ways = waysToMeet(q.targets, compounds, (t) => canBuild(data, { ...q, charm: best, targets: t }))
   // 足したあとの組み合わせは、今の条件も満たす。なので、今の条件を満たす組み合わせに出てくる防具だけを使えばよい。
   // 今の条件で組める組み合わせが多すぎるときは、集めるだけで時間がかかるので、集めるのをやめて全部の防具で調べる
-  const armorsOf = charms.map((charm) => {
+  // 足すスキルの系統のポイントが付いた護石は、今の条件では下位互換でも除かない
+  const checkers = usefulCharms(q.charms, [...new Set([...ways.flatMap((t) => Object.keys(t)), ...candidates.map((c) => c.system)])]).map((charm) => {
     const usage: Usage = { cap: 20000, combos: 0, armors: new Set(), overflow: false }
-    solve(data, { ...q, charm, minResist: {}, limit: Infinity }, usage)
-    return usage.overflow ? undefined : usage.armors
+    const alive = ways.filter((targets) => {
+      if (usage.overflow) return canBuild(data, { ...q, charm, targets })
+      const before = usage.combos
+      solve(data, { ...q, charm, targets, minResist: {}, limit: Infinity }, usage)
+      return usage.combos > before
+    })
+    const armors = usage.overflow ? undefined : usage.armors
+    const known = new Map<string, boolean>()
+    const ok = (targets: Targets) => {
+      const key = targetsKey(targets)
+      let v = known.get(key)
+      if (v === undefined) known.set(key, (v = canBuild(data, { ...q, charm, targets, armors })))
+      return v
+    }
+    return { alive, ok }
   })
+  /** 今の条件の満たし方 t に、系統 system の points を足した条件の満たし方 */
+  const extend = (t: Targets, system: string, points: number): Targets[] =>
+    covers(t, system, points, compounds)
+      ? [t]
+      : [{ ...t, [system]: points }, ...compounds.filter((c) => (c.gives[system] ?? 0) >= points).map((c) => withCompound(t, c))]
   const names: string[] = []
   for (const c of candidates) {
     const cur = q.targets[c.system] ?? 0
     for (const l of c.levels) {
       if (l.points <= cur) continue
-      const targets = { ...q.targets, [c.system]: l.points }
-      const ok = charms.some((charm, i) => armorsOf[i]?.size !== 0 && solve(data, { ...q, charm, targets, limit: 1, exists: true, armors: armorsOf[i] }).results.length > 0)
-      if (!ok) break
+      if (!checkers.some(({ alive, ok }) => alive.some((t) => extend(t, c.system, l.points).some(ok)))) break
       names.push(l.name)
     }
   }
