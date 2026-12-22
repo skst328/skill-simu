@@ -18,6 +18,7 @@ export function MySetPage({ store }: { store: ReturnType<typeof useMySets> }) {
         </div>
       ) : (
         <ResultTable
+          mixed
           items={sets.map((s) => ({
             key: s.id,
             result: s.result,

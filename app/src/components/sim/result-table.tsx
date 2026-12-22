@@ -2,6 +2,7 @@ import { useLayoutEffect, useRef, useState } from "react"
 
 import { activeSkills, pointTotals } from "@/lib/catalog"
 import { PART_LABEL } from "@/lib/labels"
+import { weaponSlotsOf } from "@/lib/weapon-slots"
 import type { Charm as CharmData, Result } from "@/lib/solver/types"
 import { PARTS } from "@/lib/solver/types"
 import { cn } from "@/lib/utils"
@@ -22,10 +23,21 @@ export interface ResultItem {
  * 装備の組み合わせの表。1件を1行（頭〜脚・護石）にして、上下の行で防具を見比べられるようにする。
  * 護石は列を細くするため、第1スキルと第2スキルを上下に分け、スロットを右に置く。
  * 2行目に防御力・耐性と、条件のほかに発動するスキルを出し、行を押すと装飾品とポイントの内訳をポップアップで出す。
+ * 条件の違う装備が並ぶとき（マイセット）は mixed を付ける。武器スロットと、条件の分も含めた発動スキルを、防具の下の行に出す。
  * 幅が足りないときは横にスクロールする。高さを決められたら（検索タブ）、縦もこの中でスクロールする。
  * 列の幅を全部の行でそろえるため、grid ではなく table で組む（1件ごとに tbody を分ける）
  */
-export function ResultTable({ items, footer, className }: { items: ResultItem[]; footer?: React.ReactNode; className?: string }) {
+export function ResultTable({
+  items,
+  mixed = false,
+  footer,
+  className,
+}: {
+  items: ResultItem[]
+  mixed?: boolean
+  footer?: React.ReactNode
+  className?: string
+}) {
   // 詳細を出している行。保存の状態が変わったときに新しい action を使うよう、行そのものではなく key で持つ
   const [selected, setSelected] = useState<ResultItem["key"] | null>(null)
   const current = items.find((it) => it.key === selected)
@@ -64,7 +76,7 @@ export function ResultTable({ items, footer, className }: { items: ResultItem[];
             <div className="scroll-thin min-h-0 flex-1 overflow-y-auto">
               <table ref={bodyRef} className="min-w-full text-xs">
                 {items.map((it) => (
-                  <Row key={it.key} result={it.result} targets={it.targets} action={it.action} onOpen={() => setSelected(it.key)} />
+                  <Row key={it.key} result={it.result} targets={it.targets} mixed={mixed} action={it.action} onOpen={() => setSelected(it.key)} />
                 ))}
               </table>
             </div>
@@ -107,8 +119,30 @@ function extraSkills(r: Result, targets: Record<string, number>) {
   return activeSkills(pointTotals(r)).filter((s) => targets[s.system] === undefined || s.points > targets[s.system])
 }
 
-function Row({ result: r, targets, action, onOpen }: { result: Result; targets: Record<string, number>; action?: React.ReactNode; onOpen: () => void }) {
-  const extra = extraSkills(r, targets)
+/** 発動するスキルすべて。条件の系統を先に、マイナスのスキルを最後に並べる */
+function allSkills(r: Result, targets: Record<string, number>) {
+  const rank = (s: ReturnType<typeof activeSkills>[number]) => (s.negative ? 2 : s.system in targets ? 0 : 1)
+  return activeSkills(pointTotals(r)).sort((a, b) => rank(a) - rank(b))
+}
+
+function SkillNames({ skills }: { skills: ReturnType<typeof activeSkills> }) {
+  return skills.map((s) => (
+    <span key={s.system} className={cn(s.negative && "text-destructive")}>
+      {s.name}
+    </span>
+  ))
+}
+
+interface RowProps {
+  result: Result
+  targets: Record<string, number>
+  mixed: boolean
+  action?: React.ReactNode
+  onOpen: () => void
+}
+
+function Row({ result: r, targets, mixed, action, onOpen }: RowProps) {
+  const weaponSlots = weaponSlotsOf(r)
   return (
     <tbody
       className="group cursor-pointer border-b outline-none last:border-b-0 focus-visible:bg-accent/30"
@@ -130,23 +164,25 @@ function Row({ result: r, targets, action, onOpen }: { result: Result; targets: 
         <td rowSpan={2} className="px-1.5 pt-3 pb-3 align-top">
           <Charm charm={r.charm} />
         </td>
-        <td rowSpan={2} className="pr-1 text-right align-middle" onClick={(e) => e.stopPropagation()}>
+        <td rowSpan={2} className="pr-1 pl-4 text-right align-middle" onClick={(e) => e.stopPropagation()}>
           {action}
         </td>
       </tr>
       <tr className="group-hover:bg-accent/30">
         <td colSpan={5} className="pt-1.5 pb-3 pl-4">
+          {mixed && (
+            <div className="mb-1.5 flex w-max items-center gap-4">
+              <span className="text-muted-foreground">武器スロ{weaponSlots || "なし"}</span>
+              <SkillNames skills={allSkills(r, targets)} />
+            </div>
+          )}
           <div className="flex w-max items-center gap-4 tabular-nums">
             <span className="flex items-center gap-1">
               <DefenseIcon className="size-3.5" />
               <span className="w-[3ch] text-[13px] font-medium">{r.defense}</span>
             </span>
             <Resists result={r} />
-            {extra.map((s) => (
-              <span key={s.system} className={cn(s.negative && "text-destructive")}>
-                {s.name}
-              </span>
-            ))}
+            {!mixed && <SkillNames skills={extraSkills(r, targets)} />}
           </div>
         </td>
       </tr>

@@ -3,6 +3,7 @@ import { useMemo, useRef } from "react"
 import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog"
 import { activeSkills, decorations, pointTotals } from "@/lib/catalog"
 import { PART_LABEL } from "@/lib/labels"
+import { weaponSlotsOf } from "@/lib/weapon-slots"
 import { charmLabel } from "@/lib/solver/solve"
 import type { Result } from "@/lib/solver/types"
 import { PARTS } from "@/lib/solver/types"
@@ -53,12 +54,19 @@ function Body({ item: { result: r, targets, action } }: { item: ResultItem }) {
   )
 }
 
-/** 防具（部位・名前・防御力・スロット）、護石、装飾品 */
+/** 武器のスロット、防具（部位・名前・防御力・スロット）、護石、装飾品 */
 function Equipment({ result: r }: { result: Result }) {
   return (
     <div className="space-y-4">
       <table className="tabular-nums">
         <tbody>
+          <tr className="border-b border-border/60">
+            <td className="py-1.5 pr-3 text-muted-foreground">武器</td>
+            <td colSpan={2} />
+            <td className="py-1.5">
+              <Slots n={weaponSlotsOf(r)} />
+            </td>
+          </tr>
           {r.armors.map((a, p) => (
             <tr key={p} className="border-b border-border/60">
               <td className="py-1.5 pr-3 text-muted-foreground">{PART_LABEL[PARTS[p]]}</td>
@@ -79,19 +87,28 @@ function Equipment({ result: r }: { result: Result }) {
           </tr>
         </tbody>
       </table>
-      <div>
-        <div className="mb-1 text-muted-foreground">装飾品</div>
-        <ul className="space-y-0.5">
-          {r.decos.map((d, i) => (
-            <li key={i}>
-              {d.name}
-              {d.count > 1 && <span className="ml-1 text-muted-foreground">×{d.count}</span>}
-              {d.place !== "normal" && <span className="ml-1 text-muted-foreground">{d.place === "body" ? "（胴）" : "（護石）"}</span>}
-            </li>
-          ))}
-          {r.totalSlots > r.usedSlots && <li className="text-muted-foreground">空きスロット {r.totalSlots - r.usedSlots}</li>}
-        </ul>
-      </div>
+      <Decos result={r} />
+    </div>
+  )
+}
+
+/** 装飾品。倍率のかかる部位（胴・護石）にはめるものを先に並べ、はめる部位を添える。ほかはどの部位にはめても同じなので書かない */
+function Decos({ result: r }: { result: Result }) {
+  const free = r.totalSlots - r.usedSlots
+  const decos = [...r.decos].sort((a, b) => Number(a.place === "normal") - Number(b.place === "normal"))
+  return (
+    <div>
+      <div className="mb-1 text-muted-foreground">装飾品</div>
+      <ul className="space-y-0.5">
+        {decos.map((d, i) => (
+          <li key={i}>
+            {d.name}
+            {d.count > 1 && <span className="ml-1 text-muted-foreground">×{d.count}</span>}
+            {d.place !== "normal" && <span className="ml-2 rounded border border-foreground/30 px-1 text-[11px]">{d.place === "body" ? "胴" : "護石"}</span>}
+          </li>
+        ))}
+        {free > 0 && <li className="text-muted-foreground">空きスロット {free}</li>}
+      </ul>
     </div>
   )
 }
