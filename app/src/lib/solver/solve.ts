@@ -164,6 +164,11 @@ function makeDecoSolver(decorations: Decoration[], systems: string[], stats: Sol
   for (let i = n - 1; i >= 0; i--)
     for (let j = 0; j < D; j++) ratio[i][j] = Math.max(ratio[i + 1][j], Math.max(0, decos[i].v[j]) / decos[i].size)
 
+  // loss[i*D+j] = i 番目以降の装飾品のマイナスで、系統 j が1スロットあたり最大何ポイント減るか
+  const loss = new Float64Array((n + 1) * D)
+  for (let i = n - 1; i >= 0; i--)
+    for (let j = 0; j < D; j++) loss[i * D + j] = Math.max(loss[(i + 1) * D + j], -decos[i].v[j] / decos[i].size)
+
   // floor[j] = 装飾品のマイナスで系統 j が最大どれだけ減りうるか。これより余っていれば、余りの量は答えに関係ない
   const floor = systems.map((_, j) => {
     const worst = Math.max(0, ...decos.map((d) => Math.max(0, -d.v[j]) / d.size))
@@ -351,11 +356,15 @@ function makeDecoSolver(decorations: Decoration[], systems: string[], stats: Sol
     const size = dsize[i]
     const o = i * D
     const mult = mults[p]
+    // 後で入れる装飾品のマイナスで減る分まで見込んで、余分に入れる個数も試す
+    let rest = 0
+    for (let t = 0; t < P; t++) rest += (caps[t] - usedCap[t]) * mults[t]
     let want = 0
     for (let j = 0; j < D; j++) {
       const x = dv[o + j]
-      if (x > 0 && R[j] > 0) {
-        const c = Math.ceil(R[j] / (x * mult))
+      const r = x > 0 ? R[j] + loss[o + D + j] * rest : 0
+      if (r > 0) {
+        const c = Math.ceil(r / (x * mult))
         if (c > want) want = c
       }
     }
