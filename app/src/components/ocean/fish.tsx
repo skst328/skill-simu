@@ -12,8 +12,9 @@ const SHAPES = {
     d: "M2 4 L22 19 Q40 11 58 11 L66 0 L72 11 Q100 12 120 20 Q104 26 82 27 L62 38 L68 27 Q40 29 22 21 L6 34 L12 20 Z",
   },
   ray: {
-    viewBox: "0 0 100 70",
-    d: "M50 10 Q60 10 66 20 Q86 22 100 32 Q80 34 66 40 Q58 52 51 53 L50.5 70 L49.5 70 L49 53 Q42 52 34 40 Q20 34 0 32 Q14 22 34 20 Q40 10 50 10 Z",
+    // 斜め上から見た形。奥のひれ（上）を手前より小さくする
+    viewBox: "0 0 107 100",
+    d: "M96 43 Q101 40 106 42 Q102 45 98 46 L98 52 Q102 53 106 57 Q100 58 95 56 Q85 60 74 74 Q60 92 38 99 Q50 80 44 66 Q40 57 31 52 Q16 48 1 52 Q16 46 31 47.5 Q40 44 47 36 Q54 26 46 12 Q66 17 76 29 Q85 39 96 43 Z",
   },
 } as const
 
@@ -121,7 +122,7 @@ function ShadowView({ s, onDone }: { s: Shadow; onDone: (id: number) => void }) 
               } as CSSProperties
             }
           >
-            <path d={shape.d} fill="currentColor" />
+            <path d={shape.d} fill="currentColor" className={s.shape === "ray" ? "ray-flap" : undefined} />
           </svg>
         ))}
       </div>

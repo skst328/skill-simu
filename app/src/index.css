@@ -283,6 +283,17 @@
   animation: fish-wobble var(--wobble-dur, 1.6s) ease-in-out var(--wobble-delay, 0s) infinite alternate;
 }
 
+/* エイの羽ばたき: 体の軸を中心に縦へ縮めて、ひれを上下させているように見せる */
+@keyframes ray-flap {
+  from { transform: scaleY(1); }
+  to { transform: scaleY(0.7); }
+}
+@utility ray-flap {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: ray-flap 2.2s ease-in-out infinite alternate;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .bubble, .bubble-sway, .caustics, .bubble-pop, .bubble-pop > * { animation: none; }
   .bubble, .bubble-pop { display: none; }
