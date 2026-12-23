@@ -8,6 +8,7 @@ import type { SolverState } from "@/lib/solver/useSolver"
 import { cn } from "@/lib/utils"
 import { NeededCharms } from "./needed-charms"
 import { ResultTable } from "./result-table"
+import { SearchedConditions } from "./searched-conditions"
 
 const PAGE = 50
 const RUNNING_LABEL = { search: "検索中…", extra: "追加スキルを検索中…", charms: "護石を検索中…" }
@@ -49,6 +50,7 @@ export function ResultPanel({ state, onReset, skills, onToggleSkill, mysets }: P
           )}
         </div>
       </div>
+      {"query" in state && <SearchedConditions query={state.query} />}
 
       {state.status === "extra" ? (
         <ExtraSkills names={state.names} skills={skills} onToggle={onToggleSkill} />

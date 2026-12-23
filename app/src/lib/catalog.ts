@@ -80,6 +80,14 @@ export function searchRows(query: string): SkillRowOption[] {
   return rowIndex.filter((x) => x.key.includes(q)).map((x) => x.o)
 }
 
+const systemKey = new Map(skillSystems.map((s) => [s.system, normalize([s.system, ...levelsOf(s.system).map((l) => l.name)].join(" "))]))
+
+/** 系統の一覧を絞り込む。系統名のほか、系統の中のスキル名でも当たる（「見切り」で達人） */
+export function searchSystems(systems: string[], query: string): string[] {
+  const q = normalize(query.trim())
+  return q ? systems.filter((s) => systemKey.get(s)?.includes(q)) : systems
+}
+
 /**
  * 結果の行の、系統ごとの合計ポイント。
  * 胴系統倍加（胴の防具と胴の装飾品が倍）、ネセト一式（スキル加点+2・護石系統倍加）もゲームのルールどおりに足す

@@ -131,27 +131,27 @@ export function ConditionPanel({ value, onChange, charms, onSearch, onSearchExtr
           }
         >
           <Row label="最低防御力">
-            <NumberInput value={value.minDefense} onChange={(n) => set("minDefense", n ?? 0)} />
+            <NumberInput value={value.minDefense} initial={initialConditions.minDefense} onChange={(n) => set("minDefense", n)} />
           </Row>
           <div className="space-y-2 px-3 py-2.5">
             <span className="text-sm text-muted-foreground">耐性の下限</span>
-            <div className="grid grid-cols-5 gap-1.5">
+            <div className="-mx-1.5 grid grid-cols-5 gap-1.5">
               {ELEMENTS.map((e) => (
-                <label key={e} className="flex items-center gap-1" title={`${ELEMENT_LABEL[e]}耐性`}>
-                  <ElementIcon element={e} />
+                <label key={e} className="flex items-center gap-0.5" title={`${ELEMENT_LABEL[e]}耐性`}>
+                  <ElementIcon element={e} className="size-3.5" />
                   <Input
                     inputMode="numeric"
                     placeholder="-"
                     value={value.minResist[e]}
                     onChange={(ev) => set("minResist", { ...value.minResist, [e]: ev.target.value.replace(/[^-\d]/g, "") })}
-                    className="h-7 px-1 text-center text-sm"
+                    className="h-7 px-0 text-center text-sm"
                   />
                 </label>
               ))}
             </div>
           </div>
           <Row label="結果の上限">
-            <NumberInput value={value.limit} onChange={(n) => set("limit", Math.max(1, n ?? initialConditions.limit))} />
+            <NumberInput value={value.limit} initial={initialConditions.limit} onChange={(n) => set("limit", Math.max(1, n))} />
           </Row>
         </Section>
       </div>
@@ -244,15 +244,21 @@ function Segmented({ value, options, onChange }: { value: string; options: [stri
   )
 }
 
-function NumberInput({ value, onChange }: { value: number; onChange: (n: number | null) => void }) {
+/** 数値の入力欄。初期値のままなら空にして薄い文字で出し、消さずに打ち込めるようにする */
+function NumberInput({ value, initial, onChange }: { value: number; initial: number; onChange: (n: number) => void }) {
+  // 打っている途中の文字。途中で初期値と同じ数になっても（200 → 2000）、消えないようにする
+  const [draft, setDraft] = useState<string | null>(null)
   return (
     <Input
       inputMode="numeric"
-      value={String(value)}
+      placeholder={String(initial)}
+      value={draft ?? (value === initial ? "" : String(value))}
       onChange={(e) => {
         const s = e.target.value.replace(/[^\d]/g, "")
-        onChange(s === "" ? null : Number(s))
+        setDraft(s)
+        onChange(s === "" ? initial : Number(s))
       }}
+      onBlur={() => setDraft(null)}
       className="h-8 w-24 text-right tabular-nums"
     />
   )

@@ -5,14 +5,17 @@ import type { ExtraCandidate } from "./solve"
 import type { MultiQuery, Result, SolveStats } from "./types"
 import type { WorkerRequest, WorkerResponse } from "./worker"
 
+/** 検索に使った条件のうち、どの種類の検索にもあるもの */
+export type SearchedQuery = CharmQuery
+
 export type SolverState =
   | { status: "idle" }
   | { status: "running"; kind: WorkerRequest["kind"] }
   | { status: "done"; query: MultiQuery; results: Result[]; stats: SolveStats }
   /** 追加スキル検索の結果。今の条件に1つ足しても組めるスキルの名前 */
-  | { status: "extra"; names: string[]; ms: number }
+  | { status: "extra"; query: SearchedQuery; names: string[]; ms: number }
   /** 護石検索の結果 */
-  | { status: "charms"; charms: NeededCharm[]; ms: number }
+  | { status: "charms"; query: SearchedQuery; charms: NeededCharm[]; ms: number }
   | { status: "error"; message: string }
 
 // union の各型から id を除く（Omit は union に分配されないので）
@@ -40,8 +43,8 @@ export function useSolver() {
       if (res.id !== lastId.current) return // 古い検索の結果は捨てる
       if (res.kind === "error") setState({ status: "error", message: res.error })
       else if (res.kind === "search" && req.kind === "search") setState({ status: "done", query: req.query, results: res.results, stats: res.stats })
-      else if (res.kind === "charms") setState({ status: "charms", charms: res.charms, ms: res.ms })
-      else if (res.kind === "extra") setState({ status: "extra", names: res.names, ms: res.ms })
+      else if (res.kind === "charms") setState({ status: "charms", query: req.query, charms: res.charms, ms: res.ms })
+      else if (res.kind === "extra") setState({ status: "extra", query: req.query, names: res.names, ms: res.ms })
     }
     worker.postMessage({ ...req, id } as WorkerRequest)
   }, [])

@@ -1,25 +1,17 @@
-import { Minus, Plus, Trash2 } from "lucide-react"
+import { Check, Pencil, Plus, Trash2 } from "lucide-react"
 import { useState } from "react"
 
 import { Button } from "@/components/ui/button"
-import {
-  Combobox,
-  ComboboxContent,
-  ComboboxEmpty,
-  ComboboxInput,
-  ComboboxItem,
-  ComboboxList,
-} from "@/components/ui/combobox"
 import { Dialog, DialogClose, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog"
-import { Input } from "@/components/ui/input"
-import { levelsOf, normalize } from "@/lib/catalog"
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
 import {
   type CharmSkill,
+  type CharmSkillInput,
   isPossible,
   type RegisteredCharm,
-  skill1Range,
+  skill1Points,
   skill1Systems,
-  skill2Range,
+  skill2Points,
   skill2Systems,
   toCharm,
   type useCharms,
@@ -27,14 +19,13 @@ import {
 import { charmLabel } from "@/lib/solver/solve"
 import { cn } from "@/lib/utils"
 import { Slots } from "./slots"
-
-const SKILL1_INPUT = "charm-skill1"
+import { SystemPicker } from "./system-picker"
 
 /**
  * 護石タブ。左で護石を登録し、右に登録した護石を並べる。登録した護石は、すべてをまとめて検索する
  */
 export function CharmPage({ store }: { store: ReturnType<typeof useCharms> }) {
-  const { charms, remove } = store
+  const { charms } = store
   return (
     <div className="grid items-start gap-6 lg:grid-cols-[23rem_1fr]">
       <AddForm store={store} />
@@ -54,7 +45,7 @@ export function CharmPage({ store }: { store: ReturnType<typeof useCharms> }) {
         ) : (
           <div className="glass divide-y rounded-2xl border px-2 py-1">
             {charms.map((c) => (
-              <CharmRow key={c.id} charm={c} onRemove={() => remove(c.id)} />
+              <CharmRow key={c.id} charm={c} store={store} />
             ))}
           </div>
         )}
@@ -63,17 +54,28 @@ export function CharmPage({ store }: { store: ReturnType<typeof useCharms> }) {
   )
 }
 
-function CharmRow({ charm: c, onRemove }: { charm: RegisteredCharm; onRemove: () => void }) {
+function CharmRow({ charm: c, store }: { charm: RegisteredCharm; store: ReturnType<typeof useCharms> }) {
   const label = charmLabel(toCharm(c))
+  const [editing, setEditing] = useState(false)
   const [confirming, setConfirming] = useState(false)
   return (
     <div className="flex min-h-11 items-center gap-3 rounded-md px-2 py-1.5">
       {/* 第1スキル・第2スキル・スロットを決まった幅の列にして、行どうしで位置をそろえる */}
-      <div className="grid min-w-0 flex-1 grid-cols-[9rem_9rem_auto] items-center">
+      <div className="grid min-w-0 flex-1 grid-cols-[minmax(0,9rem)_minmax(0,9rem)_auto] items-center">
         <SkillText s={c.skill1} />
         {c.skill2 ? <SkillText s={c.skill2} /> : <span className="h-[1.5px] w-3 rounded-full bg-muted-foreground/50" aria-label="第2スキルなし" />}
         <Slots n={c.slots} />
       </div>
+      <Button
+        variant="outline"
+        size="icon-sm"
+        onClick={() => setEditing(true)}
+        className="text-muted-foreground"
+        aria-label={`${label} を編集`}
+        title="編集"
+      >
+        <Pencil />
+      </Button>
       <Button
         variant="outline"
         size="icon-sm"
@@ -84,6 +86,27 @@ function CharmRow({ charm: c, onRemove }: { charm: RegisteredCharm; onRemove: ()
       >
         <Trash2 />
       </Button>
+      <Dialog open={editing} onOpenChange={setEditing}>
+        <DialogContent>
+          <DialogHeader>
+            <DialogTitle>護石を編集</DialogTitle>
+          </DialogHeader>
+          <CharmForm
+            initial={c}
+            others={store.charms.filter((x) => x.id !== c.id)}
+            onSubmit={(next) => {
+              store.update(c.id, next)
+              setEditing(false)
+            }}
+            submitLabel={
+              <>
+                <Check />
+                保存
+              </>
+            }
+          />
+        </DialogContent>
+      </Dialog>
       <Dialog open={confirming} onOpenChange={setConfirming}>
         <DialogContent showCloseButton={false}>
           <DialogHeader>
@@ -96,7 +119,7 @@ function CharmRow({ charm: c, onRemove }: { charm: RegisteredCharm; onRemove: ()
               variant="destructive"
               onClick={() => {
                 setConfirming(false)
-                onRemove()
+                store.remove(c.id)
               }}
             >
               削除する
@@ -112,76 +135,107 @@ function SkillText({ s }: { s: CharmSkill }) {
   return (
     <span className={cn(s.points < 0 && "text-destructive")}>
       {s.system}
-      <span className="tabular-nums">{s.points > 0 ? `+${s.points}` : s.points}</span>
+      <span className="tabular-nums">{fmt(s.points)}</span>
     </span>
   )
 }
 
-/** 新しい護石の入力欄。選べる系統とポイントは、ゲームで出うる範囲（data/amulets.json）に絞る */
+/** 新しい護石を登録する枠 */
 function AddForm({ store }: { store: ReturnType<typeof useCharms> }) {
-  const [s1, setS1] = useState<CharmSkill | null>(null)
-  const [s2, setS2] = useState<CharmSkill | null>(null)
-  const [slots, setSlots] = useState(0)
+  // 登録するたびに変えて、入力欄を空に戻す
+  const [round, setRound] = useState(0)
+  return (
+    <section className="glass space-y-4 rounded-2xl border p-4 lg:sticky lg:top-4">
+      <h2 className="text-sm font-semibold">護石を追加</h2>
+      <CharmForm
+        key={round}
+        // 続けて登録しやすいように、第1スキルの欄に戻る
+        focusOnMount={round > 0}
+        others={store.charms}
+        onSubmit={(c) => {
+          store.add(c)
+          setRound(round + 1)
+        }}
+        submitLabel={
+          <>
+            <Plus />
+            追加
+          </>
+        }
+      />
+    </section>
+  )
+}
 
-  const r1 = s1 && skill1Range(s1.system)
-  const s2Systems = s1 ? skill2Systems(s1) : []
-  const r2 = s1 && s2 && skill2Range(s1, s2.system)
+interface CharmFormProps {
+  /** 編集する護石。なければ空から始める */
+  initial?: RegisteredCharm
+  /** 同じ護石を二重に登録しないように比べる相手 */
+  others: RegisteredCharm[]
+  onSubmit: (c: Omit<RegisteredCharm, "id">) => void
+  submitLabel: React.ReactNode
+  focusOnMount?: boolean
+}
 
-  const pickS1 = (system: string | null) => {
-    if (!system) return (setS1(null), setS2(null))
-    const r = skill1Range(system)!
-    const next = { system, points: r.max }
+/** 護石の入力欄。選べる系統とポイントは、ゲームで出うる範囲（data/amulets.json）に絞る */
+function CharmForm({ initial, others, onSubmit, submitLabel, focusOnMount }: CharmFormProps) {
+  const [s1, setS1] = useState<CharmSkillInput | null>(initial?.skill1 ?? null)
+  const [s2, setS2] = useState<CharmSkillInput | null>(initial?.skill2 ?? null)
+  const [slots, setSlots] = useState(initial?.slots ?? 0)
+
+  const changeS1 = (next: CharmSkillInput | null) => {
     setS1(next)
-    fitS2(next, s2)
-  }
-  // 第1スキルを変えたら、第2スキルが付かなくなるか範囲を外れることがあるので合わせる
-  const fitS2 = (first: CharmSkill, second: CharmSkill | null) => {
-    if (!second) return
-    const r = skill2Range(first, second.system)
-    if (!r || second.system === first.system) setS2(null)
-    else setS2({ system: second.system, points: clampNonZero(second.points, r) })
-  }
-  const setP1 = (points: number) => {
-    const next = { system: s1!.system, points }
-    setS1(next)
-    fitS2(next, s2)
-  }
-  const pickS2 = (system: string | null) => {
-    if (!system || !s1) return setS2(null)
-    setS2({ system, points: skill2Range(s1, system)!.max })
+    // 第1スキルを変えて、第2スキルが付かなくなったら外す。ポイントだけが付かなくなったら、選び直してもらう
+    if (!next || !s2) return setS2(null)
+    if (!skill2Systems(next).includes(s2.system)) return setS2(null)
+    if (s2.points !== null && !skill2Points(next, s2.system).includes(s2.points)) setS2({ ...s2, points: null })
   }
 
-  const candidate = s1 && { skill1: s1, skill2: s2 ?? undefined, slots }
+  // ポイントを選んでいないスキルがあるうちは null
+  const candidate = isFilled(s1) && (s2 === null || isFilled(s2)) ? { skill1: s1, skill2: s2 ?? undefined, slots } : null
   const duplicate =
-    candidate && store.charms.some((c) => charmLabel(toCharm(c)) === charmLabel(toCharm(candidate)))
+    candidate && others.some((c) => charmLabel(toCharm(c)) === charmLabel(toCharm(candidate)))
   const possible = candidate && isPossible(candidate)
 
   const submit = () => {
     if (!candidate || !possible || duplicate) return
-    store.add(candidate)
-    setS1(null)
-    setS2(null)
-    setSlots(0)
-    // 続けて登録しやすいように、第1スキルの入力欄に戻る。タッチの端末では、キーボードが開いてしまうので戻らない
-    if (matchMedia("(pointer: fine)").matches) document.getElementById(SKILL1_INPUT)?.focus()
+    onSubmit(candidate)
   }
 
   return (
-    <section className="glass space-y-4 rounded-2xl border p-4 lg:sticky lg:top-4">
-      <h2 className="text-sm font-semibold">護石を追加</h2>
+    <div className="space-y-4">
       <Field label="第1スキル">
-        <SystemPicker id={SKILL1_INPUT} items={skill1Systems} value={s1?.system ?? null} onChange={pickS1} placeholder="スキル名を入力" />
-        <Stepper value={s1?.points} range={r1} onChange={setP1} />
+        <SystemPicker
+          autoFocus={focusOnMount}
+          title="第1スキル"
+          items={skill1Systems}
+          value={s1?.system ?? null}
+          onChange={(system) => changeS1(system === null ? null : { system, points: null })}
+          placeholder="スキルを選ぶ"
+        />
+        <PointSelect
+          label="第1スキルのポイント"
+          value={s1?.points ?? null}
+          options={s1 ? skill1Points(s1.system) : []}
+          onChange={(points) => changeS1({ ...s1!, points })}
+        />
       </Field>
       <Field label="第2スキル">
         <SystemPicker
-          items={s2Systems}
+          title="第2スキル"
+          optional
+          items={s1 ? skill2Systems(s1) : []}
           value={s2?.system ?? null}
-          onChange={pickS2}
+          onChange={(system) => setS2(system === null ? null : { system, points: null })}
           placeholder={s1 ? "なし" : "第1スキルを先に"}
           disabled={!s1}
         />
-        <Stepper value={s2?.points} range={r2} onChange={(points) => setS2({ system: s2!.system, points })} skipZero />
+        <PointSelect
+          label="第2スキルのポイント"
+          value={s2?.points ?? null}
+          options={s1 && s2 ? skill2Points(s1, s2.system) : []}
+          onChange={(points) => setS2({ ...s2!, points })}
+        />
       </Field>
       <Field label="スロット">
         {[0, 1, 2, 3].map((n) => (
@@ -200,10 +254,9 @@ function AddForm({ store }: { store: ReturnType<typeof useCharms> }) {
         ))}
       </Field>
       <Button size="lg" className="w-full" disabled={!possible || !!duplicate} onClick={submit}>
-        <Plus />
-        {duplicate ? "登録済み" : "追加"}
+        {duplicate ? "登録済み" : submitLabel}
       </Button>
-    </section>
+    </div>
   )
 }
 
@@ -216,108 +269,31 @@ function Field({ label, children }: { label: string; children: React.ReactNode }
   )
 }
 
-const clamp = (v: number, r: { min: number; max: number }) => Math.min(r.max, Math.max(r.min, v))
-/** 第2スキルの 0 は「付いていない」と同じなので、0 を避ける */
-const clampNonZero = (v: number, r: { min: number; max: number }) => {
-  const c = clamp(v, r)
-  return c !== 0 ? c : r.max > 0 ? 1 : -1
+const isFilled = (s: CharmSkillInput | null): s is CharmSkill => s !== null && s.points !== null
+
+interface PointSelectProps {
+  label: string
+  value: number | null
+  /** 選べるポイント。空のときは押せない */
+  options: number[]
+  onChange: (v: number) => void
 }
 
-function Stepper({
-  value,
-  range,
-  onChange,
-  skipZero,
-}: {
-  value: number | undefined
-  range: { min: number; max: number } | null | undefined
-  onChange: (v: number) => void
-  skipZero?: boolean
-}) {
-  const disabled = value === undefined || !range
-  const step = (d: number) => {
-    if (disabled) return
-    let v = value + d
-    if (skipZero && v === 0) v += d
-    if (v >= range.min && v <= range.max) onChange(v)
-  }
-  const [text, setText] = useState<string | null>(null) // 入力中の文字（"-" だけのときなど）
+function PointSelect({ label, value, options, onChange }: PointSelectProps) {
   return (
-    <div className="flex items-center gap-1" title={range ? `${fmt(range.min)}〜${fmt(range.max)}` : undefined}>
-      <Button variant="outline" size="icon-sm" disabled={disabled || value - 1 < range.min} onClick={() => step(-1)} aria-label="ポイントを下げる">
-        <Minus />
-      </Button>
-      <Input
-        inputMode="numeric"
-        disabled={disabled}
-        value={text ?? (value === undefined ? "" : fmt(value))}
-        onChange={(e) => {
-          const s = e.target.value.replace(/[^-+\d]/g, "")
-          setText(s)
-          const n = Number(s)
-          if (!disabled && s !== "" && Number.isInteger(n) && !(skipZero && n === 0) && n >= range.min && n <= range.max) onChange(n)
-        }}
-        onBlur={() => setText(null)}
-        className="h-8 w-12 px-1 text-center tabular-nums"
-        aria-label="ポイント"
-      />
-      <Button variant="outline" size="icon-sm" disabled={disabled || value + 1 > range.max} onClick={() => step(1)} aria-label="ポイントを上げる">
-        <Plus />
-      </Button>
-    </div>
+    <Select value={value} onValueChange={(v) => v !== null && onChange(v)} disabled={options.length === 0}>
+      <SelectTrigger aria-label={label} className="w-20 shrink-0 tabular-nums">
+        <SelectValue>{(v: number | null) => (v === null ? "" : fmt(v))}</SelectValue>
+      </SelectTrigger>
+      <SelectContent>
+        {options.map((v) => (
+          <SelectItem key={v} value={v} className="tabular-nums">
+            {fmt(v)}
+          </SelectItem>
+        ))}
+      </SelectContent>
+    </Select>
   )
 }
 
 const fmt = (v: number) => (v > 0 ? `+${v}` : String(v))
-
-/** 系統を入力で探して選ぶ。系統名のほか、系統の中のスキル名でも当たる（「見切り」で達人） */
-function SystemPicker({
-  id,
-  items,
-  value,
-  onChange,
-  placeholder,
-  disabled,
-}: {
-  id?: string
-  items: string[]
-  value: string | null
-  onChange: (v: string | null) => void
-  placeholder: string
-  disabled?: boolean
-}) {
-  return (
-    <Combobox
-      items={items}
-      value={value}
-      onValueChange={(v) => onChange((v as string | null) ?? null)}
-      filter={(item, q) => {
-        const nq = normalize(q.trim())
-        return !nq || searchKey(item as string).includes(nq)
-      }}
-      autoHighlight
-    >
-      <ComboboxInput id={id} placeholder={placeholder} disabled={disabled} showClear={!!value} className="min-w-0 flex-1" />
-      <ComboboxContent>
-        <ComboboxEmpty>見つかりません</ComboboxEmpty>
-        <ComboboxList>
-          {(item: string) => (
-            <ComboboxItem key={item} value={item}>
-              {item}
-            </ComboboxItem>
-          )}
-        </ComboboxList>
-      </ComboboxContent>
-    </Combobox>
-  )
-}
-
-const keyCache = new Map<string, string>()
-function searchKey(system: string): string {
-  let k = keyCache.get(system)
-  if (k === undefined) {
-    k = normalize([system, ...levelsOf(system).map((l) => l.name)].join(" "))
-    keyCache.set(system, k)
-  }
-  return k
-}

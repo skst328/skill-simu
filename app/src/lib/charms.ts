@@ -17,6 +17,12 @@ export interface CharmSkill {
   points: number
 }
 
+/** 入力中のスキル。ポイントを選ぶまでは points が null */
+export interface CharmSkillInput {
+  system: string
+  points: number | null
+}
+
 export interface RegisteredCharm {
   id: string
   skill1: CharmSkill
@@ -24,9 +30,11 @@ export interface RegisteredCharm {
   slots: number
 }
 
-const union = (rs: (Range | undefined)[]): Range | null => {
-  const xs = rs.filter((r): r is Range => !!r)
-  return xs.length ? { min: Math.min(...xs.map((r) => r.min)), max: Math.max(...xs.map((r) => r.max)) } : null
+/** 範囲のどれかに入るポイントを、大きい順に並べる。0 は「付いていない」と同じなので除く */
+const pointsIn = (rs: (Range | undefined)[]): number[] => {
+  const points = new Set<number>()
+  for (const r of rs) if (r) for (let v = r.min; v <= r.max; v++) if (v !== 0) points.add(v)
+  return [...points].sort((a, b) => b - a)
 }
 const inRange = (r: Range | undefined, v: number) => !!r && r.min <= v && v <= r.max
 
@@ -35,29 +43,29 @@ export const skill1Systems: string[] = skillSystems
   .map((s) => s.system)
   .filter((s) => Object.values(rangesOf.get(s) ?? {}).some((r) => r.skill1))
 
-/** 第1スキルのポイントの範囲（どれかの種類で付く範囲を合わせたもの） */
-export function skill1Range(system: string): Range | null {
-  return union(Object.values(rangesOf.get(system) ?? {}).map((r) => r.skill1))
+/** 第1スキルに付くポイント（どれかの種類で付くもの） */
+export function skill1Points(system: string): number[] {
+  return pointsIn(Object.values(rangesOf.get(system) ?? {}).map((r) => r.skill1))
 }
 
-/** 第1スキルが s1 のときに、第2スキルの系統が付く種類 */
-function typesFor(s1: CharmSkill): string[] {
+/** 第1スキルが s1 になりうる種類。ポイントを選んでいなければ、系統だけで決める */
+function typesFor(s1: CharmSkillInput): string[] {
   const r = rangesOf.get(s1.system) ?? {}
-  return amulets.types.filter((t) => inRange(r[t]?.skill1, s1.points))
+  return amulets.types.filter((t) => (s1.points === null ? !!r[t]?.skill1 : inRange(r[t]?.skill1, s1.points)))
 }
 
 /** 第1スキルが s1 のときに、第2スキルに付く系統 */
-export function skill2Systems(s1: CharmSkill): string[] {
+export function skill2Systems(s1: CharmSkillInput): string[] {
   const ts = typesFor(s1)
   return skillSystems
     .map((s) => s.system)
     .filter((s) => s !== s1.system && ts.some((t) => rangesOf.get(s)?.[t]?.skill2))
 }
 
-/** 第1スキルが s1 のときの、第2スキルのポイントの範囲 */
-export function skill2Range(s1: CharmSkill, system: string): Range | null {
+/** 第1スキルが s1 のときに、第2スキルに付くポイント */
+export function skill2Points(s1: CharmSkillInput, system: string): number[] {
   const r = rangesOf.get(system) ?? {}
-  return union(typesFor(s1).map((t) => r[t]?.skill2))
+  return pointsIn(typesFor(s1).map((t) => r[t]?.skill2))
 }
 
 /** ゲームで出うる護石か（同じ種類の護石で、第1・第2スキルのポイントがどちらも範囲に入るか） */
@@ -97,6 +105,9 @@ export function useCharms() {
   const add = useCallback((c: Omit<RegisteredCharm, "id">) => {
     setCharms((cs) => [...cs, { ...c, id: crypto.randomUUID() }])
   }, [])
+  const update = useCallback((id: string, c: Omit<RegisteredCharm, "id">) => {
+    setCharms((cs) => cs.map((x) => (x.id === id ? { ...c, id } : x)))
+  }, [])
   const remove = useCallback((id: string) => setCharms((cs) => cs.filter((c) => c.id !== id)), [])
-  return { charms, add, remove }
+  return { charms, add, update, remove }
 }

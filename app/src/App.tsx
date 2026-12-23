@@ -53,7 +53,11 @@ function toQuery(c: Conditions, charms: RegisteredCharm[]): MultiQuery {
     if (o) targets[o.system] = o.points
   }
   const minResist: MultiQuery["minResist"] = {}
-  for (const e of ELEMENTS) if (c.minResist[e] !== "" && c.minResist[e] !== "-") minResist[e] = Number(c.minResist[e])
+  for (const e of ELEMENTS) {
+    // 数として読めないもの（"-" だけなど）は、指定なしとして扱う
+    const v = c.minResist[e] === "" ? NaN : Number(c.minResist[e])
+    if (!Number.isNaN(v)) minResist[e] = v
+  }
   // 護石を登録していなければ、護石なしで検索する
   const used = charms.map(toCharm)
   return {

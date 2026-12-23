@@ -171,7 +171,7 @@ function Row({ result: r, targets, mixed, action, onOpen }: RowProps) {
       <tr className="group-hover:bg-accent/30">
         <td colSpan={5} className="pt-1.5 pb-3 pl-4">
           {mixed && (
-            <div className="mb-1.5 flex w-max items-center gap-4">
+            <div className="mt-1.5 mb-3 flex w-max items-center gap-4">
               <span className="text-muted-foreground">武器スロ{weaponSlots || "なし"}</span>
               <SkillNames skills={allSkills(r, r.targets ?? targets)} />
             </div>
