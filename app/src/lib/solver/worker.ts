@@ -7,9 +7,10 @@ import armorUrl from "../../../data/armor.json?url"
 import manualUrl from "../../../data/armor_manual.json?url"
 import decorationsUrl from "../../../data/decorations.json?url"
 import skillsUrl from "../../../data/skills.json?url"
-import { type AmuletData, type CharmQuery, type NeededCharm, searchCharmExtras, searchCharms } from "./charm-search"
+import { type AmuletData, type CharmQuery, type NeededCharm, searchCharms } from "./charm-search"
 import { readCompounds } from "./compound"
-import { type ExtraCandidate, searchExtraSkills, solveCharms, type SolverData } from "./solve"
+import { type ExtraCandidate, searchCharmExtras, searchExtraSkills } from "./extra-search"
+import { solveCharms, type SolverData } from "./solve"
 import type { MultiQuery, Result, SolveStats } from "./types"
 
 export type WorkerRequest =

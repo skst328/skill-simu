@@ -1,5 +1,5 @@
 // 追加スキル検索の速さを測る: node scripts/bench-extra.ts
-import { searchExtraSkills } from "../src/lib/solver/solve.ts"
+import { searchExtraSkills } from "../src/lib/solver/extra-search.ts"
 import type { MultiQuery } from "../src/lib/solver/types.ts"
 import { candidates, data, targetsOf } from "./common.ts"
 

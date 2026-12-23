@@ -54,8 +54,6 @@ export interface Query {
   minResist?: Partial<Record<Element, number>>
   /** 条件を満たす組み合わせがあるかだけを調べる（1つ見つかったら止める） */
   exists?: boolean
-  /** 使ってよい防具。指定がなければすべて */
-  armors?: ReadonlySet<Armor>
 }
 
 /** 登録した護石をまとめて検索するときの条件。護石ごとに Query を作って検索し、結果を防御力の順にまとめる */

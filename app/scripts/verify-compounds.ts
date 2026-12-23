@@ -1,7 +1,8 @@
 // 複合スキルを数えた検索を、満たし方を1つも省かずに全部調べた結果と比べる: node scripts/verify-compounds.ts [条件の番号（0 から）]
 import { searchCharms } from "../src/lib/solver/charm-search.ts"
 import type { Targets } from "../src/lib/solver/compound.ts"
-import { searchExtraSkills, solve, solveCharms } from "../src/lib/solver/solve.ts"
+import { searchExtraSkills } from "../src/lib/solver/extra-search.ts"
+import { solve, solveCharms } from "../src/lib/solver/solve.ts"
 import type { Charm, Result } from "../src/lib/solver/types.ts"
 import { amulets, candidates, data, decoByName, skills, slotLimit, targetsOf } from "./common.ts"
 

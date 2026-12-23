@@ -6,6 +6,7 @@
  *    条件を満たす組み合わせは、防具・武器・護石の点数の合計が、必ず条件の点数以上になる。
  * 2. 部位ごとに防具を選びながら、「残りの部位で一番高い点数」と「まだ組めると分かっていない護石で一番高い点数」を足しても
  *    条件の点数に届かない枝を打ち切る。組める護石が見つかるほど、打ち切りは厳しくなる。
+ *    防御力と耐性は、残りの部位で一番高い防具を選んでも下限に届かない枝も打ち切る。
  * 3. 5部位が決まったら、まだ組めると分かっていない護石を、装飾品まで含めて正確に調べる。
  */
 import type { Targets } from "./compound.ts"
@@ -25,9 +26,9 @@ const EPS = 1e-7
 export interface PairTable {
   a: string
   b: string
-  /** 出うる護石のスロットの上限。出なければ -1 */
+  /** x・y 以上の護石のスロットの上限。使える護石がなければ -1 */
   cap: Int8Array
-  /** 出うる護石の添字 */
+  /** 使える護石の添字 */
   cells: Int16Array
   /** 組めると分かっている護石のスロットの下限。なければ 4 */
   least: Int8Array
@@ -205,6 +206,37 @@ export function compoundHope(data: SolverData, q: EngineQuery, charmMax: Record<
     for (const r of rate) neset += 2 * r
     return neset >= names.length - EPS
   }
+}
+
+/**
+ * 条件ごとに、護石に求める系統の組の表を用意する道具。charmMax は護石に付くポイントの系統ごとの最大、
+ * capTable は組の表の cap を作る関数。同じ組の表は使い回す（組の中の並びは charmMax の順）
+ */
+export function charmTables(charmMax: Record<string, number>, capTable: (a: string, b: string) => Int8Array) {
+  const order = new Map(Object.keys(charmMax).map((s, i) => [s, i]))
+  const tables = new Map<string, PairTable>()
+  /** onNew は、表を初めて作ったときに呼ぶ */
+  const tablesOf = (targets: Targets, onNew?: (t: PairTable) => void): PairTable[] => {
+    // 護石に付かない系統は、求めても仕方がない
+    const systems = Object.keys(targets)
+      .filter((s) => charmMax[s] > 0)
+      .sort((a, b) => order.get(a)! - order.get(b)!)
+    const pairs = systems.flatMap((a, i) => systems.slice(i + 1).map((b) => [a, b]))
+    // 護石に付く系統が1つもなければ、スロットだけを調べる
+    if (!pairs.length) pairs.push([systems[0] ?? Object.keys(targets)[0], ""])
+    return pairs.map(([a, b]) => {
+      const key = `${a}/${b}`
+      let t = tables.get(key)
+      if (!t) {
+        const cap = capTable(a, b)
+        t = { a, b, cap, cells: Int16Array.from(cap.keys()).filter((i) => cap[i] >= 0), least: new Int8Array(N * N).fill(4) }
+        tables.set(key, t)
+        onNew?.(t)
+      }
+      return t
+    })
+  }
+  return { tables, tablesOf }
 }
 
 /** 防御力と耐性の条件。値の取り出し方と下限 */
@@ -616,9 +648,23 @@ function explore(q: EngineQuery, systems: string[], targets: Targets, tables: Pa
     const clamp = lossAfter.map((l) => Int32Array.from(l, (x, j) => floor[j] - x))
     const dctx = solver.context(pools, deepest(m), RADIX)
     const seen = Array.from({ length: 6 }, () => new Set<number | string>())
+    // extraMax[d] = d 番目以降の部位で、防御力と耐性をそれぞれ最大いくつ得られるか。点数は系統の余りで補えてしまうので、別に見る
+    const extraMax = Array.from({ length: 6 }, () => new Int32Array(C - D))
+    for (let d = 4; d >= 0; d--)
+      for (let e = 0; e < C - D; e++) {
+        const { c } = parts[d]
+        let most = -Infinity
+        for (let i = 0; i < c.n; i++) most = Math.max(most, c.v[i * C + D + e])
+        extraMax[d][e] = extraMax[d + 1][e] + most
+      }
 
     const R = Int32Array.from(need)
     const Rc = new Int32Array(D)
+    /** d 番目以降の部位をどう選んでも、防御力か耐性が足りないか */
+    const lacksExtra = (d: number) => {
+      for (let e = 0; e < C - D; e++) if (R[D + e] > extraMax[d][e]) return true
+      return false
+    }
     /** 今の防具で、護石（系統 a が x、b が y、スロット s）を使えば組めるか */
     const works = (a: number, x: number, b: number, y: number, s: number) => {
       for (let j = 0; j < D; j++) Rc[j] = R[j]
@@ -631,7 +677,6 @@ function explore(q: EngineQuery, systems: string[], targets: Targets, tables: Pa
     }
 
     const leaf = () => {
-      for (let j = D; j < C; j++) if (R[j] > 0) return
       const s0 = S[5]
       for (let o = 0; o < order.length; o++) {
         const i = order[o]
@@ -691,12 +736,14 @@ function explore(q: EngineQuery, systems: string[], targets: Targets, tables: Pa
           pools[pool].b[size - 1]++
           code += weight(pool, size)
         }
-        // 同じ状態は2度調べない（組める護石は、1度目にすべて記録してある）
-        const kk = key(R, clamp[d + 1], code)
-        if (!seen[d + 1].has(kk)) {
-          seen[d + 1].add(kk)
-          walk(d + 1)
-          if (done()) return
+        if (!lacksExtra(d + 1)) {
+          // 同じ状態は2度調べない（組める護石は、1度目にすべて記録してある）
+          const kk = key(R, clamp[d + 1], code)
+          if (!seen[d + 1].has(kk)) {
+            seen[d + 1].add(kk)
+            walk(d + 1)
+            if (done()) return
+          }
         }
         if (size > 0) {
           pools[pool].b[size - 1]--
@@ -731,9 +778,12 @@ function explore(q: EngineQuery, systems: string[], targets: Targets, tables: Pa
           pools[pool].b[size - 1]++
           code += weight(pool, size)
         }
-        const kk = key(R, clamp[d + 1], code)
-        let ok = outcome[d + 1].get(kk)
-        if (ok === undefined && survey!.spend()) outcome[d + 1].set(kk, (ok = record(d + 1)))
+        let ok: boolean | undefined = false
+        if (!lacksExtra(d + 1)) {
+          const kk = key(R, clamp[d + 1], code)
+          ok = outcome[d + 1].get(kk)
+          if (ok === undefined && survey!.spend()) outcome[d + 1].set(kk, (ok = record(d + 1)))
+        }
         if (ok) {
           any = true
           if (id !== NESET_CASE) survey!.mark(((id >> p) & 1) === 1, p, i)

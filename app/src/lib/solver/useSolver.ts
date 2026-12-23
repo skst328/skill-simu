@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from "react"
 
 import type { CharmQuery, NeededCharm } from "./charm-search"
-import type { ExtraCandidate } from "./solve"
+import type { ExtraCandidate } from "./extra-search"
 import type { MultiQuery, Result, SolveStats } from "./types"
 import type { WorkerRequest, WorkerResponse } from "./worker"
 

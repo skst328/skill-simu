@@ -1,8 +1,9 @@
 // 護石検索の追加スキル検索を、2通りの方法で確かめる: node scripts/verify-charm-extras.ts [条件の番号（0 から）]
 //   1. 候補のスキルを1つずつ条件に入れて護石検索をし、組める護石が1つでもあるかと比べる（すべての候補）
-//   2. 出うる護石をすべて登録したことにして、登録した護石での追加スキル検索と比べる（一部の候補）
-import { type CharmQuery, searchCharmExtras, searchCharms } from "../src/lib/solver/charm-search.ts"
-import { type ExtraCandidate, searchExtraSkills } from "../src/lib/solver/solve.ts"
+//   2. 出うる護石を1つずつ使って装備検索をし、組める護石が1つでもあるかと比べる（一部の候補）
+import { type CharmQuery, searchCharms } from "../src/lib/solver/charm-search.ts"
+import { type ExtraCandidate, searchCharmExtras } from "../src/lib/solver/extra-search.ts"
+import { solveCharms } from "../src/lib/solver/solve.ts"
 import type { Charm } from "../src/lib/solver/types.ts"
 import { amulets, candidates, data, slotLimit, targetsOf } from "./common.ts"
 
@@ -69,10 +70,13 @@ cases.forEach(([q0, list], n) => {
   let count2 = 0
   for (const c of sample) {
     const charms = bestCharms([...Object.keys(q.targets), c.system, ...compounds])
-    const want = searchExtraSkills(data, { ...q, charms }, [c]).names
+    const want = c.levels
+      .filter((l) => l.points > (q.targets[c.system] ?? 0))
+      .filter((l) => solveCharms(data, { ...q, charms, targets: { ...q.targets, [c.system]: l.points }, limit: 1 }).results.length > 0)
+      .map((l) => l.name)
     const mine = c.levels.map((l) => l.name).filter((x) => got.has(x))
     count2 += c.levels.length
-    if (want.join() !== mine.join()) wrong.push(`${c.system}（登録した護石で ${want}、護石検索で ${mine}）`)
+    if (want.join() !== mine.join()) wrong.push(`${c.system}（装備検索で ${want}、追加スキル検索で ${mine}）`)
   }
   if (wrong.length) bad++
   console.log(`${n} ${list.join("・")}: ${r.names.length} 件 ${r.ms.toFixed(0)} ms、${count} 件と ${count2} 件を確かめて${wrong.length ? `不一致 ${wrong}` : "一致"}`)

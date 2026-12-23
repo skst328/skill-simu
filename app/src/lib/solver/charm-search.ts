@@ -4,9 +4,9 @@
  * 護石を良くして組めなくなることはないので、組める・組めないの境目だけが分かればよい。
  * 条件の満たし方（compound.ts）ごとに、境目を charm-engine.ts で求める。ここでは、ゲームで出うる護石の表と、結果のまとめを受け持つ。
  */
-import { compoundHope, type FoundCharm, makeExplorer, MAX_POINTS, openWays, type OpenWay, type PairTable } from "./charm-engine.ts"
-import { extend, type Targets, targetsKey, waysToMeet } from "./compound.ts"
-import type { ExtraCandidate, SolverData } from "./solve.ts"
+import { charmTables, compoundHope, type FoundCharm, makeExplorer, MAX_POINTS, type PairTable } from "./charm-engine.ts"
+import { waysToMeet } from "./compound.ts"
+import type { SolverData } from "./solve.ts"
 import type { Query } from "./types.ts"
 
 export interface Range {
@@ -28,7 +28,7 @@ export interface NeededCharm {
   skill2: [system: string, points: number] | null
 }
 
-export type CharmQuery = Omit<Query, "charm" | "limit" | "exists" | "armors">
+export type CharmQuery = Omit<Query, "charm" | "limit" | "exists">
 
 /** お守りの種類と充足値（1〜20）ごとの、スロットの数の上限 */
 const SLOT_LIMIT: Record<string, (fill: number) => number> = {
@@ -136,43 +136,21 @@ function makeCatalog(amulets: AmuletData) {
   return { arrange, lowest, capTable }
 }
 
-/** 護石検索の下ごしらえ。条件の満たし方と、護石に求める系統の組を求める道具 */
-function prepare(data: SolverData, amulets: AmuletData, q: CharmQuery) {
-  const catalog = makeCatalog(amulets)
-  const order = new Map(amulets.systems.map((s, i) => [s.system, i]))
+/** ゲームで出うる護石の、系統ごとのポイントの最大と、組の表を作る道具 */
+export function possibleCharms(amulets: AmuletData) {
   const charmMax = Object.fromEntries(
     amulets.systems.map((s) => [s.system, Math.max(0, ...Object.values(s.ranges).flatMap((r) => [r.skill1?.max ?? 0, r.skill2?.max ?? 0]))]),
   )
-  const hope = compoundHope(data, q, charmMax)
-  const ways = waysToMeet(q.targets, data.compounds, hope)
-  const tables = new Map<string, PairTable>()
-  /** 条件 targets で護石に求める系統の、組ごとの表。護石に付かない系統は、求めても仕方がない。onNew は、表を初めて作ったときに呼ぶ */
-  const tablesOf = (targets: Targets, onNew?: (t: PairTable) => void): PairTable[] => {
-    const systems = Object.keys(targets)
-      .filter((s) => charmMax[s] > 0)
-      .sort((a, b) => order.get(a)! - order.get(b)!)
-    const pairs = systems.flatMap((a, i) => systems.slice(i + 1).map((b) => [a, b]))
-    // 護石に付く系統が1つもなければ、スロットだけを調べる
-    if (!pairs.length) pairs.push([systems[0] ?? Object.keys(targets)[0], ""])
-    return pairs.map(([a, b]) => {
-      const key = `${a}/${b}`
-      let t = tables.get(key)
-      if (!t) {
-        const cap = catalog.capTable(a, b)
-        t = { a, b, cap, cells: Int16Array.from(cap.keys()).filter((i) => cap[i] >= 0), least: new Int8Array(N * N).fill(4) }
-        tables.set(key, t)
-        onNew?.(t)
-      }
-      return t
-    })
-  }
-  return { catalog, order, hope, ways, tables, tablesOf }
+  const catalog = makeCatalog(amulets)
+  return { charmMax, catalog, ...charmTables(charmMax, catalog.capTable) }
 }
 
 export function searchCharms(data: SolverData, amulets: AmuletData, q: CharmQuery): { charms: NeededCharm[]; ms: number } {
   const t0 = performance.now()
-  const { catalog, order, ways, tables, tablesOf } = prepare(data, amulets, q)
+  const { charmMax, catalog, tables, tablesOf } = possibleCharms(amulets)
   const { arrange, lowest } = catalog
+  const order = new Map(amulets.systems.map((s, i) => [s.system, i]))
+  const ways = waysToMeet(q.targets, data.compounds, compoundHope(data, q, charmMax))
   const none: Want = ["", 0]
   /** 組める護石のうち、それ以上は減らせないもの */
   const found: FoundCharm[] = []
@@ -219,39 +197,4 @@ export function searchCharms(data: SolverData, amulets: AmuletData, q: CharmQuer
         (a.skill2?.[1] ?? 0) - (b.skill2?.[1] ?? 0),
     )
   return { charms, ms: performance.now() - t0 }
-}
-
-/**
- * 護石検索の追加スキル検索。今の条件に、候補のスキルを1つ足しても、出うる護石のどれかで組めるスキルの名前を返す。
- * 候補の並びと、条件に入っている系統の扱いは searchExtraSkills と同じ
- */
-export function searchCharmExtras(data: SolverData, amulets: AmuletData, q: CharmQuery, candidates: ExtraCandidate[]): { names: string[]; ms: number } {
-  const t0 = performance.now()
-  const { compounds } = data
-  const { hope, ways, tablesOf } = prepare(data, amulets, q)
-  const open = openWays(data, q, ways, tablesOf)
-  const works = (way: OpenWay, t: Targets) => {
-    if (!hope(t)) return false
-    const systems = Object.keys(t)
-    return makeExplorer(data, q, systems, undefined, way.armorsFor(systems))(t, tablesOf(t))
-  }
-  const known = new Map<string, boolean>()
-  const names: string[] = []
-  for (const c of candidates) {
-    const cur = q.targets[c.system] ?? 0
-    for (const l of c.levels) {
-      if (l.points <= cur) continue
-      const ok = open.some((way) =>
-        extend(way.targets, c.system, l.points, compounds).some((t) => {
-          const key = targetsKey(t)
-          let v = known.get(key)
-          if (v === undefined) known.set(key, (v = works(way, t)))
-          return v
-        }),
-      )
-      if (!ok) break
-      names.push(l.name)
-    }
-  }
-  return { names, ms: performance.now() - t0 }
 }
