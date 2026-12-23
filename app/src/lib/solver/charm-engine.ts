@@ -98,8 +98,8 @@ function toCands(armors: Armor[], systems: string[], extras: ((a: Armor) => numb
   return out
 }
 
-/** ほかの候補に劣らないものだけを、スロットの多い順に残す */
-function strongest(c: Cands, C: number): Cands {
+/** ほかの候補に劣らないものだけを、スロットの多い順に残す。落とした候補ごとに、それに勝る残した候補を onDrop で知らせる */
+function strongest(c: Cands, C: number, onDrop?: (dropped: number, by: number) => void): Cands {
   const sum = new Int32Array(c.n)
   for (let i = 0; i < c.n; i++) {
     let x = c.slots[i]
@@ -112,6 +112,7 @@ function strongest(c: Cands, C: number): Cands {
     other: for (const k of kept) {
       if (c.slots[k] < c.slots[i]) continue
       for (let j = 0; j < C; j++) if (c.v[k * C + j] < c.v[i * C + j]) continue other
+      onDrop?.(i, k)
       continue next
     }
     kept.push(i)
@@ -206,6 +207,112 @@ export function compoundHope(data: SolverData, q: EngineQuery, charmMax: Record<
   }
 }
 
+/** 防御力と耐性の条件。値の取り出し方と下限 */
+function extraGoals(q: EngineQuery): { value: (a: Armor) => number; min: number }[] {
+  const out: { value: (a: Armor) => number; min: number }[] = []
+  if (q.minDefense) out.push({ value: (a) => a.defense.max, min: q.minDefense })
+  for (const e of ELEMENTS) {
+    const min = q.minResist?.[e]
+    if (min !== undefined) out.push({ value: (a) => a.resist[e], min })
+  }
+  return out
+}
+
+/** 部位ごとの防具 */
+interface ArmorLists {
+  normal: Armor[][]
+  torso: Armor[][]
+  /** 調べる場合分け（caseOf の番号）。なければすべて */
+  cases?: Set<number>
+}
+
+/** 場合分けの番号。胴系統倍加の防具を使う部位の集まりを、1つの整数で表す。どこにも使わなければ 0 */
+const caseOf = (parts: number[]) => parts.reduce((x, p) => x | (1 << p), 0)
+const NESET_CASE = -1
+
+/** 条件を組める組み合わせをすべてたどって、出てくる防具と場合分けを記録する */
+interface Survey {
+  /** 部位 p の候補の i 番目が出てきた */
+  mark: (torso: boolean, p: number, i: number) => void
+  cases: Set<number>
+  /** 途中の状態を1つ調べる前に呼ぶ。false なら、多すぎるので打ち切る */
+  spend: () => boolean
+}
+/** 調べる途中の状態の数の上限 */
+const SURVEY_BUDGET = 1000
+
+/** 条件の満たし方のうち組めるものと、それに別の系統を足して調べるときに要る防具 */
+export interface OpenWay {
+  targets: Targets
+  /** 足したあとの系統を受け取り、要る防具を返す */
+  armorsFor: (systems: string[]) => ArmorLists
+}
+
+/**
+ * 条件の満たし方 ways に別の系統を足して何度も調べるときに、組める満たし方だけを残し、防具も先に絞っておく。
+ * - 足したあとの組み合わせは、足す前の条件も満たす。なので、足す前の条件を組める組み合わせに出てくる防具だけでよい
+ *   （組み合わせが多すぎて数えきれないときは、この絞り込みはしない）。
+ * - 足す前の系統だけを見てほかの防具に劣る防具は、足した系統のどれかで勝っているときだけ要る。
+ *   勝る防具に替えても条件は満たすので、勝る防具が組み合わせに出てこないなら、劣る防具も出てこない
+ */
+export function openWays(data: SolverData, q: EngineQuery, ways: Targets[], tablesOf: (t: Targets) => PairTable[]): OpenWay[] {
+  const ix = armorIndex(data, q)
+  const goals = extraGoals(q)
+  const values = goals.map((x) => x.value)
+  const universe = [...new Set(ways.flatMap((t) => Object.keys(t)))]
+  const split = (armors: Armor[]) => {
+    const beaten = new Set<Armor>()
+    /** 系統 → 劣る防具のうち、その系統では勝っているものと、それに勝る防具 */
+    const better = new Map<string, [Armor, Armor][]>()
+    strongest(toCands(armors, universe, values), universe.length + values.length, (i, k) => {
+      const a = armors[i]
+      const by = armors[k]
+      beaten.add(a)
+      for (const s of new Set([...Object.keys(a.skills), ...Object.keys(by.skills)])) {
+        if ((a.skills[s] ?? 0) <= (by.skills[s] ?? 0)) continue
+        const l = better.get(s)
+        if (l) l.push([a, by])
+        else better.set(s, [[a, by]])
+      }
+    })
+    return { kept: armors.filter((a) => !beaten.has(a)), better }
+  }
+  const normal = ix.parts.map((p) => split(p.armors))
+  const torso = ix.parts.map((p) => split(p.torso))
+
+  const everything = { normal: normal.map((x) => new Set(x.kept)), torso: torso.map((x) => new Set(x.kept)), cases: undefined }
+  const sets = () => ix.parts.map(() => new Set<Armor>())
+  return ways.flatMap((targets): OpenWay[] => {
+    const systems = Object.keys(targets)
+    const cands = (list: Armor[]) => toCands(list, systems, values)
+    const space: Space = {
+      extraGoal: goals.map((x) => x.min),
+      normal: normal.map((x) => cands(x.kept)),
+      torso: torso.map((x) => cands(x.kept)),
+      neset: ix.neset?.map((a) => cands([a])) ?? null,
+      decorations: data.decorations,
+    }
+    const seen = { normal: sets(), torso: sets(), cases: new Set<number>() }
+    let budget = SURVEY_BUDGET
+    explore(q, systems, targets, tablesOf(targets), undefined, space, {
+      mark: (isTorso, p, i) => (isTorso ? seen.torso[p].add(torso[p].kept[i]) : seen.normal[p].add(normal[p].kept[i])),
+      cases: seen.cases,
+      spend: () => --budget >= 0,
+    })
+    if (budget >= 0 && !seen.cases.size) return []
+    if (budget < 0 && !explore(q, systems, targets, tablesOf(targets), undefined, space)) return []
+    const used = budget < 0 ? everything : seen
+    const armorsFor = (all: string[]): ArmorLists => {
+      const added = all.filter((s) => !systems.includes(s))
+      const pick = ({ better }: ReturnType<typeof split>, kept: Set<Armor>) => [
+        ...new Set([...kept, ...added.flatMap((s) => (better.get(s) ?? []).filter(([, by]) => kept.has(by)).map(([a]) => a))]),
+      ]
+      return { normal: normal.map((x, p) => pick(x, used.normal[p])), torso: torso.map((x, p) => pick(x, used.torso[p])), cases: used.cases }
+    }
+    return [{ targets, armorsFor }]
+  })
+}
+
 /** 点数の換算のしかた。w = 系統（と防御力・耐性）の1ポイントの点数、f = 大きさ 0〜3 のスロットの点数 */
 interface Weights {
   w: Float64Array
@@ -215,42 +322,35 @@ interface Weights {
 /**
  * 条件を組める護石を調べる関数を作る。universe は、調べる条件に出てくる系統すべて（防具の表を1度だけ作って使い回す）。
  * できた関数は、条件 targets を組める護石を見つけるたびに add を呼ぶ（add は tables の least を書き換える）。
- * tables は、条件の系統のうち護石に付くものの組の表。すでに組めると分かっている護石は調べない
+ * tables は、条件の系統のうち護石に付くものの組の表。すでに組めると分かっている護石は調べない。
+ * add がなければ、組める護石が1つでもあるかだけを調べて答える。lists は、先に絞った防具（openWays）があれば渡す
  */
-export function makeExplorer(data: SolverData, q: EngineQuery, universe: string[], add: (c: FoundCharm) => void) {
+export function makeExplorer(data: SolverData, q: EngineQuery, universe: string[], add?: (c: FoundCharm) => void, lists?: ArmorLists) {
   const ix = armorIndex(data, q)
-  const extras: ((a: Armor) => number)[] = []
-  const extraGoal: number[] = []
-  if (q.minDefense) {
-    extras.push((a) => a.defense.max)
-    extraGoal.push(q.minDefense)
-  }
-  for (const e of ELEMENTS) {
-    const min = q.minResist?.[e]
-    if (min === undefined) continue
-    extras.push((a) => a.resist[e])
-    extraGoal.push(min)
-  }
+  const goals = extraGoals(q)
+  const extras = goals.map((x) => x.value)
+  const extraGoal = goals.map((x) => x.min)
   const U = universe.length
   const W = U + extras.length
   const all = (list: Armor[]) => strongest(toCands(list, universe, extras), W)
   const space: Space = {
     extraGoal,
-    normal: ix.parts.map((p) => all(extras.length ? p.armors : relevant(p, universe))),
-    torso: ix.parts.map((p) => all(p.torso)),
+    normal: ix.parts.map((p, i) => all(lists?.normal[i] ?? (extras.length ? p.armors : relevant(p, universe)))),
+    torso: ix.parts.map((p, i) => all(lists?.torso[i] ?? p.torso)),
     neset: ix.neset?.map((a) => all([a])) ?? null,
     decorations: data.decorations.filter((d) => universe.some((s) => d.skills[s] > 0)),
   }
   const column = new Map(universe.map((s, j) => [s, j]))
-  return (targets: Targets, tables: PairTable[]) => {
+  return (targets: Targets, tables: PairTable[]): boolean => {
     const systems = Object.keys(targets)
     const cols = systems.map((s) => column.get(s)!)
     const take = (list: Cands[]) => list.map((c) => pickColumns(c, W, U, cols))
-    explore(q, systems, targets, tables, add, {
+    return explore(q, systems, targets, tables, add, {
       ...space,
       normal: take(space.normal),
       torso: take(space.torso),
       neset: space.neset && take(space.neset),
+      cases: lists?.cases,
     })
   }
 }
@@ -264,9 +364,16 @@ interface Space {
   torso: Cands[]
   neset: Cands[] | null
   decorations: Decoration[]
+  /** 調べる場合分け。なければすべて */
+  cases?: Set<number>
 }
 
-function explore(q: EngineQuery, systems: string[], targets: Targets, tables: PairTable[], add: (c: FoundCharm) => void, space: Space) {
+/** 組める護石を見つけたかを返す。survey を渡すと、1つ見つけても止まらずに、組める組み合わせをすべてたどって記録する */
+function explore(q: EngineQuery, systems: string[], targets: Targets, tables: PairTable[], add: ((c: FoundCharm) => void) | undefined, space: Space, survey?: Survey): boolean {
+  let hit = false
+  /** 1つ見つかれば十分なときに、見つかった */
+  const done = () => hit && !add && !survey
+  const allowed = (id: number) => !space.cases || space.cases.has(id)
   const D = systems.length
   const goal = [...systems.map((s) => targets[s]), ...space.extraGoal]
   const C = goal.length
@@ -439,8 +546,8 @@ function explore(q: EngineQuery, systems: string[], targets: Targets, tables: Pa
       return Math.max(x, deco!.floor[j])
     })
 
-  /** 場合分けの1つをたどる。m = 胴の倍率、F = 護石の倍率、need = 必要な値 */
-  const run = (lists: Cands[], m: number, F: number, need: number[], zs: Weights[]) => {
+  /** 場合分けの1つをたどる。id = 場合分けの番号、m = 胴の倍率、F = 護石の倍率、need = 必要な値 */
+  const run = (id: number, lists: Cands[], m: number, F: number, need: number[], zs: Weights[]) => {
     const K = zs.length
     const goals = zs.map((z) => need.reduce((s, x, j) => s + z.w[j] * x, 0))
     // 部位ごとの点数。1つ目の重みの点数の高い順に並べる
@@ -537,6 +644,8 @@ function explore(q: EngineQuery, systems: string[], targets: Targets, tables: Pa
         let y = openCell[i] % N
         let s = openSlots[i]
         if (!works(a, x, b, y, s)) continue
+        hit = true
+        if (!add) return
         // 組めたら、これ以上減らせないところまで護石を下げる
         for (let moved = true; moved; ) {
           moved = false
@@ -587,6 +696,7 @@ function explore(q: EngineQuery, systems: string[], targets: Targets, tables: Pa
         if (!seen[d + 1].has(kk)) {
           seen[d + 1].add(kk)
           walk(d + 1)
+          if (done()) return
         }
         if (size > 0) {
           pools[pool].b[size - 1]--
@@ -595,27 +705,71 @@ function explore(q: EngineQuery, systems: string[], targets: Targets, tables: Pa
         for (let j = 0; j < C; j++) R[j] += c.v[base + j] * (j < D ? pm : 1)
       }
     }
-    walk(0)
+    /** 状態 → そこから組めるか */
+    const outcome = Array.from({ length: 6 }, () => new Map<number | string, boolean>())
+    /** walk と同じ順にたどり、組める組み合わせに出てくる防具を記録する。組める組み合わせがあったかを返す */
+    const record = (d: number): boolean => {
+      if (d === 5) {
+        hit = false
+        leaf()
+        return hit
+      }
+      const { p, c, pm, score, order: list } = parts[d]
+      const pool = p === BODY ? bodyPool : 0
+      let any = false
+      for (const i of list) {
+        let hope = true
+        for (let k = 0; k < K; k++) {
+          S[d + 1][k] = S[d][k] + score[k][i]
+          if (S[d + 1][k] + suf[d + 1][k] + cmax[k] < -EPS) hope = false
+        }
+        if (!hope) continue
+        const base = i * C
+        const size = c.slots[i]
+        for (let j = 0; j < C; j++) R[j] -= c.v[base + j] * (j < D ? pm : 1)
+        if (size > 0) {
+          pools[pool].b[size - 1]++
+          code += weight(pool, size)
+        }
+        const kk = key(R, clamp[d + 1], code)
+        let ok = outcome[d + 1].get(kk)
+        if (ok === undefined && survey!.spend()) outcome[d + 1].set(kk, (ok = record(d + 1)))
+        if (ok) {
+          any = true
+          if (id !== NESET_CASE) survey!.mark(((id >> p) & 1) === 1, p, i)
+        }
+        if (size > 0) {
+          pools[pool].b[size - 1]--
+          code -= weight(pool, size)
+        }
+        for (let j = 0; j < C; j++) R[j] += c.v[base + j] * (j < D ? pm : 1)
+      }
+      return any
+    }
+    if (!survey) walk(0)
+    else if (record(0)) survey.cases.add(id)
   }
 
   // 通常と、胴系統倍加（頭・腕・腰・脚のどこを倍加防具にするか）
   collectOpen(true)
-  if (!openN) return
+  if (!openN) return hit
   let trimmed = false
   /** 候補を減らすのは、点数だけでは捨てられなかったときに1度だけ行う */
   const trim = () => {
-    if (!trimmed) normal = normal.map((c) => strongest(c, C))
+    if (!trimmed && !survey) normal = normal.map((c) => strongest(c, C))
     trimmed = true
   }
-  const base = tune(normal, 1, 12)
+  const base = allowed(0) ? tune(normal, 1, 12) : null
   if (base) {
     trim()
-    run(normal, 1, 1, goal, base)
+    run(0, normal, 1, 1, goal, base)
+    if (done()) return hit
   }
   /** 胴系統倍加の防具がある部位 */
   const multParts = [0, 1, 2, 3, 4].filter((p) => p !== BODY && torso[p].n > 0)
   for (let mask = 1; mask < 1 << multParts.length; mask++) {
     const picked = multParts.filter((_, i) => (mask >> i) & 1)
+    if (!allowed(caseOf(picked))) continue
     const m = picked.length + 1
     // 通常のときに試した重みのどれかで届かなければ、この場合分けは組めない
     const dead = tried.some(({ z, goal: g, charm, normal: max, torso: tmax }) => {
@@ -626,17 +780,19 @@ function explore(q: EngineQuery, systems: string[], targets: Targets, tables: Pa
     })
     if (dead) continue
     collectOpen(true)
-    if (!openN) return
+    if (!openN) return hit
     trim()
     const lists = normal.map((c, p) => (picked.includes(p) ? torso[p] : c))
     const zs = tune(lists, m, 10)
-    if (zs) run(lists, m, 1, goal, zs)
+    if (zs) run(caseOf(picked), lists, m, 1, goal, zs)
+    if (done()) return hit
   }
   // ネセトを5部位そろえると、どの系統も2ポイント増え、護石のポイントとスロットは2倍に数える
-  if (space.neset) {
+  if (space.neset && allowed(NESET_CASE)) {
     const zs = tried.length ? tried.slice(-3).map((x) => x.z) : [{ w: new Float64Array(C), f: [0, 0, 0, 0] } satisfies Weights]
-    run(space.neset, 1, 2, goal.map((x, j) => (j < D ? x - 2 : x)), zs)
+    run(NESET_CASE, space.neset, 1, 2, goal.map((x, j) => (j < D ? x - 2 : x)), zs)
   }
+  return hit
 }
 
 function capacity(pools: Pool[]): number {

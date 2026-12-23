@@ -13,10 +13,10 @@ import { PanelHandle } from "@/components/sim/panel-handle"
 import { ResultPanel } from "@/components/sim/result-panel"
 import { Button } from "@/components/ui/button"
 import { extraCandidates, findSkill } from "@/lib/catalog"
-import { type Conditions, loadConditions, saveProfile, toggleSkill } from "@/lib/conditions"
+import { type Conditions, loadConditions, saveProfile } from "@/lib/conditions"
 import { NO_CHARM, type RegisteredCharm, toCharm, useCharms } from "@/lib/charms"
 import { ELEMENTS, type MultiQuery } from "@/lib/solver/types"
-import { useSolver } from "@/lib/solver/useSolver"
+import { type SearchedQuery, useSolver } from "@/lib/solver/useSolver"
 import { TABS, useTab } from "@/lib/tab"
 import { useMySets } from "@/lib/myset"
 import { usePanelOpen } from "@/lib/panel"
@@ -77,6 +77,26 @@ export default function App() {
   const { job, gender } = conditions
   useEffect(() => saveProfile({ job, gender }), [job, gender])
   const { state, run, runExtra, runCharms, reset } = useSolver()
+  // 追加スキルの一覧から条件に入れたスキル。1つだけなので、別のスキルを選んだら before（入れる前の同じ系統のスキル）に戻してから入れる。
+  // 検索し直したら、条件の一部になったものとして扱う
+  const [pick, setPick] = useState<{ query: SearchedQuery; system: string; name: string; before?: string } | null>(null)
+  const searched = "query" in state ? state.query : null
+  const picked = pick && pick.query === searched && conditions.skills[pick.system] === pick.name ? pick : null
+  const pickExtra = (name: string) => {
+    const o = findSkill(name)
+    if (!o || !searched) return
+    const skills = { ...conditions.skills }
+    if (picked) {
+      if (picked.before) skills[picked.system] = picked.before
+      else delete skills[picked.system]
+    }
+    if (picked?.name === name) setPick(null)
+    else {
+      setPick({ query: searched, system: o.system, name, before: skills[o.system] })
+      skills[o.system] = name
+    }
+    setConditions({ ...conditions, skills })
+  }
   const charms = useCharms()
   const mysets = useMySets()
   const [tab, setTab] = useTab()
@@ -97,13 +117,9 @@ export default function App() {
     value: conditions,
     onChange: setConditions,
     charms,
-    running: state.status === "running",
+    running: state.status === "running" || ("extra" in state && state.extra?.status === "running"),
     onSearch: () => {
       run(toQuery(conditions, charms.charms))
-      showResults()
-    },
-    onSearchExtra: () => {
-      runExtra(toQuery(conditions, charms.charms), extraCandidates)
       showResults()
     },
     onSearchCharms: () => {
@@ -177,9 +193,10 @@ export default function App() {
             </div>
             <ResultPanel
               state={state}
+              onSearchExtra={() => runExtra(extraCandidates)}
               onReset={reset}
-              skills={conditions.skills}
-              onToggleSkill={(name) => setConditions((c) => toggleSkill(c, name))}
+              picked={picked?.name}
+              onPick={pickExtra}
               mysets={mysets}
             />
           </div>

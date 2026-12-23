@@ -4,9 +4,9 @@
  * 護石を良くして組めなくなることはないので、組める・組めないの境目だけが分かればよい。
  * 条件の満たし方（compound.ts）ごとに、境目を charm-engine.ts で求める。ここでは、ゲームで出うる護石の表と、結果のまとめを受け持つ。
  */
-import { compoundHope, type FoundCharm, makeExplorer, MAX_POINTS, type PairTable } from "./charm-engine.ts"
-import { waysToMeet } from "./compound.ts"
-import type { SolverData } from "./solve.ts"
+import { compoundHope, type FoundCharm, makeExplorer, MAX_POINTS, openWays, type OpenWay, type PairTable } from "./charm-engine.ts"
+import { extend, type Targets, targetsKey, waysToMeet } from "./compound.ts"
+import type { ExtraCandidate, SolverData } from "./solve.ts"
 import type { Query } from "./types.ts"
 
 export interface Range {
@@ -136,16 +136,46 @@ function makeCatalog(amulets: AmuletData) {
   return { arrange, lowest, capTable }
 }
 
-export function searchCharms(data: SolverData, amulets: AmuletData, q: CharmQuery): { charms: NeededCharm[]; ms: number } {
-  const t0 = performance.now()
-  const { arrange, lowest, capTable } = makeCatalog(amulets)
+/** 護石検索の下ごしらえ。条件の満たし方と、護石に求める系統の組を求める道具 */
+function prepare(data: SolverData, amulets: AmuletData, q: CharmQuery) {
+  const catalog = makeCatalog(amulets)
   const order = new Map(amulets.systems.map((s, i) => [s.system, i]))
   const charmMax = Object.fromEntries(
     amulets.systems.map((s) => [s.system, Math.max(0, ...Object.values(s.ranges).flatMap((r) => [r.skill1?.max ?? 0, r.skill2?.max ?? 0]))]),
   )
-  const none: Want = ["", 0]
-  const found: FoundCharm[] = []
+  const hope = compoundHope(data, q, charmMax)
+  const ways = waysToMeet(q.targets, data.compounds, hope)
   const tables = new Map<string, PairTable>()
+  /** 条件 targets で護石に求める系統の、組ごとの表。護石に付かない系統は、求めても仕方がない。onNew は、表を初めて作ったときに呼ぶ */
+  const tablesOf = (targets: Targets, onNew?: (t: PairTable) => void): PairTable[] => {
+    const systems = Object.keys(targets)
+      .filter((s) => charmMax[s] > 0)
+      .sort((a, b) => order.get(a)! - order.get(b)!)
+    const pairs = systems.flatMap((a, i) => systems.slice(i + 1).map((b) => [a, b]))
+    // 護石に付く系統が1つもなければ、スロットだけを調べる
+    if (!pairs.length) pairs.push([systems[0] ?? Object.keys(targets)[0], ""])
+    return pairs.map(([a, b]) => {
+      const key = `${a}/${b}`
+      let t = tables.get(key)
+      if (!t) {
+        const cap = catalog.capTable(a, b)
+        t = { a, b, cap, cells: Int16Array.from(cap.keys()).filter((i) => cap[i] >= 0), least: new Int8Array(N * N).fill(4) }
+        tables.set(key, t)
+        onNew?.(t)
+      }
+      return t
+    })
+  }
+  return { catalog, order, hope, ways, tables, tablesOf }
+}
+
+export function searchCharms(data: SolverData, amulets: AmuletData, q: CharmQuery): { charms: NeededCharm[]; ms: number } {
+  const t0 = performance.now()
+  const { catalog, order, ways, tables, tablesOf } = prepare(data, amulets, q)
+  const { arrange, lowest } = catalog
+  const none: Want = ["", 0]
+  /** 組める護石のうち、それ以上は減らせないもの */
+  const found: FoundCharm[] = []
   /** 組めると分かった護石以上の護石を、表に書き込む */
   const mark = (t: PairTable, c: FoundCharm) => {
     let x0 = 0
@@ -158,33 +188,11 @@ export function searchCharms(data: SolverData, amulets: AmuletData, q: CharmQuer
     }
     for (let x = x0; x < N; x++) for (let y = y0; y < N; y++) if (t.least[x * N + y] > c.slots) t.least[x * N + y] = c.slots
   }
-  const tableOf = (a: string, b: string): PairTable => {
-    const key = `${a}/${b}`
-    let t = tables.get(key)
-    if (!t) {
-      const cap = capTable(a, b)
-      t = { a, b, cap, cells: Int16Array.from(cap.keys()).filter((i) => cap[i] >= 0), least: new Int8Array(N * N).fill(4) }
-      for (const c of found) mark(t, c)
-      tables.set(key, t)
-    }
-    return t
-  }
-  const add = (c: FoundCharm) => {
+  const explore = makeExplorer(data, q, [...new Set(ways.flatMap((t) => Object.keys(t)))], (c) => {
     found.push(c)
     for (const t of tables.values()) mark(t, c)
-  }
-
-  const ways = waysToMeet(q.targets, data.compounds, compoundHope(data, q, charmMax))
-  const explore = makeExplorer(data, q, [...new Set(ways.flatMap((t) => Object.keys(t)))], add)
-  for (const targets of ways) {
-    // 護石に求める系統。護石に付かない系統は、求めても仕方がない
-    const systems = Object.keys(targets)
-      .filter((s) => charmMax[s] > 0)
-      .sort((a, b) => order.get(a)! - order.get(b)!)
-    const pairs = systems.flatMap((a, i) => systems.slice(i + 1).map((b) => tableOf(a, b)))
-    // 護石に付く系統が1つもなければ、スロットだけを調べる
-    explore(targets, pairs.length ? pairs : [tableOf(systems[0] ?? Object.keys(targets)[0], "")])
-  }
+  })
+  for (const targets of ways) explore(targets, tablesOf(targets, (t) => found.forEach((c) => mark(t, c))))
 
   type Cell = { x: Want; y: Want; slots: number }
   const points = (c: Cell, s: string) => (c.x[0] === s ? c.x[1] : c.y[0] === s ? c.y[1] : 0)
@@ -211,4 +219,39 @@ export function searchCharms(data: SolverData, amulets: AmuletData, q: CharmQuer
         (a.skill2?.[1] ?? 0) - (b.skill2?.[1] ?? 0),
     )
   return { charms, ms: performance.now() - t0 }
+}
+
+/**
+ * 護石検索の追加スキル検索。今の条件に、候補のスキルを1つ足しても、出うる護石のどれかで組めるスキルの名前を返す。
+ * 候補の並びと、条件に入っている系統の扱いは searchExtraSkills と同じ
+ */
+export function searchCharmExtras(data: SolverData, amulets: AmuletData, q: CharmQuery, candidates: ExtraCandidate[]): { names: string[]; ms: number } {
+  const t0 = performance.now()
+  const { compounds } = data
+  const { hope, ways, tablesOf } = prepare(data, amulets, q)
+  const open = openWays(data, q, ways, tablesOf)
+  const works = (way: OpenWay, t: Targets) => {
+    if (!hope(t)) return false
+    const systems = Object.keys(t)
+    return makeExplorer(data, q, systems, undefined, way.armorsFor(systems))(t, tablesOf(t))
+  }
+  const known = new Map<string, boolean>()
+  const names: string[] = []
+  for (const c of candidates) {
+    const cur = q.targets[c.system] ?? 0
+    for (const l of c.levels) {
+      if (l.points <= cur) continue
+      const ok = open.some((way) =>
+        extend(way.targets, c.system, l.points, compounds).some((t) => {
+          const key = targetsKey(t)
+          let v = known.get(key)
+          if (v === undefined) known.set(key, (v = works(way, t)))
+          return v
+        }),
+      )
+      if (!ok) break
+      names.push(l.name)
+    }
+  }
+  return { names, ms: performance.now() - t0 }
 }

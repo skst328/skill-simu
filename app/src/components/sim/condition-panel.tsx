@@ -1,4 +1,4 @@
-import { Gem, ListPlus, Minus, Plus, RotateCcw, Search, X } from "lucide-react"
+import { Gem, Minus, Plus, RotateCcw, X } from "lucide-react"
 import { useState } from "react"
 
 import { Button } from "@/components/ui/button"
@@ -11,20 +11,19 @@ import type { useCharms } from "@/lib/charms"
 import { ELEMENTS } from "@/lib/solver/types"
 import { cn } from "@/lib/utils"
 import { SkillDialog } from "./skill-dialog"
-import { ElementIcon } from "./stat-icons"
+import { ArmorIcon, ElementIcon } from "./stat-icons"
 
 interface Props {
   value: Conditions
   onChange: (c: Conditions) => void
   charms: ReturnType<typeof useCharms>
   onSearch: () => void
-  onSearchExtra: () => void
   onSearchCharms: () => void
   running: boolean
   className?: string
 }
 
-export function ConditionPanel({ value, onChange, charms, onSearch, onSearchExtra, onSearchCharms, running, className }: Props) {
+export function ConditionPanel({ value, onChange, charms, onSearch, onSearchCharms, running, className }: Props) {
   const [dialogOpen, setDialogOpen] = useState(false)
   const charmCount = charms.charms.length
   // 絞り込みを初期値から変えているか（変えているときだけクリアを出す）
@@ -156,28 +155,12 @@ export function ConditionPanel({ value, onChange, charms, onSearch, onSearchExtr
         </Section>
       </div>
 
-      <div className="grid grid-cols-2 gap-2 border-t p-3">
-        <Button size="lg" className="col-span-2" disabled={systems.length === 0 || running} onClick={onSearch}>
-          <Search />
-          {running ? "検索中…" : "検索する"}
+      <div className="flex gap-2 border-t p-3">
+        <Button size="lg" className="flex-1" disabled={systems.length === 0 || running} onClick={onSearch}>
+          <ArmorIcon />
+          装備検索
         </Button>
-        <Button
-          variant="outline"
-          size="lg"
-          disabled={systems.length === 0 || running}
-          onClick={onSearchExtra}
-          title="今の条件に、あと1つ足せるスキルを探す"
-        >
-          <ListPlus />
-          追加スキル
-        </Button>
-        <Button
-          variant="outline"
-          size="lg"
-          disabled={systems.length === 0 || running}
-          onClick={onSearchCharms}
-          title="今の条件を組める護石を探す"
-        >
+        <Button size="lg" className="flex-1" disabled={systems.length === 0 || running} onClick={onSearchCharms} title="今の条件を組める護石を探す">
           <Gem />
           護石検索
         </Button>

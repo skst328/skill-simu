@@ -23,7 +23,7 @@ import type {
   Result,
   SolveStats,
 } from "./types.ts"
-import { type Compound, covers, type Targets, targetsKey, waysToMeet, withCompound } from "./compound.ts"
+import { type Compound, extend, type Targets, targetsKey, waysToMeet } from "./compound.ts"
 import { ELEMENTS, PARTS } from "./types.ts"
 
 export interface SolverData {
@@ -945,17 +945,12 @@ export function searchExtraSkills(
     }
     return { alive, ok }
   })
-  /** 今の条件の満たし方 t に、系統 system の points を足した条件の満たし方 */
-  const extend = (t: Targets, system: string, points: number): Targets[] =>
-    covers(t, system, points, compounds)
-      ? [t]
-      : [{ ...t, [system]: points }, ...compounds.filter((c) => (c.gives[system] ?? 0) >= points).map((c) => withCompound(t, c))]
   const names: string[] = []
   for (const c of candidates) {
     const cur = q.targets[c.system] ?? 0
     for (const l of c.levels) {
       if (l.points <= cur) continue
-      if (!checkers.some(({ alive, ok }) => alive.some((t) => extend(t, c.system, l.points).some(ok)))) break
+      if (!checkers.some(({ alive, ok }) => alive.some((t) => extend(t, c.system, l.points, compounds).some(ok)))) break
       names.push(l.name)
     }
   }

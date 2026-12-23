@@ -7,7 +7,7 @@ import armorUrl from "../../../data/armor.json?url"
 import manualUrl from "../../../data/armor_manual.json?url"
 import decorationsUrl from "../../../data/decorations.json?url"
 import skillsUrl from "../../../data/skills.json?url"
-import { type AmuletData, type CharmQuery, type NeededCharm, searchCharms } from "./charm-search"
+import { type AmuletData, type CharmQuery, type NeededCharm, searchCharmExtras, searchCharms } from "./charm-search"
 import { readCompounds } from "./compound"
 import { type ExtraCandidate, searchExtraSkills, solveCharms, type SolverData } from "./solve"
 import type { MultiQuery, Result, SolveStats } from "./types"
@@ -16,9 +16,10 @@ export type WorkerRequest =
   | { id: number; kind: "search"; query: MultiQuery }
   | { id: number; kind: "extra"; query: MultiQuery; candidates: ExtraCandidate[] }
   | { id: number; kind: "charms"; query: CharmQuery }
+  | { id: number; kind: "charmExtra"; query: CharmQuery; candidates: ExtraCandidate[] }
 export type WorkerResponse =
   | { id: number; kind: "search"; results: Result[]; stats: SolveStats }
-  | { id: number; kind: "extra"; names: string[]; ms: number }
+  | { id: number; kind: "extra" | "charmExtra"; names: string[]; ms: number }
   | { id: number; kind: "charms"; charms: NeededCharm[]; ms: number }
   | { id: number; kind: "error"; error: string }
 
@@ -29,6 +30,7 @@ const dataPromise: Promise<SolverData> = Promise.all([load(armorUrl), load(manua
 )
 // 護石検索のときだけ読む
 let amuletsPromise: Promise<AmuletData> | undefined
+const loadAmulets = () => (amuletsPromise ??= load(amuletsUrl))
 
 const post = (res: WorkerResponse) => self.postMessage(res)
 
@@ -40,11 +42,12 @@ self.onmessage = async (e: MessageEvent<WorkerRequest>) => {
       const { results, stats } = solveCharms(data, req.query)
       post({ id: req.id, kind: "search", results, stats })
     } else if (req.kind === "charms") {
-      const { charms, ms } = searchCharms(data, await (amuletsPromise ??= load(amuletsUrl)), req.query)
+      const { charms, ms } = searchCharms(data, await loadAmulets(), req.query)
       post({ id: req.id, kind: "charms", charms, ms })
     } else {
-      const { names, ms } = searchExtraSkills(data, req.query, req.candidates)
-      post({ id: req.id, kind: "extra", names, ms })
+      const { names, ms } =
+        req.kind === "extra" ? searchExtraSkills(data, req.query, req.candidates) : searchCharmExtras(data, await loadAmulets(), req.query, req.candidates)
+      post({ id: req.id, kind: req.kind, names, ms })
     }
   } catch (err) {
     post({ id: req.id, kind: "error", error: err instanceof Error ? err.message : String(err) })

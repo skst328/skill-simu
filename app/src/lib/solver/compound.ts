@@ -45,6 +45,12 @@ export function covers(t: Targets, system: string, points: number, compounds: Co
 /** t に、複合スキル c の発動を足す */
 export const withCompound = (t: Targets, c: Compound): Targets => ({ ...t, [c.system]: Math.max(t[c.system] ?? 0, c.points) })
 
+/** 満たし方 t に、系統 system の points を足した条件の満たし方 */
+export const extend = (t: Targets, system: string, points: number, compounds: Compound[]): Targets[] =>
+  covers(t, system, points, compounds)
+    ? [t]
+    : [{ ...t, [system]: points }, ...compounds.filter((c) => (c.gives[system] ?? 0) >= points).map((c) => withCompound(t, c))]
+
 export const targetsKey = (t: Targets) =>
   Object.entries(t)
     .map((x) => x.join(""))

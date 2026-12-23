@@ -1,4 +1,3 @@
-import { findSkill } from "./catalog"
 import type { Element, Gender, Job } from "./solver/types"
 
 /** 画面の検索条件 */
@@ -43,14 +42,4 @@ export function loadConditions(): Conditions {
 /** 職と性別だけを覚えておく */
 export function saveProfile(c: Pick<Conditions, "job" | "gender">) {
   localStorage.setItem(PROFILE_KEY, JSON.stringify({ job: c.job, gender: c.gender }))
-}
-
-/** スキルを条件に入れる（同じ系統のスキルが入っていれば入れ替える）。同じスキルが入っていれば外す */
-export function toggleSkill(c: Conditions, name: string): Conditions {
-  const o = findSkill(name)
-  if (!o) return c
-  const skills = { ...c.skills }
-  if (skills[o.system] === name) delete skills[o.system]
-  else skills[o.system] = name
-  return { ...c, skills }
 }

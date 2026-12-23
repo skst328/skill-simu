@@ -8,14 +8,15 @@ import type { WorkerRequest, WorkerResponse } from "./worker"
 /** 検索に使った条件のうち、どの種類の検索にもあるもの */
 export type SearchedQuery = CharmQuery
 
+/** 追加スキル検索。結果の条件に1つ足しても組めるスキルの名前。まだ調べていなければ undefined */
+export type ExtraState = { status: "running" } | { status: "done"; names: string[]; ms: number } | { status: "error"; message: string } | undefined
+
 export type SolverState =
   | { status: "idle" }
-  | { status: "running"; kind: WorkerRequest["kind"] }
-  | { status: "done"; query: MultiQuery; results: Result[]; stats: SolveStats }
-  /** 追加スキル検索の結果。今の条件に1つ足しても組めるスキルの名前 */
-  | { status: "extra"; query: SearchedQuery; names: string[]; ms: number }
+  | { status: "running"; kind: "search" | "charms" }
+  | { status: "done"; query: MultiQuery; results: Result[]; stats: SolveStats; extra: ExtraState }
   /** 護石検索の結果 */
-  | { status: "charms"; query: SearchedQuery; charms: NeededCharm[]; ms: number }
+  | { status: "charms"; query: CharmQuery; charms: NeededCharm[]; ms: number; extra: ExtraState }
   | { status: "error"; message: string }
 
 // union の各型から id を除く（Omit は union に分配されないので）
@@ -33,26 +34,49 @@ export function useSolver() {
     return () => worker.terminate()
   }, [])
 
-  const send = useCallback((req: WithoutId<WorkerRequest>) => {
+  /** 検索を投げる。あとから別の検索を投げたり、結果を消したりしたら、onResponse は呼ばない */
+  const send = useCallback((req: WithoutId<WorkerRequest>, onResponse: (res: WorkerResponse) => void) => {
     const worker = workerRef.current
     if (!worker) return
     const id = ++lastId.current
-    setState({ status: "running", kind: req.kind })
     worker.onmessage = (e: MessageEvent<WorkerResponse>) => {
-      const res = e.data
-      if (res.id !== lastId.current) return // 古い検索の結果は捨てる
-      if (res.kind === "error") setState({ status: "error", message: res.error })
-      else if (res.kind === "search" && req.kind === "search") setState({ status: "done", query: req.query, results: res.results, stats: res.stats })
-      else if (res.kind === "charms") setState({ status: "charms", query: req.query, charms: res.charms, ms: res.ms })
-      else if (res.kind === "extra") setState({ status: "extra", query: req.query, names: res.names, ms: res.ms })
+      if (e.data.id === lastId.current) onResponse(e.data)
     }
     worker.postMessage({ ...req, id } as WorkerRequest)
   }, [])
 
-  const run = useCallback((query: MultiQuery) => send({ kind: "search", query }), [send])
-  const runExtra = useCallback((query: MultiQuery, candidates: ExtraCandidate[]) => send({ kind: "extra", query, candidates }), [send])
-
-  const runCharms = useCallback((query: CharmQuery) => send({ kind: "charms", query }), [send])
+  const run = useCallback(
+    (query: MultiQuery) => {
+      setState({ status: "running", kind: "search" })
+      send({ kind: "search", query }, (res) => {
+        if (res.kind === "error") setState({ status: "error", message: res.error })
+        else if (res.kind === "search") setState({ status: "done", query, results: res.results, stats: res.stats, extra: undefined })
+      })
+    },
+    [send],
+  )
+  const runCharms = useCallback(
+    (query: CharmQuery) => {
+      setState({ status: "running", kind: "charms" })
+      send({ kind: "charms", query }, (res) => {
+        if (res.kind === "error") setState({ status: "error", message: res.error })
+        else if (res.kind === "charms") setState({ status: "charms", query, charms: res.charms, ms: res.ms, extra: undefined })
+      })
+    },
+    [send],
+  )
+  /** 今の結果と同じ条件・同じ護石の範囲で、追加スキルを調べる */
+  const runExtra = useCallback(
+    (candidates: ExtraCandidate[]) => {
+      if (state.status !== "done" && state.status !== "charms") return
+      setState({ ...state, extra: { status: "running" } })
+      send(state.status === "done" ? { kind: "extra", query: state.query, candidates } : { kind: "charmExtra", query: state.query, candidates }, (res) => {
+        if (res.kind === "error") setState({ ...state, extra: { status: "error", message: res.error } })
+        else if (res.kind === "extra" || res.kind === "charmExtra") setState({ ...state, extra: { status: "done", names: res.names, ms: res.ms } })
+      })
+    },
+    [send, state],
+  )
 
   /** 結果を消して、検索前の状態に戻す。検索中なら、その結果も捨てる */
   const reset = useCallback(() => {

@@ -71,3 +71,23 @@ export function DefenseIcon({ className }: { className?: string }) {
     </svg>
   )
 }
+
+/** 胴の鎧のアイコン。lucide のアイコンと並べて使うので、同じ太さの線で描く */
+export function ArmorIcon({ className }: { className?: string }) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={2}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      className={className}
+      aria-hidden
+    >
+      <path d="M8 3 4 5v5l2 2v8l6 2 6-2v-8l2-2V5l-4-2c0 2.5-1.8 4-4 4S8 5.5 8 3z" />
+      <path d="M6 15.5h12" />
+      <path d="M12 7v8.5" />
+    </svg>
+  )
+}
