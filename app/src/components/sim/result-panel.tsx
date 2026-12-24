@@ -35,6 +35,8 @@ interface Props {
   /** 護石ごとに、装備を limit 件まで探す */
   onSearchSets: (charms: Charm[], limit: number) => void
   onOpenConditions: () => void
+  /** 結果を出したあとに条件が変わったか */
+  changed: boolean
   onReset: () => void
   /** 追加スキルの一覧で選んでいるスキル */
   picked?: string
@@ -43,7 +45,7 @@ interface Props {
   wishes: Wishes
 }
 
-export function ResultPanel({ state, onSearchExtra, onSearchSets, onOpenConditions, onReset, picked, onPick, mysets, wishes }: Props) {
+export function ResultPanel({ state, onSearchExtra, onSearchSets, onOpenConditions, changed, onReset, picked, onPick, mysets, wishes }: Props) {
   const [view, setView] = useState<View>("found")
   const [picks, setPicks] = useState<PickedCharm[]>(() => [emptyPick()])
   const [limit, setLimit] = useState(DEFAULT_LIMIT)
@@ -138,6 +140,7 @@ export function ResultPanel({ state, onSearchExtra, onSearchSets, onOpenConditio
           <Needed
             charms={state.charms}
             onOpenConditions={onOpenConditions}
+            changed={changed}
             targets={state.query.targets}
             frames={view === "frames" ? frames : undefined}
             picked={{ wishes: marks, picks, onChange: setPicks, limit, onLimit: setLimit, running: state.extra?.status === "running" || setsStatus === "running", onSearch: searchSets }}
@@ -217,6 +220,7 @@ interface NeededProps {
   targets: Record<string, number>
   picked: Omit<PickedProps, "choices">
   onOpenConditions: () => void
+  changed: boolean
   /** フレーム検索。あれば、必要な護石の一覧の代わりに出す */
   frames?: ReturnType<typeof useFrameSearch>
   /** 護石ごとの装備。あれば、必要な護石の一覧の代わりに出す */
@@ -227,7 +231,7 @@ interface NeededProps {
  * 必要な護石の一覧と、装備検索する護石。装備検索する護石は、幅があれば一覧の横に並べ、なければ下の帯にまとめる。
  * 帯は、護石ごとの装備を見ているときも出し、そのまま護石を選び直せるようにする
  */
-function Needed({ charms, targets, picked, onOpenConditions, frames, children }: NeededProps) {
+function Needed({ charms, targets, picked, onOpenConditions, changed, frames, children }: NeededProps) {
   const choices = useMemo(() => {
     const systems = charms.flatMap((c) => [c.skill1, c.skill2]).flatMap((s) => (s ? [s[0]] : []))
     return makeChoices([...new Set([...Object.keys(targets), ...systems])], charms)
@@ -244,7 +248,7 @@ function Needed({ charms, targets, picked, onOpenConditions, frames, children }:
           <PickedCharms {...picked} choices={choices} className="glass w-80 shrink-0 rounded-2xl border max-xl:hidden" />
         </div>
       )}
-      <PickedBar {...picked} choices={choices} onOpenConditions={onOpenConditions} />
+      <PickedBar {...picked} choices={choices} onOpenConditions={onOpenConditions} changed={changed} />
     </>
   )
 }

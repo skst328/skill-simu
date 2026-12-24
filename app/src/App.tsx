@@ -21,7 +21,7 @@ import { TABS, useCloseOnBack, useTab } from "@/lib/tab"
 import { useMySets } from "@/lib/myset"
 import { usePanelOpen } from "@/lib/panel"
 import { cn } from "@/lib/utils"
-import { useWishes } from "@/lib/wishes"
+import { useWishes, wishKey } from "@/lib/wishes"
 import { type ThemeMode, useThemeMode } from "@/lib/theme"
 import { version } from "../package.json"
 
@@ -72,6 +72,16 @@ function toQuery(c: Conditions, charms: RegisteredCharm[]): MultiQuery {
     minResist,
   }
 }
+
+/** 護石検索の条件。登録した護石と結果の上限は使わない */
+function toCharmQuery(c: Conditions): SearchedQuery {
+  const { job, gender, weaponSlots, targets, minDefense, minResist } = toQuery(c, [])
+  return { job, gender, weaponSlots, targets, minDefense, minResist }
+}
+
+/** 同じ結果になる条件なら同じになる文字列。スキルと護石の順は区別しない */
+const conditionKey = (q: SearchedQuery & Partial<MultiQuery>) =>
+  JSON.stringify({ ...q, targets: Object.entries(q.targets).sort(), charms: q.charms?.map(wishKey).sort() })
 
 export default function App() {
   const [conditions, setConditions] = useState<Conditions>(loadConditions)
@@ -127,7 +137,14 @@ export default function App() {
     scrollPending.current = false
     document.getElementById("results")?.scrollIntoView({ behavior: "smooth", block: "start" })
   }, [state])
+  /** 今の条件の結果ではなくなった結果の種類 */
+  const changed =
+    (state.status === "done" && conditionKey(state.query) !== conditionKey(toQuery(conditions, charms.charms))) ||
+    (state.status === "charms" && conditionKey(state.query) !== conditionKey(toCharmQuery(conditions)))
+      ? state.status
+      : undefined
   const panelProps = {
+    changed,
     value: conditions,
     onChange: setConditions,
     charms,
@@ -137,9 +154,7 @@ export default function App() {
       showResults()
     },
     onSearchCharms: () => {
-      // 登録した護石は使わない
-      const { job, gender, weaponSlots, targets, minDefense, minResist } = toQuery(conditions, [])
-      runCharms({ job, gender, weaponSlots, targets, minDefense, minResist })
+      runCharms(toCharmQuery(conditions))
       showResults()
     },
   }
@@ -204,13 +219,14 @@ export default function App() {
           {/* 条件欄と開閉の帯は、1枚のカードにつなげる（条件欄の右の角は丸めず、帯の右の角だけ丸める） */}
           <div ref={panelRef} className="lg:flex lg:h-full lg:min-h-0">
             <ConditionPanel className={cn("lg:min-w-0 lg:flex-1 lg:rounded-r-none lg:border-r-0", !panelOpen && "lg:hidden")} {...panelProps} />
-            <PanelHandle open={panelOpen} onToggle={() => setPanelOpen(!panelOpen)} />
+            <PanelHandle open={panelOpen} changed={!!changed} onToggle={() => setPanelOpen(!panelOpen)} />
           </div>
           <ResultPanel
             state={state}
             onSearchExtra={runExtra}
             onSearchSets={runCharmSets}
             onOpenConditions={() => setSheetOpen(true)}
+            changed={!!changed}
             onReset={reset}
             picked={picked?.name}
             onPick={pickExtra}

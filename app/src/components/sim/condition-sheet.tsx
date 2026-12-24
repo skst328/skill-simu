@@ -2,6 +2,7 @@ import { SlidersHorizontal } from "lucide-react"
 import { type RefObject, useEffect, useState } from "react"
 
 import { BottomSheet } from "./bottom-sheet"
+import { ChangedDot } from "./changed-dot"
 import { ConditionPanel } from "./condition-panel"
 
 type PanelProps = Omit<React.ComponentProps<typeof ConditionPanel>, "className">
@@ -36,6 +37,7 @@ export function ConditionSheet({ panelRef, open, onOpenChange, ...props }: Props
         >
           <SlidersHorizontal className="size-4" />
           条件
+          {props.changed && <ChangedDot />}
         </button>
       )}
       <BottomSheet open={open} onOpenChange={onOpenChange} title="検索条件" className="lg:hidden">

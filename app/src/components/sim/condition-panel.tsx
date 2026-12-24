@@ -10,6 +10,7 @@ import type { useCharms } from "@/lib/charms"
 import { ELEMENTS } from "@/lib/solver/types"
 import { useCloseOnBack } from "@/lib/tab"
 import { cn } from "@/lib/utils"
+import { ChangedDot } from "./changed-dot"
 import { NumberInput } from "./number-input"
 import { Segmented } from "./segmented"
 import { SkillDialog } from "./skill-dialog"
@@ -22,10 +23,12 @@ interface Props {
   onSearch: () => void
   onSearchCharms: () => void
   running: boolean
+  /** 条件が変わって古くなった結果の種類（done = 装備検索、charms = 護石検索） */
+  changed?: "done" | "charms"
   className?: string
 }
 
-export function ConditionPanel({ value, onChange, charms, onSearch, onSearchCharms, running, className }: Props) {
+export function ConditionPanel({ value, onChange, charms, onSearch, onSearchCharms, running, changed, className }: Props) {
   const [dialogOpen, setDialogOpen] = useState(false)
   useCloseOnBack(() => setDialogOpen(false))
   const charmCount = charms.charms.length
@@ -163,10 +166,12 @@ export function ConditionPanel({ value, onChange, charms, onSearch, onSearchChar
         <Button size="lg" className="flex-1" disabled={systems.length === 0 || running} onClick={onSearch}>
           <ArmorIcon />
           装備検索
+          {changed === "done" && systems.length > 0 && <ChangedDot centered />}
         </Button>
         <Button size="lg" className="flex-1" disabled={systems.length === 0 || running} onClick={onSearchCharms} title="今の条件を組める護石の検索">
           <CharmIcon />
           護石検索
+          {changed === "charms" && systems.length > 0 && <ChangedDot centered />}
         </Button>
       </div>
     </aside>
