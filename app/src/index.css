@@ -37,6 +37,9 @@
     --color-popover: var(--popover);
     --color-card-foreground: var(--card-foreground);
     --color-card: var(--card);
+    /* 見出しの行と区切りの帯。背景の水色と紛れないように、色相を青へずらした灰色にする */
+    --color-band: var(--band);
+    --color-band-hover: var(--band-hover);
     --color-foreground: var(--foreground);
     --color-background: var(--background);
     --radius-sm: calc(var(--radius) * 0.6);
@@ -62,6 +65,8 @@
     --background: oklch(0.975 0.012 220);
     --foreground: oklch(0.25 0.045 245);
     --card: oklch(0.995 0.004 220);
+    --band: oklch(0.9 0.02 238);
+    --band-hover: oklch(0.87 0.025 238);
     --card-foreground: oklch(0.25 0.045 245);
     --popover: oklch(0.995 0.004 220);
     --popover-foreground: oklch(0.25 0.045 245);
@@ -105,6 +110,8 @@
     --background: oklch(0.165 0.03 248);
     --foreground: oklch(0.95 0.015 220);
     --card: oklch(0.21 0.035 244);
+    --band: oklch(0.31 0.035 244);
+    --band-hover: oklch(0.36 0.04 244);
     --card-foreground: oklch(0.95 0.015 220);
     --popover: oklch(0.23 0.035 244);
     --popover-foreground: oklch(0.95 0.015 220);

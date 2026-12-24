@@ -50,12 +50,12 @@ const SLOT_LIMIT: Record<string, (fill: number) => number> = {
 const fillOf = (p1: number, max1: number, p2 = 0, max2 = 1) => Math.floor(((p1 * max2 + p2 * max1) * 10) / (max1 * max2))
 
 /** 護石に求めるスキル。0 ポイントは求めないことを表す */
-type Want = [system: string, points: number]
+export type Want = [system: string, points: number]
 
 const N = MAX_POINTS + 1
 
 /** ゲームで出うる護石かどうかを答える */
-function makeCatalog(amulets: AmuletData) {
+export function makeCatalog(amulets: AmuletData) {
   const ranges = new Map(amulets.systems.map((s) => [s.system, s.ranges]))
   /** 種類 t の、第1スキルが a 以上・第2スキルが b 以上（なければ null）の護石に付くスロットの上限。出なければ -1 */
   const limitOf = (t: string, a: Want, b: Want | null): number => {
@@ -92,6 +92,15 @@ function makeCatalog(amulets: AmuletData) {
     if (!x && !y) return MELDS
     const [l, m] = [limits(x, y), limits(y, x)]
     return MELDS.filter((k) => amulets.types.some((t, i) => MELD_TYPES[k].includes(t) && Math.max(l[i], m[i]) >= slots))
+  }
+  /** 第1スキルが a、第2スキルが b で、ポイントがちょうどその値の護石に付くスロットの上限。出なければ -1。null のスキルは何でもよい */
+  const exactSlots = (a: Want | null, b: Want | null): number => {
+    if (!a && !b) return 3
+    const fits = (w: Want | null, t: string, k: "skill1" | "skill2") => {
+      const r = w && ranges.get(w[0])?.[t]?.[k]
+      return !w || (!!r && r.min <= w[1] && w[1] <= r.max)
+    }
+    return Math.max(-1, ...limits(a, b).filter((_, i) => fits(a, amulets.types[i], "skill1") && fits(b, amulets.types[i], "skill2")))
   }
   /** 求めるスキルを満たす護石のうち、ポイントが最低のもの（種類によって、付くポイントの下限が違う） */
   const lowest = (x: Want, y: Want, slots: number): [Want, Want][] => {
@@ -147,7 +156,7 @@ function makeCatalog(amulets: AmuletData) {
     })
     return cap
   }
-  return { arrange, meldsOf, lowest, capTable }
+  return { arrange, meldsOf, exactSlots, lowest, capTable }
 }
 
 /** ゲームで出うる護石の、系統ごとのポイントの最大と、組の表を作る道具 */

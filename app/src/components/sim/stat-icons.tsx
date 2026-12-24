@@ -72,22 +72,46 @@ export function DefenseIcon({ className }: { className?: string }) {
   )
 }
 
-/** 胴の鎧のアイコン。lucide のアイコンと並べて使うので、同じ太さの線で描く */
+/** 胴の鎧のアイコン。四角い肩当て、くびれた胴、裾の広い帯を線で描く。CharmIcon と並べて使う */
 export function ArmorIcon({ className }: { className?: string }) {
   return (
     <svg
       viewBox="0 0 24 24"
       fill="none"
       stroke="currentColor"
-      strokeWidth={2}
+      strokeWidth={1.7}
       strokeLinecap="round"
       strokeLinejoin="round"
       className={className}
       aria-hidden
     >
-      <path d="M8 3 4 5v5l2 2v8l6 2 6-2v-8l2-2V5l-4-2c0 2.5-1.8 4-4 4S8 5.5 8 3z" />
-      <path d="M6 15.5h12" />
-      <path d="M12 7v8.5" />
+      <path d="M2.5 2.5H8V8H2.5zM16 2.5h5.5V8H16z" />
+      <path d="M8 5.5h8M4.8 8v5.4l1.7 1v2.8M19.2 8v5.4l-1.7 1v2.8" />
+      <path d="M5.5 17.2h13l2 4.3h-17z" />
+    </svg>
+  )
+}
+
+/** 護石のアイコン。ギザギザの蓋が付いた玉に、輪にして右へ垂らした紐を付ける。ArmorIcon と並べて使う */
+export function CharmIcon({ className }: { className?: string }) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={1.7}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      className={className}
+      aria-hidden
+    >
+      <path d="M8.5 8V5.5a3 3 0 0 1 3-3H18A3.5 3.5 0 0 1 21.5 6v8h-4V8.5a2 2 0 0 0-2-2h-7" />
+      <path d="M3.6 11.5a6 6 0 0 1 9.8 0" />
+      <path
+        fill="currentColor"
+        strokeWidth={1}
+        d="M2.7 14.3 5.2 15.8 6.9 13.3 8.5 15.8 10.1 13.3 11.8 15.8 14.3 14.3A6 6 0 1 1 2.7 14.3Z"
+      />
     </svg>
   )
 }

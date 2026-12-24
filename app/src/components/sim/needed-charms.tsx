@@ -1,5 +1,6 @@
 import type { NeededCharm } from "@/lib/solver/charm-search"
 import { MELDS } from "@/lib/solver/types"
+import { cn } from "@/lib/utils"
 
 const HEAD = ["スロ", "スキル1", "値", "スキル2", "値", ...MELDS]
 const COLS = (
@@ -11,9 +12,9 @@ const COLS = (
 )
 
 /** 護石検索の結果。右の2列は、その錬金で出るかどうか。見出しは縦のスクロールの外に置く */
-export function NeededCharms({ charms }: { charms: NeededCharm[] }) {
+export function NeededCharms({ charms, className }: { charms: NeededCharm[]; className?: string }) {
   return (
-    <div className="flex min-h-0 flex-col overflow-hidden glass rounded-2xl border">
+    <div className={cn("flex min-h-0 flex-col overflow-hidden glass rounded-2xl border", className)}>
       {/* 本体と同じだけスクロールバーの幅を空けて、列をそろえる */}
       <div className="scroll-thin shrink-0 overflow-hidden border-b [scrollbar-gutter:stable]">
         <table className="w-full table-fixed text-xs text-muted-foreground">

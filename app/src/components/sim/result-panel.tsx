@@ -1,14 +1,20 @@
-import { useMemo, useState } from "react"
+import { useEffect, useMemo, useRef, useState } from "react"
 
 import { Button } from "@/components/ui/button"
 import { findSkill } from "@/lib/catalog"
 import { setKey, type useMySets } from "@/lib/myset"
+import { charmsOf, emptyPick, makeChoices, type PickedCharm } from "@/lib/picked-charms"
 import type { NeededCharm } from "@/lib/solver/charm-search"
 import type { ExtraState, SolverState } from "@/lib/solver/useSolver"
+import type { Charm, Result } from "@/lib/solver/types"
 import { cn } from "@/lib/utils"
+import { CharmSets } from "./charm-sets"
 import { NeededCharms } from "./needed-charms"
+import { PickedBar } from "./picked-bar"
+import { DEFAULT_LIMIT, PickedCharms, type PickedProps } from "./picked-charms"
 import { ResultTable } from "./result-table"
 import { SearchedConditions } from "./searched-conditions"
+import { ArmorIcon, CharmIcon } from "./stat-icons"
 
 const PAGE = 50
 const RUNNING_LABEL = { search: "検索中…", charms: "護石を検索中…" }
@@ -16,9 +22,14 @@ const RUNNING_LABEL = { search: "検索中…", charms: "護石を検索中…" 
 /** スキルもスロットも要らない = 護石なしで組める */
 const isEmptyCharm = (c: NeededCharm) => !c.skill1 && !c.skill2 && c.slots === 0
 
+type View = "found" | "extra" | "sets"
+
 interface Props {
   state: SolverState
   onSearchExtra: () => void
+  /** 護石ごとに、装備を limit 件まで探す */
+  onSearchSets: (charms: Charm[], limit: number) => void
+  onOpenConditions: () => void
   onReset: () => void
   /** 追加スキルの一覧で選んでいるスキル */
   picked?: string
@@ -26,22 +37,51 @@ interface Props {
   mysets: ReturnType<typeof useMySets>
 }
 
-export function ResultPanel({ state, onSearchExtra, onReset, picked, onPick, mysets }: Props) {
-  const [view, setView] = useState<"found" | "extra">("found")
+export function ResultPanel({ state, onSearchExtra, onSearchSets, onOpenConditions, onReset, picked, onPick, mysets }: Props) {
+  const [view, setView] = useState<View>("found")
+  const [picks, setPicks] = useState<PickedCharm[]>(() => [emptyPick()])
+  const [limit, setLimit] = useState(DEFAULT_LIMIT)
   const query = "query" in state ? state.query : null
   const [prevQuery, setPrevQuery] = useState(query)
   // 新しい検索をしたら、見つけたものの一覧に戻す
   if (prevQuery !== query) {
     setPrevQuery(query)
     setView("found")
+    setPicks([emptyPick()])
   }
   const showExtra = () => {
     setView("extra")
     if ("extra" in state && (!state.extra || state.extra.status === "error")) onSearchExtra()
   }
 
+  const savedKeys = useMemo(() => new Set(mysets.sets.map((x) => x.key)), [mysets.sets])
+  const saveButton = (r: Result) => query && <SaveButton saved={savedKeys.has(setKey(r))} onClick={() => mysets.toggle(r, query.targets)} />
+
+  const setsStatus = state.status === "charms" ? state.sets?.status : undefined
+  const searchSets = () => {
+    onSearchSets(charmsOf(picks), limit)
+    setView("sets")
+    scrollPending.current = !window.matchMedia("(min-width: 64rem)").matches
+  }
+  // 一覧の下のほうで検索しても、結果が出たら先頭から見せる
+  const scrollPending = useRef(false)
+  useEffect(() => {
+    if (setsStatus !== "done" || !scrollPending.current) return
+    scrollPending.current = false
+    document.getElementById("results")?.scrollIntoView({ block: "start" })
+  }, [setsStatus])
+
   return (
-    <section id="results" className="flex min-w-0 scroll-mt-4 flex-col gap-3 lg:h-full">
+    // スマホの幅では条件欄の下に続くので、画面の幅いっぱいの帯で区切る（検索してスクロールしたときは、帯は画面の外に出す）。
+    // また、結果が短くても先頭までスクロールできるように、画面1枚分（と帯）の高さをとる
+    <section
+      id="results"
+      className={cn(
+        "flex min-w-0 flex-col gap-3 lg:h-full",
+        "max-lg:-mx-3 max-lg:mt-2 max-lg:-scroll-mt-2 max-lg:border-t-8 max-lg:border-band max-lg:px-3 max-lg:pt-4 sm:max-lg:-mx-6 sm:max-lg:px-6",
+        state.status !== "idle" && "max-lg:min-h-[calc(100lvh+0.5rem)]",
+      )}
+    >
       <div className="flex min-h-9 flex-wrap items-center gap-3 px-1">
         <Summary state={state} view={view} />
         {(query || state.status === "error") && (
@@ -57,9 +97,14 @@ export function ResultPanel({ state, onSearchExtra, onReset, picked, onPick, mys
             {state.status === "done" ? "装備" : "護石"}
           </Tab>
           {/* 1つも組めない条件には、何を足しても組めない */}
-          <Tab selected={view === "extra"} disabled={(state.status === "done" ? state.results : state.charms).length === 0} onClick={showExtra}>
+          <Tab selected={view === "extra"} disabled={(state.status === "done" ? state.results : state.charms).length === 0 || setsStatus === "running"} onClick={showExtra}>
             追加スキル
           </Tab>
+          {state.status === "charms" && (
+            <Tab selected={view === "sets"} disabled={!state.sets} onClick={() => setView("sets")}>
+              装備
+            </Tab>
+          )}
         </div>
       )}
 
@@ -67,13 +112,25 @@ export function ResultPanel({ state, onSearchExtra, onReset, picked, onPick, mys
         view === "extra" ? (
           <ExtraSkills state={state.extra} picked={picked} onPick={onPick} />
         ) : state.status === "done" ? (
-          <Sets state={state} mysets={mysets} />
+          <Sets state={state} action={saveButton} />
         ) : state.charms.length === 0 ? (
           <Empty>組める護石はありませんでした</Empty>
         ) : state.charms.some(isEmptyCharm) ? (
           <Empty>護石なしで組めます</Empty>
         ) : (
-          <NeededCharms charms={state.charms} />
+          <Needed
+            charms={state.charms}
+            onOpenConditions={onOpenConditions}
+            targets={state.query.targets}
+            picked={{ picks, onChange: setPicks, limit, onLimit: setLimit, running: state.extra?.status === "running" || setsStatus === "running", onSearch: searchSets }}
+          >
+            {view === "sets" &&
+              (state.sets?.status === "done" ? (
+                <CharmSets sets={state.sets.sets} targets={state.query.targets} action={saveButton} />
+              ) : (
+                <Empty>{state.sets?.status === "error" ? state.sets.message : <Running label={RUNNING_LABEL.search} />}</Empty>
+              ))}
+          </Needed>
         )
       ) : (
         <Empty>
@@ -90,30 +147,46 @@ export function ResultPanel({ state, onSearchExtra, onReset, picked, onPick, mys
   )
 }
 
-/** 見ている一覧の件数と、検索にかかった時間 */
-function Summary({ state, view }: { state: SolverState; view: "found" | "extra" }) {
-  if (state.status !== "done" && state.status !== "charms") return <span className="text-sm text-muted-foreground">検索結果</span>
-  if (view === "extra") {
-    if (state.extra?.status !== "done") return null
-    return <Count label="追加できるスキル" n={state.extra.names.length} ms={state.extra.ms} />
+/** どちらの検索の結果かと、見ている一覧の件数、検索にかかった時間 */
+function Summary({ state, view }: { state: SolverState; view: View }) {
+  if (state.status === "idle" || state.status === "error") return <span className="text-sm text-muted-foreground">検索結果</span>
+  const charms = state.status === "charms" || (state.status === "running" && state.kind === "charms")
+  const Icon = charms ? CharmIcon : ArmorIcon
+  return (
+    <>
+      <h2 className="flex items-center gap-1.5 text-sm font-semibold">
+        <Icon className="size-4 text-primary" />
+        {charms ? "護石検索" : "装備検索"}
+      </h2>
+      {state.status !== "running" && <ViewCount state={state} view={view} />}
+    </>
+  )
+}
+
+function ViewCount({ state, view }: { state: Extract<SolverState, { status: "done" | "charms" }>; view: View }) {
+  if (view === "extra") return state.extra?.status === "done" && <Count n={state.extra.names.length} ms={state.extra.ms} />
+  if (state.status === "done") {
+    const { totalRows, truncated, ms } = state.stats
+    return <Count n={totalRows} ms={ms} limit={truncated ? state.query.limit : undefined} />
   }
-  if (state.status === "charms") return <Count label="必要な護石" n={state.charms.filter((c) => !isEmptyCharm(c)).length} ms={state.ms} />
-  const { totalRows, truncated, ms } = state.stats
-  return <Count n={totalRows} ms={ms} limit={truncated ? state.query.limit : undefined} />
+  // 装備のタブは護石ごとにまとめているので、装備ではなく護石の数だと分かるようにする
+  if (view === "sets") return state.sets?.status === "done" && <Count label="護石" n={state.sets.sets.length} ms={state.sets.ms} />
+  return <Count n={state.charms.filter((c) => !isEmptyCharm(c)).length} ms={state.ms} />
 }
 
 /** limit は、多すぎて途中までしか出していないときの件数の上限 */
 function Count({ label, n, ms, limit }: { label?: string; n: number; ms: number; limit?: number }) {
   return (
     <span className="text-sm">
-      {label} <span className="font-semibold tabular-nums">{n}</span> 件
+      {label && `${label} `}
+      <span className="font-semibold tabular-nums">{n}</span> 件
       {limit !== undefined && (
         <>
           以上
           <span className="text-xs text-muted-foreground tabular-nums max-sm:hidden">（防御力の高い {limit} 件を表示）</span>
         </>
       )}
-      <span className="ml-2 text-xs text-muted-foreground tabular-nums">{(ms / 1000).toFixed(3)} 秒</span>
+      <span className="ml-2 text-xs text-muted-foreground tabular-nums max-[359px]:hidden">{(ms / 1000).toFixed(3)} 秒</span>
     </span>
   )
 }
@@ -137,10 +210,40 @@ function Tab({ selected, disabled, onClick, children }: { selected: boolean; dis
   )
 }
 
+interface NeededProps {
+  charms: NeededCharm[]
+  targets: Record<string, number>
+  picked: Omit<PickedProps, "choices">
+  onOpenConditions: () => void
+  /** 護石ごとの装備。あれば、必要な護石の一覧の代わりに出す */
+  children: React.ReactNode
+}
+
+/**
+ * 必要な護石の一覧と、装備検索する護石。装備検索する護石は、幅があれば一覧の横に並べ、なければ下の帯にまとめる。
+ * 帯は、護石ごとの装備を見ているときも出し、そのまま護石を選び直せるようにする
+ */
+function Needed({ charms, targets, picked, onOpenConditions, children }: NeededProps) {
+  const choices = useMemo(() => {
+    const systems = charms.flatMap((c) => [c.skill1, c.skill2]).flatMap((s) => (s ? [s[0]] : []))
+    return makeChoices([...new Set([...Object.keys(targets), ...systems])], charms)
+  }, [charms, targets])
+  return (
+    <>
+      {children || (
+        <div className="flex min-h-0 gap-3">
+          <NeededCharms charms={charms} className="min-w-0 flex-1" />
+          <PickedCharms {...picked} choices={choices} className="glass w-80 shrink-0 rounded-2xl border max-xl:hidden" />
+        </div>
+      )}
+      <PickedBar {...picked} choices={choices} onOpenConditions={onOpenConditions} />
+    </>
+  )
+}
+
 /** 装備の組み合わせの一覧。並びは検索結果のまま（防御力の高い順） */
-function Sets({ state, mysets }: { state: Extract<SolverState, { status: "done" }>; mysets: Props["mysets"] }) {
+function Sets({ state, action }: { state: Extract<SolverState, { status: "done" }>; action: (r: Result) => React.ReactNode }) {
   const { results, query } = state
-  const savedKeys = useMemo(() => new Set(mysets.sets.map((x) => x.key)), [mysets.sets])
   const [shown, setShown] = useState(PAGE)
   if (results.length === 0) return <Empty>条件を満たす組み合わせはありませんでした</Empty>
   return (
@@ -150,7 +253,7 @@ function Sets({ state, mysets }: { state: Extract<SolverState, { status: "done" 
         key: i,
         result: r,
         targets: query.targets,
-        action: <SaveButton saved={savedKeys.has(setKey(r))} onClick={() => mysets.toggle(r, query.targets)} />,
+        action: action(r),
       }))}
       footer={
         shown < results.length && (

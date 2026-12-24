@@ -101,6 +101,12 @@ export interface Result {
   targets?: Record<string, number>
 }
 
+/** 護石1つと、それで組める装備（防御力の高い順） */
+export interface CharmSets {
+  charm: Charm
+  results: Result[]
+}
+
 export interface SolveStats {
   /** 防具の組み合わせ（同じ働きの防具はまとめた単位）を調べた数 */
   armorNodes: number

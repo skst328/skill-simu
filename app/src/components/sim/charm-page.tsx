@@ -114,7 +114,7 @@ function CharmRow({ charm: c, store }: { charm: RegisteredCharm; store: ReturnTy
             <DialogDescription>{label}</DialogDescription>
           </DialogHeader>
           <DialogFooter>
-            <DialogClose render={<Button variant="outline" />}>やめる</DialogClose>
+            <DialogClose render={<Button variant="outline" />}>キャンセル</DialogClose>
             <Button
               variant="destructive"
               onClick={() => {
@@ -122,7 +122,7 @@ function CharmRow({ charm: c, store }: { charm: RegisteredCharm; store: ReturnTy
                 store.remove(c.id)
               }}
             >
-              削除する
+              削除
             </Button>
           </DialogFooter>
         </DialogContent>
@@ -211,7 +211,7 @@ function CharmForm({ initial, others, onSubmit, submitLabel, focusOnMount }: Cha
           items={skill1Systems}
           value={s1?.system ?? null}
           onChange={(system) => changeS1(system === null ? null : { system, points: null })}
-          placeholder="スキルを選ぶ"
+          placeholder="スキルを選択"
         />
         <PointSelect
           label="第1スキルのポイント"

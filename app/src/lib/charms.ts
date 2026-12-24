@@ -9,7 +9,7 @@ import { skillSystems } from "./catalog"
 import type { AmuletData, Range } from "./solver/charm-search"
 import type { Charm } from "./solver/types"
 
-const amulets = amuletsJson as unknown as AmuletData
+export const amulets = amuletsJson as unknown as AmuletData
 const rangesOf = new Map(amulets.systems.map((s) => [s.system, s.ranges]))
 
 export interface CharmSkill {

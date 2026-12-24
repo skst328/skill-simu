@@ -1,4 +1,4 @@
-import { Gem, Minus, Plus, RotateCcw, X } from "lucide-react"
+import { Minus, Plus, RotateCcw, X } from "lucide-react"
 import { useState } from "react"
 
 import { Button } from "@/components/ui/button"
@@ -10,8 +10,9 @@ import { ELEMENT_LABEL } from "@/lib/labels"
 import type { useCharms } from "@/lib/charms"
 import { ELEMENTS } from "@/lib/solver/types"
 import { cn } from "@/lib/utils"
+import { NumberInput } from "./number-input"
 import { SkillDialog } from "./skill-dialog"
-import { ArmorIcon, ElementIcon } from "./stat-icons"
+import { ArmorIcon, CharmIcon, ElementIcon } from "./stat-icons"
 
 interface Props {
   value: Conditions
@@ -42,7 +43,7 @@ export function ConditionPanel({ value, onChange, charms, onSearch, onSearchChar
   }
 
   return (
-    <aside className={cn("flex flex-col overflow-hidden glass rounded-2xl border lg:h-full", className)}>
+    <aside className={cn("flex flex-col overflow-clip glass rounded-2xl border lg:h-full", className)}>
       {/* スクロール領域を角から少し離して、スクロールバーが角丸で切れないようにする */}
       <div className="scroll-thin mt-2 mr-1 min-h-0 lg:mr-2 flex-1 space-y-6 overflow-y-auto px-3 pt-2 pb-4">
         <Section title="装備">
@@ -101,7 +102,7 @@ export function ConditionPanel({ value, onChange, charms, onSearch, onSearchChar
             className="flex w-full items-center gap-2 px-3 py-2.5 text-sm text-primary hover:bg-accent/50"
           >
             <Plus className="size-4" />
-            {systems.length > 0 ? "スキルを追加・変更" : "スキルを選ぶ"}
+            {systems.length > 0 ? "スキルを追加・変更" : "スキルを選択"}
           </button>
           <SkillDialog
             open={dialogOpen}
@@ -155,13 +156,14 @@ export function ConditionPanel({ value, onChange, charms, onSearch, onSearchChar
         </Section>
       </div>
 
-      <div className="flex gap-2 border-t p-3">
+      {/* 条件が画面より長いスマホの幅でも、条件を見ている間は検索ボタンを画面の下に出しておく（aside を overflow-hidden にすると貼り付かない） */}
+      <div className="sticky bottom-0 flex gap-2 border-t p-3 max-lg:bg-card">
         <Button size="lg" className="flex-1" disabled={systems.length === 0 || running} onClick={onSearch}>
           <ArmorIcon />
           装備検索
         </Button>
         <Button size="lg" className="flex-1" disabled={systems.length === 0 || running} onClick={onSearchCharms} title="今の条件を組める護石を探す">
-          <Gem />
+          <CharmIcon />
           護石検索
         </Button>
       </div>
@@ -224,26 +226,6 @@ function Segmented({ value, options, onChange }: { value: string; options: [stri
         </ToggleGroupItem>
       ))}
     </ToggleGroup>
-  )
-}
-
-/** 数値の入力欄。初期値のままなら空にして薄い文字で出し、消さずに打ち込めるようにする */
-function NumberInput({ value, initial, onChange }: { value: number; initial: number; onChange: (n: number) => void }) {
-  // 打っている途中の文字。途中で初期値と同じ数になっても（200 → 2000）、消えないようにする
-  const [draft, setDraft] = useState<string | null>(null)
-  return (
-    <Input
-      inputMode="numeric"
-      placeholder={String(initial)}
-      value={draft ?? (value === initial ? "" : String(value))}
-      onChange={(e) => {
-        const s = e.target.value.replace(/[^\d]/g, "")
-        setDraft(s)
-        onChange(s === "" ? initial : Number(s))
-      }}
-      onBlur={() => setDraft(null)}
-      className="h-8 w-24 text-right tabular-nums"
-    />
   )
 }
 

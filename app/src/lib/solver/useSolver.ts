@@ -2,7 +2,7 @@ import { useCallback, useEffect, useRef, useState } from "react"
 
 import { extraCandidates } from "../catalog"
 import type { CharmQuery, NeededCharm } from "./charm-search"
-import type { MultiQuery, Result, SolveStats } from "./types"
+import type { Charm, CharmSets, MultiQuery, Result, SolveStats } from "./types"
 import type { WorkerRequest, WorkerResponse } from "./worker"
 
 /** 検索に使った条件のうち、どの種類の検索にもあるもの */
@@ -11,12 +11,15 @@ export type SearchedQuery = CharmQuery
 /** 追加スキル検索。結果の条件に1つ足しても組めるスキルの名前。まだ調べていなければ undefined */
 export type ExtraState = { status: "running" } | { status: "done"; names: string[]; ms: number } | { status: "error"; message: string } | undefined
 
+/** 選んだ護石ごとの装備検索。まだ調べていなければ undefined */
+export type SetsState = { status: "running" } | { status: "done"; sets: CharmSets[]; ms: number } | { status: "error"; message: string } | undefined
+
 export type SolverState =
   | { status: "idle" }
   | { status: "running"; kind: "search" | "charms" }
   | { status: "done"; query: MultiQuery; results: Result[]; stats: SolveStats; extra: ExtraState }
   /** 護石検索の結果 */
-  | { status: "charms"; query: CharmQuery; charms: NeededCharm[]; ms: number; extra: ExtraState }
+  | { status: "charms"; query: CharmQuery; charms: NeededCharm[]; ms: number; extra: ExtraState; sets: SetsState }
   | { status: "error"; message: string }
 
 // union の各型から id を除く（Omit は union に分配されないので）
@@ -60,7 +63,7 @@ export function useSolver() {
       setState({ status: "running", kind: "charms" })
       send({ kind: "charms", query }, (res) => {
         if (res.kind === "error") setState({ status: "error", message: res.error })
-        else if (res.kind === "charms") setState({ status: "charms", query, charms: res.charms, ms: res.ms, extra: undefined })
+        else if (res.kind === "charms") setState({ status: "charms", query, charms: res.charms, ms: res.ms, extra: undefined, sets: undefined })
       })
     },
     [send],
@@ -79,11 +82,24 @@ export function useSolver() {
     [send, state],
   )
 
+  /** 護石検索の結果と同じ条件で、護石ごとに装備を探す */
+  const runCharmSets = useCallback(
+    (charms: Charm[], limit: number) => {
+      if (state.status !== "charms") return
+      setState({ ...state, sets: { status: "running" } })
+      send({ kind: "charmSets", query: state.query, charms, limit }, (res) => {
+        if (res.kind === "error") setState({ ...state, sets: { status: "error", message: res.error } })
+        else if (res.kind === "charmSets") setState({ ...state, sets: { status: "done", sets: res.sets, ms: res.ms } })
+      })
+    },
+    [send, state],
+  )
+
   /** 結果を消して、検索前の状態に戻す。検索中なら、その結果も捨てる */
   const reset = useCallback(() => {
     lastId.current++
     setState({ status: "idle" })
   }, [])
 
-  return { state, run, runExtra, runCharms, reset }
+  return { state, run, runExtra, runCharms, runCharmSets, reset }
 }

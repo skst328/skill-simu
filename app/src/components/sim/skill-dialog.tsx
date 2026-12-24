@@ -57,7 +57,7 @@ export function SkillDialog({ open, onOpenChange, value, onChange }: Props) {
           </span>
           {count > 0 && (
             <button type="button" onClick={() => onChange({})} className="text-xs text-muted-foreground hover:text-foreground">
-              すべて外す
+              すべて解除
             </button>
           )}
           <Button className="ml-auto" onClick={() => onOpenChange(false)}>

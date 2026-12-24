@@ -76,7 +76,7 @@ export default function App() {
   const [conditions, setConditions] = useState<Conditions>(loadConditions)
   const { job, gender } = conditions
   useEffect(() => saveProfile({ job, gender }), [job, gender])
-  const { state, run, runExtra, runCharms, reset } = useSolver()
+  const { state, run, runExtra, runCharms, runCharmSets, reset } = useSolver()
   // 追加スキルの一覧から条件に入れたスキル。1つだけなので、別のスキルを選んだら before（入れる前の同じ系統のスキル）に戻してから入れる。
   // 検索し直したら、条件の一部になったものとして扱う
   const [pick, setPick] = useState<{ query: SearchedQuery; system: string; name: string; before?: string } | null>(null)
@@ -101,9 +101,10 @@ export default function App() {
   const mysets = useMySets()
   const [tab, setTab] = useTab()
   const [panelOpen, setPanelOpen] = usePanelOpen()
+  const [sheetOpen, setSheetOpen] = useState(false)
   const panelRef = useRef<HTMLDivElement>(null)
   // スマホの幅では結果が条件欄の下にあるので、検索したら結果の先頭までスクロールする（横に並べる幅があるときは動かさない）。
-  // 結果が出る前にスクロールするとページが短くて途中で止まるので、結果が出てからスクロールする
+  // 初めて検索するときは、結果の欄がまだ低くて途中で止まるので、結果が出てからスクロールする
   const scrollPending = useRef(false)
   const showResults = () => {
     scrollPending.current = !window.matchMedia("(min-width: 64rem)").matches
@@ -117,7 +118,7 @@ export default function App() {
     value: conditions,
     onChange: setConditions,
     charms,
-    running: state.status === "running" || ("extra" in state && state.extra?.status === "running"),
+    running: state.status === "running" || ("extra" in state && state.extra?.status === "running") || ("sets" in state && state.sets?.status === "running"),
     onSearch: () => {
       run(toQuery(conditions, charms.charms))
       showResults()
@@ -194,6 +195,8 @@ export default function App() {
             <ResultPanel
               state={state}
               onSearchExtra={runExtra}
+              onSearchSets={runCharmSets}
+              onOpenConditions={() => setSheetOpen(true)}
               onReset={reset}
               picked={picked?.name}
               onPick={pickExtra}
@@ -201,7 +204,7 @@ export default function App() {
             />
           </div>
         )}
-        {tab === "search" && <ConditionSheet panelRef={panelRef} {...panelProps} />}
+        {tab === "search" && <ConditionSheet panelRef={panelRef} open={sheetOpen} onOpenChange={setSheetOpen} {...panelProps} />}
         {tab === "charms" && <CharmPage store={charms} />}
         {tab === "myset" && <MySetPage store={mysets} />}
       </main>
