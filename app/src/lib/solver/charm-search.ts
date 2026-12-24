@@ -7,7 +7,7 @@
 import { charmTables, compoundHope, type FoundCharm, makeExplorer, MAX_POINTS, type PairTable } from "./charm-engine.ts"
 import { waysToMeet } from "./compound.ts"
 import type { SolverData } from "./solve.ts"
-import type { Query } from "./types.ts"
+import { type Meld, MELDS, type Query } from "./types.ts"
 
 export interface Range {
   min: number
@@ -26,6 +26,14 @@ export interface NeededCharm {
   /** 第1スキル・第2スキル。条件に関係しないところは null */
   skill1: [system: string, points: number] | null
   skill2: [system: string, points: number] | null
+  /** これ以上の護石が出る錬金 */
+  melds: readonly Meld[]
+}
+
+/** 錬金で出るお守りの種類 */
+const MELD_TYPES: Record<Meld, string[]> = {
+  マカ: ["古びたお守り", "風化したお守り"],
+  天運: ["なぞのお守り", "光るお守り", "古びたお守り"],
 }
 
 export type CharmQuery = Omit<Query, "charm" | "limit" | "exists">
@@ -78,6 +86,12 @@ function makeCatalog(amulets: AmuletData) {
     const ways: [Want | null, Want | null][] = [[a, b], [b, a]]
     const [m, n] = ways.map(([p, q]) => limits(p, q).filter((l) => l >= slots).length)
     return m === 0 && n === 0 ? null : m >= n ? ways[0] : ways[1]
+  }
+  /** 求めるスキルを満たす護石が出る錬金。スキルの付く順は問わない。スロットだけなら、どちらでも出る */
+  const meldsOf = (x: Want | null, y: Want | null, slots: number): readonly Meld[] => {
+    if (!x && !y) return MELDS
+    const [l, m] = [limits(x, y), limits(y, x)]
+    return MELDS.filter((k) => amulets.types.some((t, i) => MELD_TYPES[k].includes(t) && Math.max(l[i], m[i]) >= slots))
   }
   /** 求めるスキルを満たす護石のうち、ポイントが最低のもの（種類によって、付くポイントの下限が違う） */
   const lowest = (x: Want, y: Want, slots: number): [Want, Want][] => {
@@ -133,7 +147,7 @@ function makeCatalog(amulets: AmuletData) {
     })
     return cap
   }
-  return { arrange, lowest, capTable }
+  return { arrange, meldsOf, lowest, capTable }
 }
 
 /** ゲームで出うる護石の、系統ごとのポイントの最大と、組の表を作る道具 */
@@ -148,7 +162,7 @@ export function possibleCharms(amulets: AmuletData) {
 export function searchCharms(data: SolverData, amulets: AmuletData, q: CharmQuery): { charms: NeededCharm[]; ms: number } {
   const t0 = performance.now()
   const { charmMax, catalog, tables, tablesOf } = possibleCharms(amulets)
-  const { arrange, lowest } = catalog
+  const { arrange, meldsOf, lowest } = catalog
   const order = new Map(amulets.systems.map((s, i) => [s.system, i]))
   const ways = waysToMeet(q.targets, data.compounds, compoundHope(data, q, charmMax))
   const none: Want = ["", 0]
@@ -186,7 +200,7 @@ export function searchCharms(data: SolverData, amulets: AmuletData, q: CharmQuer
     .filter((c, _, all) => !all.some((d) => d !== c && easier(d, c)))
     .map((c): NeededCharm => {
       const [skill1, skill2] = arrange(c.x, c.y, c.slots)!
-      return { slots: c.slots, skill1, skill2 }
+      return { slots: c.slots, skill1, skill2, melds: meldsOf(skill1, skill2, c.slots) }
     })
     .sort(
       (a, b) =>

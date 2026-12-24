@@ -4,7 +4,7 @@
  */
 import decorationsJson from "../../data/decorations.json"
 import skillsJson from "../../data/skills.json"
-import type { Decoration, Result, SkillSystem } from "./solver/types"
+import type { Decoration, Job, Result, SkillSystem } from "./solver/types"
 
 // JSON から推論される型は細かすぎるので、unknown を経由して定義どおりの型にする
 export const decorations = decorationsJson as unknown as Decoration[]
@@ -65,10 +65,36 @@ function rowsOf(system: string): SkillRowOption[] {
 export const skillRows: SkillRowOption[] = skillSystems.flatMap((s) => rowsOf(s.system))
 const rowIndex = skillRows.map((o) => ({ o, key: normalize(o.levels.map((l) => l.name).join(" ")) }))
 
-/** 追加スキル検索の候補（プラスのスキルがある系統すべて。レベルは必要ポイントの低い順） */
-export const extraCandidates = skillSystems
-  .map((s) => ({ system: s.system, levels: levelsOf(s.system).map((l) => ({ name: l.name, points: l.points })) }))
-  .filter((c) => c.levels.length > 0)
+/**
+ * 片方の職でしか使わない系統。
+ * 刀匠と居合は、もう片方の職にも効くスキルを含むが、剣士用の防具にしか付かないので剣士に入れる。
+ * 次のものは両方の職で使うので、ここには入れない。
+ * - 装填数: ガンランスと盾斧にも効く
+ * - 刃鱗: 弓にも効く
+ * - 砲術: 徹甲榴弾にも効く
+ * - 研磨術・研ぎ師: ガンナーも砥石を使え、剛刃研磨で射撃の威力が上がる
+ * - 二つ名の魂など、両方の職に効くスキルを含む複合スキル
+ */
+const JOB_ONLY: Record<Job, string[]> = {
+  blade: ["匠", "斬れ味", "剣術", "鈍器", "抜刀会心", "抜刀減気", "納刀研磨", "斬術", "刀匠", "居合"],
+  gun: [
+    ...["装填速度", "反動", "精密射撃", "通常弾強化", "貫通弾強化", "散弾強化", "重撃弾強化"],
+    ...["通常弾追加", "貫通弾追加", "散弾追加", "榴弾追加", "拡散弾追加"],
+    ...["毒瓶追加", "麻痺瓶追加", "睡眠瓶追加", "強撃瓶追加", "属強瓶追加", "接撃瓶追加", "減気瓶追加", "爆破瓶追加"],
+    ...["速射", "射法", "変則射撃", "弾薬節約", "射手"],
+  ],
+}
+/** ほかのスキルを発動させるためのもので、それ自体を目当てにしない系統（スキル加点+2、護石系統倍加） */
+const HELPERS = ["秘術", "護石強化"]
+
+/** 追加スキル検索の候補。職で使えるスキルだけを、系統ごとに必要ポイントの低い順で返す */
+export function extraCandidates(job: Job) {
+  const hidden = new Set([...HELPERS, ...JOB_ONLY[job === "blade" ? "gun" : "blade"]])
+  return skillSystems
+    .filter((s) => !hidden.has(s.system))
+    .map((s) => ({ system: s.system, levels: levelsOf(s.system).map((l) => ({ name: l.name, points: l.points })) }))
+    .filter((c) => c.levels.length > 0)
+}
 
 /** 選んだスキルが入っている行 */
 export const rowOfSkill = (name: string) => skillRows.find((r) => r.levels.some((l) => l.name === name))

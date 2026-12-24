@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from "react"
 
+import { extraCandidates } from "../catalog"
 import type { CharmQuery, NeededCharm } from "./charm-search"
-import type { ExtraCandidate } from "./extra-search"
 import type { MultiQuery, Result, SolveStats } from "./types"
 import type { WorkerRequest, WorkerResponse } from "./worker"
 
@@ -67,8 +67,9 @@ export function useSolver() {
   )
   /** 今の結果と同じ条件・同じ護石の範囲で、追加スキルを調べる */
   const runExtra = useCallback(
-    (candidates: ExtraCandidate[]) => {
+    () => {
       if (state.status !== "done" && state.status !== "charms") return
+      const candidates = extraCandidates(state.query.job)
       setState({ ...state, extra: { status: "running" } })
       send(state.status === "done" ? { kind: "extra", query: state.query, candidates } : { kind: "charmExtra", query: state.query, candidates }, (res) => {
         if (res.kind === "error") setState({ ...state, extra: { status: "error", message: res.error } })

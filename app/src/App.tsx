@@ -12,7 +12,7 @@ import { MySetPage } from "@/components/sim/myset-page"
 import { PanelHandle } from "@/components/sim/panel-handle"
 import { ResultPanel } from "@/components/sim/result-panel"
 import { Button } from "@/components/ui/button"
-import { extraCandidates, findSkill } from "@/lib/catalog"
+import { findSkill } from "@/lib/catalog"
 import { type Conditions, loadConditions, saveProfile } from "@/lib/conditions"
 import { NO_CHARM, type RegisteredCharm, toCharm, useCharms } from "@/lib/charms"
 import { ELEMENTS, type MultiQuery } from "@/lib/solver/types"
@@ -193,7 +193,7 @@ export default function App() {
             </div>
             <ResultPanel
               state={state}
-              onSearchExtra={() => runExtra(extraCandidates)}
+              onSearchExtra={runExtra}
               onReset={reset}
               picked={picked?.name}
               onPick={pickExtra}

@@ -1,18 +1,17 @@
 import type { NeededCharm } from "@/lib/solver/charm-search"
-import { cn } from "@/lib/utils"
+import { MELDS } from "@/lib/solver/types"
 
-const HEAD = ["スロット", "スキル1", "値", "スキル2", "値"]
+const HEAD = ["スロ", "スキル1", "値", "スキル2", "値", ...MELDS]
 const COLS = (
   <colgroup>
-    {["18%", "28%", "13%", "28%", "13%"].map((width, i) => (
+    {["11%", "25%", "9%", "25%", "9%", "10%", "11%"].map((width, i) => (
       <col key={i} style={{ width }} />
     ))}
   </colgroup>
 )
 
-/** 護石検索の結果。スキルの組み合わせが変わるところに濃い線を引く。見出しは縦のスクロールの外に置く */
+/** 護石検索の結果。右の2列は、その錬金で出るかどうか。見出しは縦のスクロールの外に置く */
 export function NeededCharms({ charms }: { charms: NeededCharm[] }) {
-  const group = (c: NeededCharm) => `${c.skill1?.[0]}/${c.skill2?.[0]}`
   return (
     <div className="flex min-h-0 flex-col overflow-hidden glass rounded-2xl border">
       {/* 本体と同じだけスクロールバーの幅を空けて、列をそろえる */}
@@ -35,10 +34,13 @@ export function NeededCharms({ charms }: { charms: NeededCharm[] }) {
           {COLS}
           <tbody>
             {charms.map((c, i) => (
-              <tr key={i} className={cn(i > 0 && "border-t", i > 0 && group(c) !== group(charms[i - 1]) && "border-foreground/30")}>
+              <tr key={i} className="border-t first:border-t-0">
                 <td className="py-1.5">{c.slots}</td>
                 <Skill skill={c.skill1} />
                 <Skill skill={c.skill2} />
+                {MELDS.map((m) => (
+                  <td key={m}>{c.melds.includes(m) ? "○" : <span className="text-muted-foreground/60">–</span>}</td>
+                ))}
               </tr>
             ))}
           </tbody>

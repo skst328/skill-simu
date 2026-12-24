@@ -125,9 +125,10 @@ function allSkills(r: Result, targets: Record<string, number>) {
   return activeSkills(pointTotals(r)).sort((a, b) => rank(a) - rank(b))
 }
 
-function SkillNames({ skills }: { skills: ReturnType<typeof activeSkills> }) {
+/** 発動するスキルの名前。framed なら1つずつ薄い枠で囲む */
+function SkillNames({ skills, framed = false }: { skills: ReturnType<typeof activeSkills>; framed?: boolean }) {
   return skills.map((s) => (
-    <span key={s.system} className={cn(s.negative && "text-destructive")}>
+    <span key={s.system} className={cn(framed && "rounded-md border px-1.5 py-0.5", s.negative && "text-destructive")}>
       {s.name}
     </span>
   ))
@@ -169,11 +170,13 @@ function Row({ result: r, targets, mixed, action, onOpen }: RowProps) {
         </td>
       </tr>
       <tr className="group-hover:bg-accent/30">
-        <td colSpan={5} className="pt-1.5 pb-3 pl-4">
+        <td colSpan={5} className="pt-1.5 pr-6 pb-3 pl-4">
           {mixed && (
             <div className="mt-1.5 mb-3 flex w-max items-center gap-4">
               <span className="text-muted-foreground">武器スロ{weaponSlots || "なし"}</span>
-              <SkillNames skills={allSkills(r, r.targets ?? targets)} />
+              <div className="flex gap-1.5">
+                <SkillNames skills={allSkills(r, r.targets ?? targets)} framed />
+              </div>
             </div>
           )}
           <div className="flex w-max items-center gap-4 tabular-nums">
