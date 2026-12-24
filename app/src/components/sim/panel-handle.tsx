@@ -10,7 +10,7 @@ import { cn } from "@/lib/utils"
  * 横に並べる幅（lg）がないときは出さない
  */
 export function PanelHandle({ open, onToggle }: { open: boolean; onToggle: () => void }) {
-  const label = open ? "条件を畳む" : "条件を開く"
+  const label = open ? "条件の折りたたみ" : "条件の表示"
   const Icon = open ? ChevronsLeft : ChevronsRight
   return (
     <button

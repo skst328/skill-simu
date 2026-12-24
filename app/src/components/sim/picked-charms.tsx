@@ -1,10 +1,12 @@
-import { Plus, X } from "lucide-react"
+import { Plus, Trash2 } from "lucide-react"
 
 import { Button } from "@/components/ui/button"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
 import { charmsOf, type Choices, copyPick, emptyPick, type PickedCharm } from "@/lib/picked-charms"
 import { cn } from "@/lib/utils"
+import type { WishMarks } from "@/lib/wishes"
 import { NumberInput } from "./number-input"
+import { SaveButton } from "./save-button"
 import { ArmorIcon } from "./stat-icons"
 
 /** 護石ごとに出す装備の件数の初期値 */
@@ -18,10 +20,11 @@ export interface PickedProps {
   onLimit: (n: number) => void
   running: boolean
   onSearch: () => void
+  wishes: WishMarks
 }
 
 /** 装備検索する護石。1つずつ、スキル・値・スロットを選ぶ */
-export function PickedCharms({ picks, onChange, choices, limit, onLimit, running, onSearch, className }: PickedProps & { className?: string }) {
+export function PickedCharms({ picks, onChange, choices, limit, onLimit, running, onSearch, wishes, className }: PickedProps & { className?: string }) {
   return (
     <div className={cn("flex min-h-0 flex-col", className)}>
       <div className="flex h-10 shrink-0 items-center px-4 text-sm font-semibold">装備検索する護石</div>
@@ -36,6 +39,7 @@ export function PickedCharms({ picks, onChange, choices, limit, onLimit, running
             key={p.id}
             pick={p}
             choices={choices}
+            wishes={wishes}
             onChange={(next) => onChange(picks.map((x) => (x.id === p.id ? next : x)))}
             onRemove={() => onChange(picks.length > 1 ? picks.filter((x) => x.id !== p.id) : [emptyPick()])}
           />
@@ -66,11 +70,20 @@ export function SearchButton({ picks, running, onSearch }: Pick<PickedProps, "pi
   )
 }
 
-/** スキル・値・スロット・外すボタンの列 */
+/** スキル・値・スロット・ボタンの列 */
 const GRID = "grid grid-cols-[minmax(0,1fr)_3.75rem_3.75rem_1.75rem] items-center gap-1.5"
 
+interface RowProps {
+  pick: PickedCharm
+  choices: Choices
+  wishes: WishMarks
+  onChange: (p: PickedCharm) => void
+  onRemove: () => void
+}
+
 /** 護石1つ。スキル1とスキル2を上下に並べる */
-function Row({ pick: p, choices, onChange, onRemove }: { pick: PickedCharm; choices: Choices; onChange: (p: PickedCharm) => void; onRemove: () => void }) {
+function Row({ pick: p, choices, wishes, onChange, onRemove }: RowProps) {
+  const charm = charmsOf([p]).at(0)
   const change = (v: Partial<PickedCharm>) => onChange(choices.fit({ ...p, ...v }))
   return (
     <div className={cn(GRID, "border-b py-2.5")}>
@@ -79,16 +92,18 @@ function Row({ pick: p, choices, onChange, onRemove }: { pick: PickedCharm; choi
       <div className="row-span-2">
         <NumberSelect label="スロット" value={p.slots} options={choices.slots(p)} onChange={(slots) => change({ slots })} />
       </div>
-      <button
-        type="button"
-        onClick={onRemove}
-        aria-label="護石を外す"
-        className="row-span-2 grid h-9 w-7 place-items-center rounded-md text-muted-foreground hover:bg-accent hover:text-foreground"
-      >
-        <X className="size-4" />
-      </button>
+      <Button variant="outline" size="icon-sm" onClick={onRemove} aria-label="護石の削除" title="護石の削除" className="h-9 text-muted-foreground xl:h-8">
+        <Trash2 />
+      </Button>
       <SystemSelect label="スキル2" value={p.system2} options={choices.systems2(p)} onChange={(system2) => change({ system2, points2: null })} />
       <NumberSelect label="スキル2の値" value={p.points2} options={choices.points2(p)} onChange={(points2) => change({ points2 })} />
+      <SaveButton
+        to="wishes"
+        {...(charm ? wishes.mark(charm) : { saved: false })}
+        disabled={!charm}
+        onClick={() => wishes.toggle(charm!)}
+        className="h-9 xl:h-8"
+      />
     </div>
   )
 }

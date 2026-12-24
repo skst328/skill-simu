@@ -5,6 +5,7 @@ import { PART_LABEL } from "@/lib/labels"
 import { weaponSlotsOf } from "@/lib/weapon-slots"
 import type { Charm as CharmData, Result } from "@/lib/solver/types"
 import { PARTS } from "@/lib/solver/types"
+import { useCloseOnBack } from "@/lib/tab"
 import { cn } from "@/lib/utils"
 import { ResultDetail } from "./result-detail"
 import { Slots } from "./slots"
@@ -40,6 +41,7 @@ export function ResultTable({
 }) {
   // 詳細を出している行。保存の状態が変わったときに新しい action を使うよう、行そのものではなく key で持つ
   const [selected, setSelected] = useState<ResultItem["key"] | null>(null)
+  useCloseOnBack(() => setSelected(null))
   const current = items.find((it) => it.key === selected)
   const { bodyRef, cols } = useHeaderSync(items)
 

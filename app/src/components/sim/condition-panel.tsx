@@ -3,14 +3,15 @@ import { useState } from "react"
 
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
-import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group"
 import { rowOfSkill } from "@/lib/catalog"
 import { type Conditions, initialConditions } from "@/lib/conditions"
 import { ELEMENT_LABEL } from "@/lib/labels"
 import type { useCharms } from "@/lib/charms"
 import { ELEMENTS } from "@/lib/solver/types"
+import { useCloseOnBack } from "@/lib/tab"
 import { cn } from "@/lib/utils"
 import { NumberInput } from "./number-input"
+import { Segmented } from "./segmented"
 import { SkillDialog } from "./skill-dialog"
 import { ArmorIcon, CharmIcon, ElementIcon } from "./stat-icons"
 
@@ -26,6 +27,7 @@ interface Props {
 
 export function ConditionPanel({ value, onChange, charms, onSearch, onSearchCharms, running, className }: Props) {
   const [dialogOpen, setDialogOpen] = useState(false)
+  useCloseOnBack(() => setDialogOpen(false))
   const charmCount = charms.charms.length
   // 絞り込みを初期値から変えているか（変えているときだけクリアを出す）
   const filtered =
@@ -89,7 +91,7 @@ export function ConditionPanel({ value, onChange, charms, onSearch, onSearchChar
           badge={systems.length || undefined}
           action={
             systems.length > 0 && (
-              <ClearButton label="スキルをクリア" onClick={() => set("skills", {})} />
+              <ClearButton label="スキルのクリア" onClick={() => set("skills", {})} />
             )
           }
         >
@@ -117,7 +119,7 @@ export function ConditionPanel({ value, onChange, charms, onSearch, onSearchChar
           action={
             filtered && (
               <ClearButton
-                label="絞り込みをクリア"
+                label="絞り込みのクリア"
                 onClick={() =>
                   onChange({
                     ...value,
@@ -162,7 +164,7 @@ export function ConditionPanel({ value, onChange, charms, onSearch, onSearchChar
           <ArmorIcon />
           装備検索
         </Button>
-        <Button size="lg" className="flex-1" disabled={systems.length === 0 || running} onClick={onSearchCharms} title="今の条件を組める護石を探す">
+        <Button size="lg" className="flex-1" disabled={systems.length === 0 || running} onClick={onSearchCharms} title="今の条件を組める護石の検索">
           <CharmIcon />
           護石検索
         </Button>
@@ -212,23 +214,6 @@ function Row({ label, children }: { label: string; children: React.ReactNode }) 
   )
 }
 
-function Segmented({ value, options, onChange }: { value: string; options: [string, string][]; onChange: (v: string) => void }) {
-  return (
-    <ToggleGroup value={[value]} onValueChange={(v) => v[0] && onChange(v[0])} variant="outline" size="sm">
-      {options.map(([v, label]) => (
-        <ToggleGroupItem
-          key={v}
-          value={v}
-          // 選んでいるほうをアクセントの色で塗りつぶして、どれを選んでいるかを一目で分かるようにする
-          className="min-w-10 aria-pressed:border-primary aria-pressed:bg-primary aria-pressed:text-primary-foreground aria-pressed:hover:bg-primary/90 aria-pressed:hover:text-primary-foreground"
-        >
-          {label}
-        </ToggleGroupItem>
-      ))}
-    </ToggleGroup>
-  )
-}
-
 /** 選んだスキル1つ。−/＋ で同じ系統のスキルのレベルを上げ下げする（見切り+1 ⇔ +2 ⇔ +3） */
 function SkillRow({ name, onChange }: { name: string; onChange: (name: string | null) => void }) {
   // 気絶確率半減 / 気絶無効 のように名前が違うスキルは別のスキルとして扱い、−/＋ では切り替えない
@@ -241,7 +226,7 @@ function SkillRow({ name, onChange }: { name: string; onChange: (name: string | 
         type="button"
         onClick={() => onChange(null)}
         className="grid size-7 shrink-0 place-items-center rounded-md text-muted-foreground hover:bg-accent hover:text-foreground"
-        aria-label={`${name} を外す`}
+        aria-label={`${name} の取り外し`}
       >
         <X className="size-4" />
       </button>
@@ -250,7 +235,7 @@ function SkillRow({ name, onChange }: { name: string; onChange: (name: string | 
       </div>
       {levels.length > 1 && (
         <div className="flex shrink-0 items-center">
-          <Button variant="ghost" size="icon-sm" disabled={i <= 0} onClick={() => onChange(levels[i - 1].name)} aria-label="レベルを下げる">
+          <Button variant="ghost" size="icon-sm" disabled={i <= 0} onClick={() => onChange(levels[i - 1].name)} aria-label="レベルダウン">
             <Minus />
           </Button>
           <span className="w-5 text-center text-xs text-muted-foreground tabular-nums">
@@ -261,7 +246,7 @@ function SkillRow({ name, onChange }: { name: string; onChange: (name: string | 
             size="icon-sm"
             disabled={i >= levels.length - 1}
             onClick={() => onChange(levels[i + 1].name)}
-            aria-label="レベルを上げる"
+            aria-label="レベルアップ"
           >
             <Plus />
           </Button>

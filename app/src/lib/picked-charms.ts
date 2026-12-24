@@ -5,6 +5,7 @@
 import { amulets } from "./charms"
 import { MAX_POINTS } from "./solver/charm-engine"
 import { makeCatalog, type NeededCharm, type Want } from "./solver/charm-search"
+import { charmLabel } from "./solver/solve"
 import type { Charm } from "./solver/types"
 
 /** 系統。null は「何でもよい」、undefined はまだ選んでいない */
@@ -39,6 +40,18 @@ export function charmsOf(picks: PickedCharm[]): Charm[] {
     if (!found.has(key)) found.set(key, { skills: Object.fromEntries(skills), slots: p.slots })
   }
   return [...found.values()]
+}
+
+/** 中身が同じ護石なら同じになる文字列。入力の済んでいない欄は空 */
+export const pickKey = (p: PickedCharm) => charmsOf([p]).map(charmLabel).join()
+
+/** 一覧で選んだ護石を欄に入れる。もう入っていれば外す */
+export function togglePick(picks: PickedCharm[], pick: PickedCharm): PickedCharm[] {
+  const key = pickKey(pick)
+  // 入力の済んでいない欄は、選んだ護石で置き換える
+  const rest = picks.filter((p) => p.slots !== null && pickKey(p) !== key)
+  const next = picks.some((p) => pickKey(p) === key) ? rest : [...rest, pick]
+  return next.length > 0 ? next : [emptyPick()]
 }
 
 /** 上限から下へ並べたポイント */
@@ -85,7 +98,27 @@ export function makeChoices(systems: string[], needed: NeededCharm[]) {
     return { ...p, system2, points1: p1, points2: p2, slots: nearest(slots(a, want(system2, p2)), p.slots) }
   }
 
+  /** 一度調べたスロットの選択肢（フレーム検索で、同じ形の護石を何度も調べるため） */
+  const slotsOf = new Map<string, number[]>()
+  /** 護石を欄に入れた形にする。条件に関係しないスキルは「何でもよい」にする。条件を組めない護石なら null */
+  const pickOf = ({ skills, slots: n }: Charm): PickedCharm | null => {
+    const [a = null, b = null] = Object.entries(skills).map((w): Want | null => (systems.includes(w[0]) ? w : null))
+    if ([a, b].some((w) => w && w[1] <= 0)) return null
+    const key = `${a}/${b}`
+    if (!slotsOf.has(key)) slotsOf.set(key, slots(a, b))
+    if (!slotsOf.get(key)!.includes(n)) return null
+    return { id: ++lastId, system1: a?.[0] ?? null, system2: b?.[0] ?? null, points1: a?.[1] ?? null, points2: b?.[1] ?? null, slots: n }
+  }
+
+  /** 必要な護石の一覧の1行を欄に入れた形にする。ちょうどその値の護石が出なければ、一番近いものにする */
+  const pickOfNeeded = ({ skill1, skill2, slots: n }: NeededCharm): PickedCharm => {
+    const p = { id: ++lastId, system1: skill1?.[0] ?? null, system2: skill2?.[0] ?? null, points1: skill1?.[1] ?? null, points2: skill2?.[1] ?? null, slots: n }
+    return slots(skill1, skill2).includes(n) ? p : fit(p)
+  }
+
   return {
+    pickOf,
+    pickOfNeeded,
     systems1,
     systems2: (p: PickedCharm) => (p.system1 === undefined ? [] : systems2.get(p.system1)!),
     points1: (p: PickedCharm) => (p.slots === null ? [] : points1(p.system1!, p.system2!)),

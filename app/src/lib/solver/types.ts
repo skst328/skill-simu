@@ -1,7 +1,7 @@
 export type Job = "blade" | "gun"
 
 /** 護石の出る錬金（マカフシギ錬金・天運の錬金） */
-export const MELDS = ["マカ", "天運"] as const
+export const MELDS = ["マカフシギ", "天運"] as const
 export type Meld = (typeof MELDS)[number]
 export type Gender = "male" | "female"
 export type Part = "head" | "body" | "arm" | "waist" | "leg"

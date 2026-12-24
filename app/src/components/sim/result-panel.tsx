@@ -7,14 +7,19 @@ import { charmsOf, emptyPick, makeChoices, type PickedCharm } from "@/lib/picked
 import type { NeededCharm } from "@/lib/solver/charm-search"
 import type { ExtraState, SolverState } from "@/lib/solver/useSolver"
 import type { Charm, Result } from "@/lib/solver/types"
+import { FRAME_LIMIT, type FrameState, useFrameSearch } from "@/lib/use-frame-search"
 import { cn } from "@/lib/utils"
+import type { WishMarks, Wishes } from "@/lib/wishes"
 import { CharmSets } from "./charm-sets"
+import { FrameSearch } from "./frame-search"
 import { NeededCharms } from "./needed-charms"
 import { PickedBar } from "./picked-bar"
 import { DEFAULT_LIMIT, PickedCharms, type PickedProps } from "./picked-charms"
 import { ResultTable } from "./result-table"
+import { SaveButton } from "./save-button"
 import { SearchedConditions } from "./searched-conditions"
 import { ArmorIcon, CharmIcon } from "./stat-icons"
+import { Tab, TabBar } from "./tab-bar"
 
 const PAGE = 50
 const RUNNING_LABEL = { search: "検索中…", charms: "護石を検索中…" }
@@ -22,7 +27,7 @@ const RUNNING_LABEL = { search: "検索中…", charms: "護石を検索中…" 
 /** スキルもスロットも要らない = 護石なしで組める */
 const isEmptyCharm = (c: NeededCharm) => !c.skill1 && !c.skill2 && c.slots === 0
 
-type View = "found" | "extra" | "sets"
+type View = "found" | "frames" | "extra" | "sets"
 
 interface Props {
   state: SolverState
@@ -35,9 +40,10 @@ interface Props {
   picked?: string
   onPick: (name: string) => void
   mysets: ReturnType<typeof useMySets>
+  wishes: Wishes
 }
 
-export function ResultPanel({ state, onSearchExtra, onSearchSets, onOpenConditions, onReset, picked, onPick, mysets }: Props) {
+export function ResultPanel({ state, onSearchExtra, onSearchSets, onOpenConditions, onReset, picked, onPick, mysets, wishes }: Props) {
   const [view, setView] = useState<View>("found")
   const [picks, setPicks] = useState<PickedCharm[]>(() => [emptyPick()])
   const [limit, setLimit] = useState(DEFAULT_LIMIT)
@@ -49,13 +55,19 @@ export function ResultPanel({ state, onSearchExtra, onSearchSets, onOpenConditio
     setView("found")
     setPicks([emptyPick()])
   }
+  const frames = useFrameSearch(query)
   const showExtra = () => {
     setView("extra")
     if ("extra" in state && (!state.extra || state.extra.status === "error")) onSearchExtra()
   }
 
   const savedKeys = useMemo(() => new Set(mysets.sets.map((x) => x.key)), [mysets.sets])
-  const saveButton = (r: Result) => query && <SaveButton saved={savedKeys.has(setKey(r))} onClick={() => mysets.toggle(r, query.targets)} />
+  const saveButton = (r: Result) => query && <SaveButton to="mysets" saved={savedKeys.has(setKey(r))} onClick={() => mysets.toggle(r, query.targets)} />
+
+  const marks: WishMarks = {
+    mark: (c) => (query ? wishes.mark(c, query) : { saved: false, shared: false }),
+    toggle: (c) => query && wishes.toggle(c, query),
+  }
 
   const setsStatus = state.status === "charms" ? state.sets?.status : undefined
   const searchSets = () => {
@@ -83,7 +95,7 @@ export function ResultPanel({ state, onSearchExtra, onSearchSets, onOpenConditio
       )}
     >
       <div className="flex min-h-9 flex-wrap items-center gap-3 px-1">
-        <Summary state={state} view={view} />
+        <Summary state={state} view={view} frames={frames.state} />
         {(query || state.status === "error") && (
           <Button variant="outline" size="sm" className="ml-auto" onClick={onReset}>
             結果をクリア
@@ -92,10 +104,15 @@ export function ResultPanel({ state, onSearchExtra, onSearchSets, onOpenConditio
       </div>
       {query && <SearchedConditions query={query} />}
       {(state.status === "done" || state.status === "charms") && (
-        <div role="tablist" className="flex border-b">
+        <TabBar>
           <Tab selected={view === "found"} onClick={() => setView("found")}>
             {state.status === "done" ? "装備" : "護石"}
           </Tab>
+          {state.status === "charms" && (
+            <Tab selected={view === "frames"} disabled={state.charms.length === 0 || state.charms.some(isEmptyCharm)} onClick={() => setView("frames")}>
+              フレーム
+            </Tab>
+          )}
           {/* 1つも組めない条件には、何を足しても組めない */}
           <Tab selected={view === "extra"} disabled={(state.status === "done" ? state.results : state.charms).length === 0 || setsStatus === "running"} onClick={showExtra}>
             追加スキル
@@ -105,7 +122,7 @@ export function ResultPanel({ state, onSearchExtra, onSearchSets, onOpenConditio
               装備
             </Tab>
           )}
-        </div>
+        </TabBar>
       )}
 
       {state.status === "done" || state.status === "charms" ? (
@@ -122,11 +139,12 @@ export function ResultPanel({ state, onSearchExtra, onSearchSets, onOpenConditio
             charms={state.charms}
             onOpenConditions={onOpenConditions}
             targets={state.query.targets}
-            picked={{ picks, onChange: setPicks, limit, onLimit: setLimit, running: state.extra?.status === "running" || setsStatus === "running", onSearch: searchSets }}
+            frames={view === "frames" ? frames : undefined}
+            picked={{ wishes: marks, picks, onChange: setPicks, limit, onLimit: setLimit, running: state.extra?.status === "running" || setsStatus === "running", onSearch: searchSets }}
           >
             {view === "sets" &&
               (state.sets?.status === "done" ? (
-                <CharmSets sets={state.sets.sets} targets={state.query.targets} action={saveButton} />
+                <CharmSets sets={state.sets.sets} targets={state.query.targets} wishes={marks} action={saveButton} />
               ) : (
                 <Empty>{state.sets?.status === "error" ? state.sets.message : <Running label={RUNNING_LABEL.search} />}</Empty>
               ))}
@@ -148,7 +166,7 @@ export function ResultPanel({ state, onSearchExtra, onSearchSets, onOpenConditio
 }
 
 /** どちらの検索の結果かと、見ている一覧の件数、検索にかかった時間 */
-function Summary({ state, view }: { state: SolverState; view: View }) {
+function Summary({ state, view, frames }: { state: SolverState; view: View; frames: FrameState }) {
   if (state.status === "idle" || state.status === "error") return <span className="text-sm text-muted-foreground">検索結果</span>
   const charms = state.status === "charms" || (state.status === "running" && state.kind === "charms")
   const Icon = charms ? CharmIcon : ArmorIcon
@@ -158,55 +176,39 @@ function Summary({ state, view }: { state: SolverState; view: View }) {
         <Icon className="size-4 text-primary" />
         {charms ? "護石検索" : "装備検索"}
       </h2>
-      {state.status !== "running" && <ViewCount state={state} view={view} />}
+      {state.status !== "running" && <ViewCount state={state} view={view} frames={frames} />}
     </>
   )
 }
 
-function ViewCount({ state, view }: { state: Extract<SolverState, { status: "done" | "charms" }>; view: View }) {
+function ViewCount({ state, view, frames }: { state: Extract<SolverState, { status: "done" | "charms" }>; view: View; frames: FrameState }) {
+  if (view === "frames") {
+    return frames && <Count n={frames.hits.length} ms={frames.status === "done" ? frames.ms : undefined} more={frames.hits.length === FRAME_LIMIT} note={`早い ${FRAME_LIMIT} 件を表示`} />
+  }
   if (view === "extra") return state.extra?.status === "done" && <Count n={state.extra.names.length} ms={state.extra.ms} />
   if (state.status === "done") {
     const { totalRows, truncated, ms } = state.stats
-    return <Count n={totalRows} ms={ms} limit={truncated ? state.query.limit : undefined} />
+    return <Count n={totalRows} ms={ms} more={truncated} note={`防御力の高い ${state.query.limit} 件を表示`} />
   }
   // 装備のタブは護石ごとにまとめているので、装備ではなく護石の数だと分かるようにする
   if (view === "sets") return state.sets?.status === "done" && <Count label="護石" n={state.sets.sets.length} ms={state.sets.ms} />
   return <Count n={state.charms.filter((c) => !isEmptyCharm(c)).length} ms={state.ms} />
 }
 
-/** limit は、多すぎて途中までしか出していないときの件数の上限 */
-function Count({ label, n, ms, limit }: { label?: string; n: number; ms: number; limit?: number }) {
+/** more は、多すぎて途中までしか出していないとき。note はそのときの補足 */
+function Count({ label, n, ms, more, note }: { label?: string; n: number; ms?: number; more?: boolean; note?: string }) {
   return (
     <span className="text-sm">
       {label && `${label} `}
       <span className="font-semibold tabular-nums">{n}</span> 件
-      {limit !== undefined && (
+      {more && (
         <>
           以上
-          <span className="text-xs text-muted-foreground tabular-nums max-sm:hidden">（防御力の高い {limit} 件を表示）</span>
+          {note && <span className="text-xs text-muted-foreground tabular-nums max-sm:hidden">（{note}）</span>}
         </>
       )}
-      <span className="ml-2 text-xs text-muted-foreground tabular-nums max-[359px]:hidden">{(ms / 1000).toFixed(3)} 秒</span>
+      {ms !== undefined && <span className="ml-2 text-xs text-muted-foreground tabular-nums max-[359px]:hidden">{(ms / 1000).toFixed(3)} 秒</span>}
     </span>
-  )
-}
-
-/** 一覧の切り替え。選んでいるほうの下線を、区切り線に重ねる */
-function Tab({ selected, disabled, onClick, children }: { selected: boolean; disabled?: boolean; onClick: () => void; children: React.ReactNode }) {
-  return (
-    <button
-      type="button"
-      role="tab"
-      aria-selected={selected}
-      disabled={disabled}
-      onClick={onClick}
-      className={cn(
-        "-mb-px border-b-2 px-4 pt-1 pb-2 text-sm whitespace-nowrap transition-colors disabled:pointer-events-none disabled:opacity-50",
-        selected ? "border-primary font-semibold" : "border-transparent text-muted-foreground hover:border-border hover:text-foreground",
-      )}
-    >
-      {children}
-    </button>
   )
 }
 
@@ -215,6 +217,8 @@ interface NeededProps {
   targets: Record<string, number>
   picked: Omit<PickedProps, "choices">
   onOpenConditions: () => void
+  /** フレーム検索。あれば、必要な護石の一覧の代わりに出す */
+  frames?: ReturnType<typeof useFrameSearch>
   /** 護石ごとの装備。あれば、必要な護石の一覧の代わりに出す */
   children: React.ReactNode
 }
@@ -223,7 +227,7 @@ interface NeededProps {
  * 必要な護石の一覧と、装備検索する護石。装備検索する護石は、幅があれば一覧の横に並べ、なければ下の帯にまとめる。
  * 帯は、護石ごとの装備を見ているときも出し、そのまま護石を選び直せるようにする
  */
-function Needed({ charms, targets, picked, onOpenConditions, children }: NeededProps) {
+function Needed({ charms, targets, picked, onOpenConditions, frames, children }: NeededProps) {
   const choices = useMemo(() => {
     const systems = charms.flatMap((c) => [c.skill1, c.skill2]).flatMap((s) => (s ? [s[0]] : []))
     return makeChoices([...new Set([...Object.keys(targets), ...systems])], charms)
@@ -231,8 +235,12 @@ function Needed({ charms, targets, picked, onOpenConditions, children }: NeededP
   return (
     <>
       {children || (
-        <div className="flex min-h-0 gap-3">
-          <NeededCharms charms={charms} className="min-w-0 flex-1" />
+        <div className={cn("flex min-h-0 gap-3", frames && "lg:flex-1")}>
+          {frames ? (
+            <FrameSearch search={frames} needed={charms} choices={choices} picks={picked.picks} onPicks={picked.onChange} className="min-w-0 flex-1" />
+          ) : (
+            <NeededCharms charms={charms} choices={choices} picks={picked.picks} onPicks={picked.onChange} className="min-w-0 flex-1" />
+          )}
           <PickedCharms {...picked} choices={choices} className="glass w-80 shrink-0 rounded-2xl border max-xl:hidden" />
         </div>
       )}
@@ -296,33 +304,6 @@ function ExtraSkills({ state, picked, onPick }: { state: ExtraState; picked?: st
         ))}
       </div>
     </div>
-  )
-}
-
-/** しおり。小さくても形が分かるように、下の切れ込みを深くとる */
-function BookmarkIcon({ filled }: { filled: boolean }) {
-  return (
-    <svg viewBox="0 0 24 24" fill={filled ? "currentColor" : "none"} stroke="currentColor" strokeWidth={2} strokeLinejoin="miter">
-      <path d="M5.5 2.5h13v19L12 14.5l-6.5 7z" />
-    </svg>
-  )
-}
-
-/** マイセットへの保存（もう一度押すと外す） */
-function SaveButton({ saved, onClick }: { saved: boolean; onClick: () => void }) {
-  const label = saved ? "マイセットから外す" : "マイセットに保存"
-  return (
-    <Button
-      variant="outline"
-      size="icon-sm"
-      onClick={onClick}
-      aria-label={label}
-      aria-pressed={saved}
-      title={label}
-      className={cn(saved ? "text-primary" : "text-muted-foreground")}
-    >
-      <BookmarkIcon filled={saved} />
-    </Button>
   )
 }
 

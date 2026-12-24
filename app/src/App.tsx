@@ -1,11 +1,11 @@
 import { Monitor, Moon, Sun } from "lucide-react"
-import { useEffect, useRef, useState } from "react"
+import { useEffect, useLayoutEffect, useRef, useState } from "react"
 
 import { Bubbles, Caustics } from "@/components/ocean/decor"
 import { FishShadows } from "@/components/ocean/fish"
 import { LightRays } from "@/components/ocean/light-rays"
 import { Logo } from "@/components/ocean/logo"
-import { CharmPage } from "@/components/sim/charm-page"
+import { CharmPage, type CharmView } from "@/components/sim/charm-page"
 import { ConditionPanel } from "@/components/sim/condition-panel"
 import { ConditionSheet } from "@/components/sim/condition-sheet"
 import { MySetPage } from "@/components/sim/myset-page"
@@ -17,10 +17,11 @@ import { type Conditions, loadConditions, saveProfile } from "@/lib/conditions"
 import { NO_CHARM, type RegisteredCharm, toCharm, useCharms } from "@/lib/charms"
 import { ELEMENTS, type MultiQuery } from "@/lib/solver/types"
 import { type SearchedQuery, useSolver } from "@/lib/solver/useSolver"
-import { TABS, useTab } from "@/lib/tab"
+import { TABS, useCloseOnBack, useTab } from "@/lib/tab"
 import { useMySets } from "@/lib/myset"
 import { usePanelOpen } from "@/lib/panel"
 import { cn } from "@/lib/utils"
+import { useWishes } from "@/lib/wishes"
 import { type ThemeMode, useThemeMode } from "@/lib/theme"
 import { version } from "../package.json"
 
@@ -32,7 +33,7 @@ const THEME_ICON = { system: Monitor, light: Sun, dark: Moon }
 function ThemeSwitch() {
   const [mode, setMode] = useThemeMode()
   const Icon = THEME_ICON[mode]
-  const label = `表示モード: ${THEME_LABEL[mode]}（押すと${THEME_LABEL[THEME_NEXT[mode]]}）`
+  const label = `表示モード: ${THEME_LABEL[mode]}（次は${THEME_LABEL[THEME_NEXT[mode]]}）`
   return (
     <Button variant="outline" size="icon-sm" onClick={() => setMode(THEME_NEXT[mode])} aria-label={label} title={label}>
       <Icon />
@@ -99,9 +100,21 @@ export default function App() {
   }
   const charms = useCharms()
   const mysets = useMySets()
+  const wishes = useWishes()
+  const [charmView, setCharmView] = useState<CharmView>("owned")
   const [tab, setTab] = useTab()
+  // タブごとに、スクロールの位置を覚えておく
+  const scrolls = useRef<Partial<Record<typeof tab, number>>>({})
+  const changeTab = (next: typeof tab) => {
+    scrolls.current[tab] = window.scrollY
+    setTab(next)
+  }
+  useLayoutEffect(() => {
+    window.scrollTo(0, scrolls.current[tab] ?? 0)
+  }, [tab])
   const [panelOpen, setPanelOpen] = usePanelOpen()
   const [sheetOpen, setSheetOpen] = useState(false)
+  useCloseOnBack(() => setSheetOpen(false))
   const panelRef = useRef<HTMLDivElement>(null)
   // スマホの幅では結果が条件欄の下にあるので、検索したら結果の先頭までスクロールする（横に並べる幅があるときは動かさない）。
   // 初めて検索するときは、結果の欄がまだ低くて途中で止まるので、結果が出てからスクロールする
@@ -158,9 +171,9 @@ export default function App() {
                 key={key}
                 type="button"
                 aria-current={tab === key ? "page" : undefined}
-                onClick={() => setTab(key)}
+                onClick={() => changeTab(key)}
                 className={cn(
-                  "-mb-px border-b-2 px-3 pt-1 pb-2.5 text-sm whitespace-nowrap transition-colors sm:px-4",
+                  "-mb-px border-b-2 px-3 pt-0.5 pb-2 text-base whitespace-nowrap transition-colors max-[389px]:px-2 sm:px-4",
                   tab === key
                     ? "border-primary font-semibold text-foreground"
                     : "border-transparent text-muted-foreground hover:border-border hover:text-foreground",
@@ -180,32 +193,33 @@ export default function App() {
       </header>
 
       <main className={cn("relative z-10 mx-auto w-full max-w-7xl px-3 pt-3 pb-8 sm:px-6 sm:pt-4", tab === "search" && "lg:min-h-0 lg:flex-1 lg:pb-4")}>
-        {tab === "search" && (
-          <div
-            className={cn(
-              "grid items-start gap-4 sm:gap-6 lg:h-full lg:grid-rows-[minmax(0,1fr)] lg:gap-x-2",
-              panelOpen ? "lg:grid-cols-[22.25rem_1fr]" : "lg:grid-cols-[1.25rem_1fr]",
-            )}
-          >
-            {/* 条件欄と開閉の帯は、1枚のカードにつなげる（条件欄の右の角は丸めず、帯の右の角だけ丸める） */}
-            <div ref={panelRef} className="lg:flex lg:h-full lg:min-h-0">
+        {/* ほかのタブを見ているあいだも、開いている一覧や選んだ護石を残すため、隠すだけにする */}
+        <div
+          hidden={tab !== "search"}
+          className={cn(
+            "grid items-start gap-4 sm:gap-6 lg:h-full lg:grid-rows-[minmax(0,1fr)] lg:gap-x-2",
+            panelOpen ? "lg:grid-cols-[22.25rem_1fr]" : "lg:grid-cols-[1.25rem_1fr]",
+          )}
+        >
+          {/* 条件欄と開閉の帯は、1枚のカードにつなげる（条件欄の右の角は丸めず、帯の右の角だけ丸める） */}
+          <div ref={panelRef} className="lg:flex lg:h-full lg:min-h-0">
             <ConditionPanel className={cn("lg:min-w-0 lg:flex-1 lg:rounded-r-none lg:border-r-0", !panelOpen && "lg:hidden")} {...panelProps} />
             <PanelHandle open={panelOpen} onToggle={() => setPanelOpen(!panelOpen)} />
-            </div>
-            <ResultPanel
-              state={state}
-              onSearchExtra={runExtra}
-              onSearchSets={runCharmSets}
-              onOpenConditions={() => setSheetOpen(true)}
-              onReset={reset}
-              picked={picked?.name}
-              onPick={pickExtra}
-              mysets={mysets}
-            />
           </div>
-        )}
+          <ResultPanel
+            state={state}
+            onSearchExtra={runExtra}
+            onSearchSets={runCharmSets}
+            onOpenConditions={() => setSheetOpen(true)}
+            onReset={reset}
+            picked={picked?.name}
+            onPick={pickExtra}
+            mysets={mysets}
+            wishes={wishes}
+          />
+        </div>
         {tab === "search" && <ConditionSheet panelRef={panelRef} open={sheetOpen} onOpenChange={setSheetOpen} {...panelProps} />}
-        {tab === "charms" && <CharmPage store={charms} />}
+        {tab === "charms" && <CharmPage view={charmView} onView={setCharmView} store={charms} wishes={wishes} />}
         {tab === "myset" && <MySetPage store={mysets} />}
       </main>
       {/* 出典は、幅があるときはヘッダーに出す。狭いときはここに出す */}

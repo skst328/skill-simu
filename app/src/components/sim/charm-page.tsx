@@ -18,13 +18,40 @@ import {
 } from "@/lib/charms"
 import { charmLabel } from "@/lib/solver/solve"
 import { cn } from "@/lib/utils"
+import type { Wishes } from "@/lib/wishes"
 import { Slots } from "./slots"
 import { SystemPicker } from "./system-picker"
+import { Tab, TabBar } from "./tab-bar"
+import { WishList } from "./wish-list"
 
-/**
- * 護石タブ。左で護石を登録し、右に登録した護石を並べる。登録した護石は、すべてをまとめて検索する
- */
-export function CharmPage({ store }: { store: ReturnType<typeof useCharms> }) {
+export type CharmView = "owned" | "wishes"
+
+interface Props {
+  view: CharmView
+  onView: (v: CharmView) => void
+  store: ReturnType<typeof useCharms>
+  wishes: Wishes
+}
+
+/** 護石タブ。持っている護石と、欲しい護石（ウィッシュリスト）を切り替える */
+export function CharmPage({ view, onView, store, wishes }: Props) {
+  return (
+    <div className="space-y-4">
+      <TabBar>
+        <Tab selected={view === "owned"} onClick={() => onView("owned")}>
+          所持済み
+        </Tab>
+        <Tab selected={view === "wishes"} onClick={() => onView("wishes")}>
+          ウィッシュリスト
+        </Tab>
+      </TabBar>
+      {view === "owned" ? <Owned store={store} /> : <WishList wishes={wishes} charms={store} />}
+    </div>
+  )
+}
+
+/** 左で護石を登録し、右に登録した護石を並べる。登録した護石は、すべてをまとめて検索する */
+function Owned({ store }: { store: ReturnType<typeof useCharms> }) {
   const { charms } = store
   return (
     <div className="grid items-start gap-6 lg:grid-cols-[23rem_1fr]">
@@ -71,7 +98,7 @@ function CharmRow({ charm: c, store }: { charm: RegisteredCharm; store: ReturnTy
         size="icon-sm"
         onClick={() => setEditing(true)}
         className="text-muted-foreground"
-        aria-label={`${label} を編集`}
+        aria-label={`${label} の編集`}
         title="編集"
       >
         <Pencil />
@@ -81,7 +108,7 @@ function CharmRow({ charm: c, store }: { charm: RegisteredCharm; store: ReturnTy
         size="icon-sm"
         onClick={() => setConfirming(true)}
         className="text-muted-foreground"
-        aria-label={`${label} を削除`}
+        aria-label={`${label} の削除`}
         title="削除"
       >
         <Trash2 />
@@ -89,7 +116,7 @@ function CharmRow({ charm: c, store }: { charm: RegisteredCharm; store: ReturnTy
       <Dialog open={editing} onOpenChange={setEditing}>
         <DialogContent>
           <DialogHeader>
-            <DialogTitle>護石を編集</DialogTitle>
+            <DialogTitle>護石の編集</DialogTitle>
           </DialogHeader>
           <CharmForm
             initial={c}
@@ -110,7 +137,7 @@ function CharmRow({ charm: c, store }: { charm: RegisteredCharm; store: ReturnTy
       <Dialog open={confirming} onOpenChange={setConfirming}>
         <DialogContent showCloseButton={false}>
           <DialogHeader>
-            <DialogTitle>護石を削除しますか？</DialogTitle>
+            <DialogTitle>護石の削除</DialogTitle>
             <DialogDescription>{label}</DialogDescription>
           </DialogHeader>
           <DialogFooter>
@@ -168,8 +195,8 @@ function AddForm({ store }: { store: ReturnType<typeof useCharms> }) {
 }
 
 interface CharmFormProps {
-  /** 編集する護石。なければ空から始める */
-  initial?: RegisteredCharm
+  /** 最初に入れておく護石。なければ空から始める */
+  initial?: Partial<RegisteredCharm>
   /** 同じ護石を二重に登録しないように比べる相手 */
   others: RegisteredCharm[]
   onSubmit: (c: Omit<RegisteredCharm, "id">) => void
@@ -178,7 +205,7 @@ interface CharmFormProps {
 }
 
 /** 護石の入力欄。選べる系統とポイントは、ゲームで出うる範囲（data/amulets.json）に絞る */
-function CharmForm({ initial, others, onSubmit, submitLabel, focusOnMount }: CharmFormProps) {
+export function CharmForm({ initial, others, onSubmit, submitLabel, focusOnMount }: CharmFormProps) {
   const [s1, setS1] = useState<CharmSkillInput | null>(initial?.skill1 ?? null)
   const [s2, setS2] = useState<CharmSkillInput | null>(initial?.skill2 ?? null)
   const [slots, setSlots] = useState(initial?.slots ?? 0)

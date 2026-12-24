@@ -31,8 +31,8 @@ export interface NeededCharm {
 }
 
 /** 錬金で出るお守りの種類 */
-const MELD_TYPES: Record<Meld, string[]> = {
-  マカ: ["古びたお守り", "風化したお守り"],
+export const MELD_TYPES: Record<Meld, string[]> = {
+  マカフシギ: ["古びたお守り", "風化したお守り"],
   天運: ["なぞのお守り", "光るお守り", "古びたお守り"],
 }
 

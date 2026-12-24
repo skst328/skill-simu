@@ -36,7 +36,7 @@ export function FavoriteTabs({ favorites: { list, tab, setTab } }: { favorites: 
 /** 行の右端の星。押すとお気に入りに入れる・外す */
 export function FavoriteStar({ favorites, item }: { favorites: Favorites; item: string }) {
   const on = favorites.list.includes(item)
-  const label = on ? "お気に入りから外す" : "お気に入りに登録"
+  const label = on ? "お気に入りから削除" : "お気に入りに登録"
   return (
     <button
       type="button"
