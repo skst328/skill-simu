@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react"
 
-import { Logo } from "@/components/ocean/logo"
+import { Wordmark } from "@/components/ocean/wordmark"
 import { cn } from "@/lib/utils"
 
 /** 押してから検索に切り替えるまでの時間（ms）。この間にホームを薄くして消す */
@@ -27,9 +27,12 @@ export function HomePage({ version, credit, onStart }: { version: string; credit
       />
       {/* 押したことは、後ろのボタンが受け取る */}
       <div className="pointer-events-none flex animate-in flex-col items-center px-6 text-center duration-700 fade-in motion-reduce:animate-none">
-        <Logo className="size-20 rounded-[22px]" />
-        <h1 className="mt-6 text-3xl font-bold tracking-wide sm:text-4xl">試作シミュレータ</h1>
-        <p className="mt-3 text-xl text-muted-foreground tabular-nums">v{version}</p>
+        <h1>
+          <Wordmark className="w-[min(18rem,80vw)] sm:w-md" />
+        </h1>
+        <p className="mt-5 text-lg font-semibold">MHXX スキルシミュレータ</p>
+        <p className="mt-1 text-base text-muted-foreground">海のシミュレータではありません</p>
+        <p className="mt-6 text-xl text-muted-foreground tabular-nums">v{version}</p>
         <p className="mt-16 text-base text-primary motion-safe:animate-pulse">
           <span className="pointer-fine:hidden">タップで開始</span>
           <span className="hidden pointer-fine:inline">クリックで開始</span>

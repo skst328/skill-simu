@@ -164,7 +164,7 @@ export default function App() {
           <div className="flex shrink-0 items-center gap-2 pb-2">
             <button type="button" onClick={() => go("home")} title="ホーム" className="flex items-center gap-2">
               <Logo className="size-7 rounded-[8px]" />
-              <h1 className="text-base font-bold tracking-tight whitespace-nowrap">試作シミュレータ</h1>
+              <h1 className="text-base font-bold tracking-tight whitespace-nowrap">海シミュBeta</h1>
             </button>
             <Version className="lg:hidden" />
           </div>

@@ -1,5 +1,7 @@
 import { type CSSProperties, useEffect, useRef, useState } from "react"
 
+import { cn } from "@/lib/utils"
+
 // 魚影の形。どれも右向きに描き、左向きに泳ぐときは左右を反転する。
 // 重なった部分が濃くならないように、1つの形は1本の path にまとめる
 const SHAPES = {
@@ -20,10 +22,31 @@ const SHAPES = {
 
 type ShapeName = keyof typeof SHAPES
 
+/** 尾を1往復振る時間（秒） */
+const SWIM_SEC = 2.8
+const SWIM_STEPS = 16
+
+/**
+ * サメの泳ぎの1コマ（t は 0〜1 で1往復）。頭から尾へ波を送り、尾に近いほど大きく振る。
+ * 横に振った尾は奥行きの向きに倒れて短く見えるので、尾びれは前後にも縮める
+ */
+function swimFrame(t: number): string {
+  const phase = t * 2 * Math.PI
+  return SHAPES.shark.d.replace(/([\d.]+) ([\d.]+)/g, (_, px, py) => {
+    const x = +px
+    const back = 1 - x / 120
+    const y = +py + (0.3 + 3.7 * back ** 3) * Math.sin(phase - (1 - back) * 5.2)
+    const root = 24
+    const short = 0.82 + 0.18 * Math.cos(phase * 2)
+    return `${(x < root ? root - (root - x) * short : x).toFixed(1)} ${y.toFixed(1)}`
+  })
+}
+const SWIM = Array.from({ length: SWIM_STEPS + 1 }, (_, i) => swimFrame(i / SWIM_STEPS)).join(";")
+
 /** 画面を1回横切る影。school なら群れ */
 type Shadow = {
   id: number
-  kind: "single" | "school" | "big"
+  kind: "single" | "school" | "shark" | "ray"
   shape: ShapeName
   /** 1匹の幅（px） */
   width: number
@@ -52,9 +75,8 @@ const SCHOOL_H = 70
 function makeShadow(kind: Shadow["kind"]): Shadow {
   const toLeft = Math.random() < 0.5
   const base = { id: nextId++, kind, toLeft, top: rand(0.08, 0.85), drift: rand(-50, 50) }
-  if (kind === "big") {
-    const shape: ShapeName = Math.random() < 0.5 ? "shark" : "ray"
-    return { ...base, shape, width: rand(220, 340), duration: rand(26000, 36000), blur: 2, opacity: 0.8, members: [{ x: 0, y: 0, scale: 1, delay: 0 }] }
+  if (kind === "shark" || kind === "ray") {
+    return { ...base, shape: kind, width: rand(220, 340), duration: kind === "shark" ? rand(17000, 24000) : rand(26000, 36000), blur: 2, opacity: 0.8, members: [{ x: 0, y: 0, scale: 1, delay: 0 }] }
   }
   if (kind === "school") {
     const count = Math.round(rand(10, 18))
@@ -74,6 +96,22 @@ function makeShadow(kind: Shadow["kind"]): Shadow {
   }
 }
 
+/** ゆるく上下に曲がりながら横切る道筋。体は進む向きに傾ける */
+function curve(from: number, to: number, drift: number): Keyframe[] {
+  const steps = 24
+  // 狭い画面でも体が傾きすぎないように、曲がる幅は横切る距離に合わせる
+  const wave = Math.abs(to - from) * 0.01
+  const at = (p: number) => ({ x: from + (to - from) * p, y: drift * p + wave * Math.sin(p * 3 * Math.PI) })
+  return Array.from({ length: steps + 1 }, (_, i) => {
+    const p = i / steps
+    const { x, y } = at(p)
+    const a = at(p - 0.01)
+    const b = at(p + 0.01)
+    const tilt = Math.atan((b.y - a.y) / (b.x - a.x))
+    return { transform: `translate(${x}px, ${y}px) rotate(${tilt}rad)` }
+  })
+}
+
 function ShadowView({ s, onDone }: { s: Shadow; onDone: (id: number) => void }) {
   const ref = useRef<HTMLDivElement>(null)
   useEffect(() => {
@@ -84,10 +122,10 @@ function ShadowView({ s, onDone }: { s: Shadow; onDone: (id: number) => void }) 
     const left = -span
     const right = window.innerWidth
     const [from, to] = s.toLeft ? [right, left] : [left, right]
-    const anim = el.animate(
-      [{ transform: `translate(${from}px, 0)` }, { transform: `translate(${to}px, ${s.drift}px)` }],
-      { duration: s.duration, easing: "linear" },
-    )
+    const anim = el.animate(s.shape === "shark" ? curve(from, to, s.drift) : [{ transform: `translate(${from}px, 0)` }, { transform: `translate(${to}px, ${s.drift}px)` }], {
+      duration: s.duration,
+      easing: "linear",
+    })
     anim.onfinish = () => onDone(s.id)
     return () => anim.cancel()
   }, [s, onDone])
@@ -110,19 +148,22 @@ function ShadowView({ s, onDone }: { s: Shadow; onDone: (id: number) => void }) 
           <svg
             key={i}
             viewBox={shape.viewBox}
-            className={s.kind === "school" ? "fish-wobble absolute" : "fish-wobble block"}
+            // 振った尾が枠の外に出ても切れないようにする
+            className={cn("overflow-visible", s.kind === "school" ? "absolute" : "block", s.shape !== "shark" && "fish-wobble")}
             style={
               {
                 width: s.width * m.scale,
                 left: m.x,
                 top: m.y,
                 color: "var(--fish)",
-                "--wobble-dur": s.kind === "big" ? "4s" : "1.4s",
+                "--wobble-dur": s.kind === "ray" ? "4s" : "1.4s",
                 "--wobble-delay": `-${m.delay}s`,
               } as CSSProperties
             }
           >
-            <path d={shape.d} fill="currentColor" className={s.shape === "ray" ? "ray-flap" : undefined} />
+            <path d={shape.d} fill="currentColor" className={s.shape === "ray" ? "ray-flap" : undefined}>
+              {s.shape === "shark" && <animate attributeName="d" values={SWIM} dur={`${SWIM_SEC}s`} repeatCount="indefinite" />}
+            </path>
           </svg>
         ))}
       </div>
@@ -134,10 +175,11 @@ function ShadowView({ s, onDone }: { s: Shadow; onDone: (id: number) => void }) 
 const INTERVAL: Record<Shadow["kind"], [number, number]> = {
   single: [3000, 8000],
   school: [60000, 120000],
-  big: [150000, 300000],
+  shark: [60000, 120000],
+  ray: [300000, 600000],
 }
 
-/** ときどき画面を横切る魚影。小魚は数秒おきに、魚群と大きい影はたまに通る。親要素に relative と overflow-hidden が必要 */
+/** ときどき画面を横切る魚影。小魚は数秒おきに、魚群とサメはたまに、エイはまれに通る。親要素に relative と overflow-hidden が必要 */
 export function FishShadows() {
   const [shadows, setShadows] = useState<Shadow[]>([])
   const [onDone] = useState(() => (id: number) => setShadows((list) => list.filter((s) => s.id !== id)))
@@ -154,7 +196,8 @@ export function FishShadows() {
     }
     schedule("single")
     schedule("school")
-    schedule("big")
+    schedule("shark")
+    schedule("ray")
     return () => Object.values(timers).forEach((t) => window.clearTimeout(t))
   }, [])
   return (
