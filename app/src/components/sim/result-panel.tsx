@@ -73,8 +73,10 @@ export function ResultPanel({ state, onSearchExtra, onSearchSets, onReset, picke
   const saveButton = (r: Result) => query && <SaveButton to="mysets" saved={savedKeys.has(setKey(r))} onClick={() => mysets.toggle(r, query.targets)} />
 
   const marks: WishMarks = {
-    mark: (c) => (query ? wishes.mark(c, query) : { saved: false, shared: false }),
-    toggle: (c) => query && wishes.toggle(c, query),
+    query,
+    mark: (c) => (query ? wishes.mark(c, query) : { shared: false }),
+    add: (c, label) => query && wishes.addGoal(c, query, label),
+    remove: wishes.removeGoal,
   }
 
   const setsStatus = state.status === "charms" ? state.sets?.status : undefined

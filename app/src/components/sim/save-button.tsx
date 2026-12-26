@@ -12,7 +12,7 @@ const PLACES = {
 interface Props {
   to: keyof typeof PLACES
   saved: boolean
-  /** ウィッシュリストで、ほかのスキルのために入っている護石か */
+  /** 付け外しするのが組みたいスキルだけで、護石はウィッシュリストに残るか */
   shared?: boolean
   onClick: () => void
   disabled?: boolean

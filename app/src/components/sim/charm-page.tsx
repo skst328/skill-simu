@@ -2,11 +2,13 @@ import { Check, Pencil, Plus, Trash2 } from "lucide-react"
 import { useState } from "react"
 
 import { Button } from "@/components/ui/button"
-import { Dialog, DialogClose, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog"
+import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
 import {
+  type CharmDraft,
   type CharmSkill,
   type CharmSkillInput,
+  isOwned,
   isPossible,
   type RegisteredCharm,
   skill1Points,
@@ -17,8 +19,10 @@ import {
   type useCharms,
 } from "@/lib/charms"
 import { charmLabel } from "@/lib/solver/solve"
+import type { Charm } from "@/lib/solver/types"
 import { cn } from "@/lib/utils"
 import type { Wishes } from "@/lib/wishes"
+import { ConfirmDialog } from "./confirm-dialog"
 import { Slots } from "./slots"
 import { SubTabs } from "./sub-tabs"
 import { SystemPicker } from "./system-picker"
@@ -125,7 +129,7 @@ function CharmRow({ charm: c, store }: { charm: RegisteredCharm; store: ReturnTy
           </DialogHeader>
           <CharmForm
             initial={c}
-            others={store.charms.filter((x) => x.id !== c.id)}
+            isDuplicate={(next) => isOwned(store.charms.filter((x) => x.id !== c.id), next)}
             onSubmit={(next) => {
               store.update(c.id, next)
               setEditing(false)
@@ -139,26 +143,9 @@ function CharmRow({ charm: c, store }: { charm: RegisteredCharm; store: ReturnTy
           />
         </DialogContent>
       </Dialog>
-      <Dialog open={confirming} onOpenChange={setConfirming}>
-        <DialogContent showCloseButton={false}>
-          <DialogHeader>
-            <DialogTitle>護石の削除</DialogTitle>
-            <DialogDescription>{label}</DialogDescription>
-          </DialogHeader>
-          <DialogFooter>
-            <DialogClose render={<Button variant="outline" />}>キャンセル</DialogClose>
-            <Button
-              variant="destructive"
-              onClick={() => {
-                setConfirming(false)
-                store.remove(c.id)
-              }}
-            >
-              削除
-            </Button>
-          </DialogFooter>
-        </DialogContent>
-      </Dialog>
+      <ConfirmDialog open={confirming} onOpenChange={setConfirming} title="護石の削除" onConfirm={() => store.remove(c.id)}>
+        <div className="text-muted-foreground">{label}</div>
+      </ConfirmDialog>
     </div>
   )
 }
@@ -183,7 +170,7 @@ function AddForm({ store }: { store: ReturnType<typeof useCharms> }) {
         key={round}
         // 続けて登録しやすいように、第1スキルの欄に戻る
         focusOnMount={round > 0}
-        others={store.charms}
+        isDuplicate={(c) => isOwned(store.charms, c)}
         onSubmit={(c) => {
           store.add(c)
           setRound(round + 1)
@@ -199,39 +186,52 @@ function AddForm({ store }: { store: ReturnType<typeof useCharms> }) {
   )
 }
 
-interface CharmFormProps {
+interface FormBase {
   /** 最初に入れておく護石。なければ空から始める */
-  initial?: Partial<RegisteredCharm>
-  /** 同じ護石を二重に登録しないように比べる相手 */
-  others: RegisteredCharm[]
-  onSubmit: (c: Omit<RegisteredCharm, "id">) => void
+  initial?: CharmDraft
+  /** もう登録してある護石か */
+  isDuplicate: (c: Charm) => boolean
   submitLabel: React.ReactNode
   focusOnMount?: boolean
+  /** スロットと決定ボタンのあいだに足す欄 */
+  children?: React.ReactNode
 }
 
+type CharmFormProps = FormBase &
+  (
+    | { onSubmit: (c: Omit<RegisteredCharm, "id">) => void; onSubmitDraft?: undefined }
+    /** 第1スキルを指定しなくても決定できるようにする */
+    | { onSubmit?: undefined; onSubmitDraft: (c: CharmDraft) => void }
+  )
+
 /** 護石の入力欄。選べる系統とポイントは、ゲームで出うる範囲（data/amulets.json）に絞る */
-export function CharmForm({ initial, others, onSubmit, submitLabel, focusOnMount }: CharmFormProps) {
+export function CharmForm({ initial, isDuplicate, onSubmit, onSubmitDraft, submitLabel, focusOnMount, children }: CharmFormProps) {
   const [s1, setS1] = useState<CharmSkillInput | null>(initial?.skill1 ?? null)
   const [s2, setS2] = useState<CharmSkillInput | null>(initial?.skill2 ?? null)
   const [slots, setSlots] = useState(initial?.slots ?? 0)
+  const draft = !!onSubmitDraft
 
   const changeS1 = (next: CharmSkillInput | null) => {
     setS1(next)
     // 第1スキルを変えて、第2スキルが付かなくなったら外す。ポイントだけが付かなくなったら、選び直してもらう
-    if (!next || !s2) return setS2(null)
+    if (!s2) return
+    if (!next && !draft) return setS2(null)
     if (!skill2Systems(next).includes(s2.system)) return setS2(null)
     if (s2.points !== null && !skill2Points(next, s2.system).includes(s2.points)) setS2({ ...s2, points: null })
   }
 
-  // ポイントを選んでいないスキルがあるうちは null
-  const candidate = isFilled(s1) && (s2 === null || isFilled(s2)) ? { skill1: s1, skill2: s2 ?? undefined, slots } : null
-  const duplicate =
-    candidate && others.some((c) => charmLabel(toCharm(c)) === charmLabel(toCharm(candidate)))
+  // 入力が足りないうち（ポイントを選んでいないスキルがあるなど）は null
+  const candidate: CharmDraft | null =
+    (s1 === null ? draft && !!(s2 || slots) : isFilled(s1)) && (s2 === null || isFilled(s2))
+      ? { skill1: (s1 as CharmSkill | null) ?? undefined, skill2: s2 ?? undefined, slots }
+      : null
+  const duplicate = !!candidate && isDuplicate(toCharm(candidate))
   const possible = candidate && isPossible(candidate)
 
   const submit = () => {
     if (!candidate || !possible || duplicate) return
-    onSubmit(candidate)
+    if (onSubmitDraft) onSubmitDraft(candidate)
+    else if (candidate.skill1) onSubmit({ ...candidate, skill1: candidate.skill1 })
   }
 
   return (
@@ -243,7 +243,8 @@ export function CharmForm({ initial, others, onSubmit, submitLabel, focusOnMount
           items={skill1Systems}
           value={s1?.system ?? null}
           onChange={(system) => changeS1(system === null ? null : { system, points: null })}
-          placeholder="スキルを選択"
+          none={draft ? "指定なし" : undefined}
+          placeholder={draft ? "指定なし" : "スキルを選択"}
         />
         <PointSelect
           label="第1スキルのポイント"
@@ -255,17 +256,17 @@ export function CharmForm({ initial, others, onSubmit, submitLabel, focusOnMount
       <Field label="第2スキル">
         <SystemPicker
           title="第2スキル"
-          optional
-          items={s1 ? skill2Systems(s1) : []}
+          none={draft ? "指定なし" : "なし"}
+          items={s1 || draft ? skill2Systems(s1) : []}
           value={s2?.system ?? null}
           onChange={(system) => setS2(system === null ? null : { system, points: null })}
-          placeholder={s1 ? "なし" : "第1スキルを先に"}
-          disabled={!s1}
+          placeholder={draft ? "指定なし" : s1 ? "なし" : "第1スキルを先に"}
+          disabled={!s1 && !draft}
         />
         <PointSelect
           label="第2スキルのポイント"
           value={s2?.points ?? null}
-          options={s1 && s2 ? skill2Points(s1, s2.system) : []}
+          options={s2 ? skill2Points(s1, s2.system) : []}
           onChange={(points) => setS2({ ...s2!, points })}
         />
       </Field>
@@ -285,7 +286,8 @@ export function CharmForm({ initial, others, onSubmit, submitLabel, focusOnMount
           </button>
         ))}
       </Field>
-      <Button size="lg" className="w-full" disabled={!possible || !!duplicate} onClick={submit}>
+      {children}
+      <Button size="lg" className="w-full" disabled={!possible || duplicate} onClick={submit}>
         {duplicate ? "登録済み" : submitLabel}
       </Button>
     </div>

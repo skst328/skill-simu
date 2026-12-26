@@ -15,12 +15,12 @@ interface Props {
   onChange: (v: string | null) => void
   placeholder: string
   disabled?: boolean
-  /** 「なし」も選べるようにする */
-  optional?: boolean
+  /** 何も選ばない行の名前。渡すと、その行を先頭に出す */
+  none?: string
 }
 
 /** 護石に付く系統を選ぶ欄。押すとポップアップが開き、1つ選ぶと閉じる */
-export function SystemPicker({ autoFocus, title, items, value, onChange, placeholder, disabled, optional }: Props) {
+export function SystemPicker({ autoFocus, title, items, value, onChange, placeholder, disabled, none }: Props) {
   const [open, setOpen] = useState(false)
   const pick = (v: string | null) => {
     onChange(v)
@@ -56,7 +56,7 @@ export function SystemPicker({ autoFocus, title, items, value, onChange, placeho
           return (
             <>
               <div className="divide-y">
-                {optional && !query.trim() && <Row name="なし" selected={value === null} onClick={() => pick(null)} />}
+                {none && !query.trim() && <Row name={none} selected={value === null} onClick={() => pick(null)} />}
                 {found.map((s) => (
                   <Row
                     key={s}

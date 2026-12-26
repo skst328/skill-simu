@@ -6,8 +6,8 @@ import type { CharmSets as Sets, Result } from "@/lib/solver/types"
 import { cn } from "@/lib/utils"
 import type { WishMarks } from "@/lib/wishes"
 import { ResultTable } from "./result-table"
-import { SaveButton } from "./save-button"
 import { CharmIcon } from "./stat-icons"
+import { WishButton } from "./wish-button"
 
 interface Props {
   sets: Sets[]
@@ -46,7 +46,7 @@ export function CharmSets({ sets, targets, wishes, action }: Props) {
                 )}
                 <span className="ml-auto text-xs text-muted-foreground tabular-nums">{results.length} 件</span>
               </button>
-              <SaveButton to="wishes" {...wishes.mark(charm)} onClick={() => wishes.toggle(charm)} />
+              <WishButton charm={charm} wishes={wishes} />
             </div>
             {open && (
               <ResultTable

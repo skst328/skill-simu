@@ -1,21 +1,23 @@
-import { ChevronDown, Search, Trash2 } from "lucide-react"
+import { ChevronDown, Pencil, Plus, Search, Trash2 } from "lucide-react"
 import { useState } from "react"
 
 import { Button } from "@/components/ui/button"
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog"
-import { type CharmSkill, isPossible, type RegisteredCharm, skill1Points, type useCharms } from "@/lib/charms"
+import { formOf, isOwned, type useCharms } from "@/lib/charms"
 import type { FrameAim } from "@/lib/frame-search"
 import { FPS, frameTime, roughSpan } from "@/lib/frames"
 import { charmLabel } from "@/lib/solver/solve"
 import type { Charm } from "@/lib/solver/types"
-import type { SearchedQuery } from "@/lib/solver/useSolver"
 import { cn } from "@/lib/utils"
-import { MAX_FRAME, RANGE, type Watched, type Wish, type Wishes, queryKey, wishKey } from "@/lib/wishes"
+import { type Goal, MAX_FRAME, RANGE, type Watched, type Wish, type Wishes, wishKey } from "@/lib/wishes"
 import { CharmForm } from "./charm-page"
+import { ConfirmDialog } from "./confirm-dialog"
 import { MockBand } from "./mock-band"
 import { NumberInput } from "./number-input"
 import { OwnedCrownIcon } from "./owned-crown-icon"
 import { ConditionLines } from "./searched-conditions"
+import { RemoveGoalDialog } from "./wish-button"
+import { WishForm } from "./wish-form"
 
 /** ウィッシュリスト。現在フレームから、次に出るのが近い順に並べる */
 export function WishList({ wishes: store, charms }: { wishes: Wishes; charms: ReturnType<typeof useCharms> }) {
@@ -23,6 +25,13 @@ export function WishList({ wishes: store, charms }: { wishes: Wishes; charms: Re
   /** 所持済みに登録する護石。窓が閉じ終わるまで中身を残すため、開いているかは別に持つ */
   const [got, setGot] = useState<Charm | null>(null)
   const [registering, setRegistering] = useState(false)
+  /** 編集する護石。undefined なら新しく追加する */
+  const [target, setTarget] = useState<Wish>()
+  const [editing, setEditing] = useState(false)
+  const edit = (w?: Wish) => {
+    setTarget(w)
+    setEditing(true)
+  }
   /** 組みたいスキルを開いている護石（wishKey）。結果を出したり消したりしたら、すべて閉じる */
   const [opened, setOpened] = useState<string[]>([])
   const toggleOpen = (key: string) => setOpened(opened.includes(key) ? opened.filter((k) => k !== key) : [...opened, key])
@@ -60,41 +69,66 @@ export function WishList({ wishes: store, charms }: { wishes: Wishes; charms: Re
         </div>
       </section>
 
-      {list.length === 0 ? (
-        <div className="grid h-40 place-items-center glass rounded-2xl border border-dashed text-sm text-muted-foreground">まだ登録していません</div>
-      ) : (
-        <div className="min-w-0 space-y-3">
-          {watched && (
-            <div className="flex items-center justify-between gap-3 px-1 text-sm">
-              {/* 検索したあとに入力を変えても、どこから調べた結果か分かるようにする */}
-              <span className="tabular-nums">
-                {watched.from}F 〜 {watched.from + watched.range}F
-              </span>
-              <Button variant="outline" size="sm" onClick={clear}>
-                結果をクリア
-              </Button>
-            </div>
-          )}
-          <ul className="space-y-3">
-            {list.map((w) => (
-              <WishCard
-                key={wishKey(w)}
-                wish={w}
-                watched={watched}
-                open={opened.includes(wishKey(w))}
-                onOpen={() => toggleOpen(wishKey(w))}
-                onGot={() => {
-                  setGot(w)
-                  setRegistering(true)
-                }}
-                onRemove={() => store.remove(w)}
-                onRemoveQuery={(q) => store.toggle(w, q)}
-              />
-            ))}
-          </ul>
+      <div className="min-w-0 space-y-3">
+        <div className="flex items-center justify-between gap-3 px-1 text-sm">
+          <span>
+            欲しい護石 <span className="font-semibold tabular-nums">{list.length}</span> 個
+          </span>
+          <Button variant="outline" onClick={() => edit()}>
+            <Plus />
+            護石を追加
+          </Button>
         </div>
-      )}
+        {list.length === 0 && (
+          <div className="grid h-40 place-items-center glass rounded-2xl border border-dashed text-sm text-muted-foreground">まだ登録していません</div>
+        )}
+        {watched && (
+          <div className="flex items-center justify-between gap-3 px-1 text-sm">
+            {/* 検索したあとに入力を変えても、どこから調べた結果か分かるようにする */}
+            <span className="tabular-nums">
+              {watched.from}F 〜 {watched.from + watched.range}F
+            </span>
+            <Button variant="outline" size="sm" onClick={clear}>
+              結果をクリア
+            </Button>
+          </div>
+        )}
+        <ul className="space-y-3">
+          {list.map((w) => (
+            <WishCard
+              key={wishKey(w)}
+              wish={w}
+              watched={watched}
+              open={opened.includes(wishKey(w))}
+              onOpen={() => toggleOpen(wishKey(w))}
+              onGot={() => {
+                setGot(w)
+                setRegistering(true)
+              }}
+              onEdit={() => edit(w)}
+              onRemove={() => store.remove(w)}
+              onRemoveGoal={(g) => store.removeGoal(w, g)}
+            />
+          ))}
+        </ul>
+      </div>
 
+      <Dialog open={editing} onOpenChange={setEditing}>
+        <DialogContent className="max-h-[calc(100dvh-2rem)] overflow-y-auto">
+          <DialogHeader>
+            <DialogTitle>{target ? "欲しい護石の編集" : "欲しい護石の追加"}</DialogTitle>
+          </DialogHeader>
+          <WishForm
+            wish={target}
+            wishes={wishes}
+            onSubmit={(c, goals) => {
+              if (target) store.update(target, c, goals)
+              else store.add(c, goals)
+              setEditing(false)
+            }}
+          />
+        </DialogContent>
+      </Dialog>
       <Dialog open={registering} onOpenChange={setRegistering}>
         <DialogContent>
           <DialogHeader>
@@ -103,7 +137,7 @@ export function WishList({ wishes: store, charms }: { wishes: Wishes; charms: Re
           {got && (
             <CharmForm
               initial={formOf(got)}
-              others={charms.charms}
+              isDuplicate={(c) => isOwned(charms.charms, c)}
               onSubmit={(c) => {
                 charms.add(c)
                 store.remove(got)
@@ -131,14 +165,6 @@ function Field({ label, time, children }: { label: string; time: string; childre
   )
 }
 
-/** 欲しい護石を、登録の入力欄の形にする。第1・第2スキルは、ゲームで出る並びにする */
-function formOf({ skills, slots }: Charm): Partial<RegisteredCharm> {
-  const [a, b] = Object.entries(skills).map(([system, points]): CharmSkill => ({ system, points }))
-  if (!a) return { slots }
-  if (!b) return skill1Points(a.system).includes(a.points) ? { skill1: a, slots } : { skill2: a, slots }
-  return isPossible({ skill1: a, skill2: b, slots }) ? { skill1: a, skill2: b, slots } : { skill1: b, skill2: a, slots }
-}
-
 interface CardProps {
   wish: Wish
   /** 調べた結果。まだ調べていなければ undefined */
@@ -147,11 +173,20 @@ interface CardProps {
   open: boolean
   onOpen: () => void
   onGot: () => void
+  onEdit: () => void
   onRemove: () => void
-  onRemoveQuery: (q: SearchedQuery) => void
+  onRemoveGoal: (g: Goal) => void
 }
 
-function WishCard({ wish, watched, open, onOpen, onGot, onRemove, onRemoveQuery }: CardProps) {
+function WishCard({ wish, watched, open, onOpen, onGot, onEdit, onRemove, onRemoveGoal }: CardProps) {
+  const [confirming, setConfirming] = useState(false)
+  /** 外すか確かめる組みたいスキル。窓が閉じ終わるまで中身を残すため、開いているかは別に持つ */
+  const [target, setTarget] = useState<Goal>()
+  const [removing, setRemoving] = useState(false)
+  const confirmGoal = (g: Goal) => {
+    setTarget(g)
+    setRemoving(true)
+  }
   // 調べたあとに足した護石には、結果がない
   const aims = watched?.aims.get(wishKey(wish))
   const first = aims?.[0]
@@ -159,10 +194,13 @@ function WishCard({ wish, watched, open, onOpen, onGot, onRemove, onRemoveQuery 
     <li className="glass space-y-3 rounded-2xl border p-4">
       <div className="flex items-center gap-2">
         <span className="min-w-0 flex-1 text-sm font-semibold break-keep">{charmLabel(wish)} 以上</span>
+        <Button variant="outline" size="icon-sm" className="text-muted-foreground" onClick={onEdit} aria-label="編集" title="編集">
+          <Pencil />
+        </Button>
         <Button variant="outline" size="icon-sm" className="text-muted-foreground" onClick={onGot} aria-label="所持済みに登録" title="所持済みに登録">
           <OwnedCrownIcon />
         </Button>
-        <Button variant="outline" size="icon-sm" className="text-muted-foreground" onClick={onRemove} aria-label="ウィッシュリストから削除" title="ウィッシュリストから削除">
+        <Button variant="outline" size="icon-sm" className="ml-2 text-muted-foreground" onClick={() => setConfirming(true)} aria-label="ウィッシュリストから削除" title="ウィッシュリストから削除">
           <Trash2 />
         </Button>
       </div>
@@ -176,36 +214,55 @@ function WishCard({ wish, watched, open, onOpen, onGot, onRemove, onRemoveQuery 
           <HourGrid aims={aims} from={watched.from} range={watched.range} />
         </>
       )}
-      {wish.queries.length > 0 && <WishQueries queries={wish.queries} open={open} onOpen={onOpen} onRemove={onRemoveQuery} />}
+      {wish.goals.length > 0 && <Goals goals={wish.goals} open={open} onOpen={onOpen} onRemove={confirmGoal} />}
+      <ConfirmDialog open={confirming} onOpenChange={setConfirming} title="欲しい護石の削除" onConfirm={onRemove}>
+        <div className="font-semibold">{charmLabel(wish)} 以上</div>
+      </ConfirmDialog>
+      {target && <RemoveGoalDialog open={removing} onOpenChange={setRemoving} charm={wish} goal={target} onConfirm={() => onRemoveGoal(target)} />}
     </li>
   )
 }
 
-interface QueriesProps {
-  queries: SearchedQuery[]
+interface GoalsProps {
+  goals: Goal[]
   open: boolean
   onOpen: () => void
-  onRemove: (q: SearchedQuery) => void
+  onRemove: (g: Goal) => void
 }
 
-/** この護石で組みたいスキル。選ぶと開く */
-function WishQueries({ queries, open, onOpen, onRemove }: QueriesProps) {
+/** この護石で組みたいスキル。検索条件を持つものがあれば、選ぶと開く。閉じているあいだはラベルだけを出す */
+function Goals({ goals, open, onOpen, onRemove }: GoalsProps) {
+  const labels = goals.filter((g) => g.label)
+  const openable = goals.some((g) => g.query)
   return (
     <div className="space-y-3 text-sm">
-      <Button variant="outline" size="sm" aria-expanded={open} onClick={onOpen}>
-        組みたいスキル
-        <ChevronDown className={cn("transition-transform", open && "rotate-180")} />
-      </Button>
-      {open && (
+      <div className="flex flex-wrap items-center gap-2">
+        {openable ? (
+          <Button variant="outline" size="sm" aria-expanded={open} onClick={onOpen}>
+            組みたいスキル
+            <ChevronDown className={cn("transition-transform", open && "rotate-180")} />
+          </Button>
+        ) : (
+          <span className="text-muted-foreground">組みたいスキル</span>
+        )}
+        {!(openable && open) &&
+          labels.map((g) => (
+            <span key={g.id} className="rounded-md bg-muted-foreground/15 px-2 py-0.5 wrap-anywhere">
+              {g.label}
+            </span>
+          ))}
+      </div>
+      {openable && open && (
         <ul className="space-y-2">
-          {queries.map((q) => (
-            <li key={queryKey(q)} className="flex items-center gap-2 rounded-lg border bg-muted-foreground/5 p-3">
-              <div className="min-w-0 flex-1">
-                <ConditionLines query={q} />
+          {goals.map((g) => (
+            <li key={g.id} className="flex items-center gap-2 rounded-lg border bg-muted-foreground/5 p-3">
+              <div className="min-w-0 flex-1 space-y-2">
+                {g.label && <div className="font-semibold wrap-anywhere">{g.label}</div>}
+                {g.query && <ConditionLines query={g.query} />}
               </div>
               {/* 1つだけのときは、護石ごと外すゴミ箱と同じ働きになるので出さない */}
-              {queries.length > 1 && (
-                <Button variant="outline" size="icon-sm" className="text-muted-foreground" onClick={() => onRemove(q)} aria-label="組みたいスキルを削除" title="組みたいスキルを削除">
+              {goals.length > 1 && (
+                <Button variant="outline" size="icon-sm" className="text-muted-foreground" onClick={() => onRemove(g)} aria-label="組みたいスキルを削除" title="組みたいスキルを削除">
                   <Trash2 />
                 </Button>
               )}

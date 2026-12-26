@@ -6,8 +6,8 @@ import { charmsOf, type Choices, copyPick, emptyPick, type PickedCharm } from "@
 import { cn } from "@/lib/utils"
 import type { WishMarks } from "@/lib/wishes"
 import { NumberInput } from "./number-input"
-import { SaveButton } from "./save-button"
 import { ArmorIcon } from "./stat-icons"
+import { WishButton } from "./wish-button"
 
 /** 護石ごとに出す装備の件数の初期値 */
 export const DEFAULT_LIMIT = 5
@@ -97,11 +97,9 @@ function Row({ pick: p, choices, wishes, onChange, onRemove }: RowProps) {
       <div className="col-start-3 row-start-1 row-end-3 max-[359px]:row-end-2">
         <NumberSelect label="スロット" value={p.slots} options={choices.slots(p)} onChange={(slots) => change({ slots })} />
       </div>
-      <SaveButton
-        to="wishes"
-        {...(charm ? wishes.mark(charm) : { saved: false })}
-        disabled={!charm}
-        onClick={() => wishes.toggle(charm!)}
+      <WishButton
+        charm={charm}
+        wishes={wishes}
         className="col-start-4 row-start-1 row-end-3 ml-auto h-9 w-8 max-[359px]:col-start-3 max-[359px]:row-start-2 max-[359px]:mx-auto xl:h-8"
       />
       <Button
