@@ -70,8 +70,11 @@ export function SearchButton({ picks, running, onSearch }: Pick<PickedProps, "pi
   )
 }
 
-/** スキル・値・スロット・ボタンの列 */
-const GRID = "grid grid-cols-[minmax(0,1fr)_3.75rem_3.75rem_1.75rem] items-center gap-1.5"
+/**
+ * スキル・値・スロット・ウィッシュリスト・削除の列。スキルの列は、一番長い名前（5文字ほど）が収まる幅を残す。
+ * 2つのボタンは、押し間違えないように間をあける。一番狭い幅では並べると近すぎるので、ウィッシュリストをスロットの下に置く
+ */
+const GRID = "grid grid-cols-[minmax(0,1fr)_3.5rem_3rem_2.375rem_2.625rem] items-center gap-1.5 max-[359px]:grid-cols-[minmax(0,1fr)_3.5rem_3rem_2.5rem]"
 
 interface RowProps {
   pick: PickedCharm
@@ -89,21 +92,28 @@ function Row({ pick: p, choices, wishes, onChange, onRemove }: RowProps) {
     <div className={cn(GRID, "border-b py-2.5")}>
       <SystemSelect label="スキル1" value={p.system1} options={choices.systems1} onChange={(system1) => change({ system1, points1: null })} />
       <NumberSelect label="スキル1の値" value={p.points1} options={choices.points1(p)} onChange={(points1) => change({ points1 })} />
-      <div className="row-span-2">
-        <NumberSelect label="スロット" value={p.slots} options={choices.slots(p)} onChange={(slots) => change({ slots })} />
-      </div>
-      <Button variant="outline" size="icon-sm" onClick={onRemove} aria-label="護石の削除" title="護石の削除" className="h-9 text-muted-foreground xl:h-8">
-        <Trash2 />
-      </Button>
       <SystemSelect label="スキル2" value={p.system2} options={choices.systems2(p)} onChange={(system2) => change({ system2, points2: null })} />
       <NumberSelect label="スキル2の値" value={p.points2} options={choices.points2(p)} onChange={(points2) => change({ points2 })} />
+      <div className="col-start-3 row-start-1 row-end-3 max-[359px]:row-end-2">
+        <NumberSelect label="スロット" value={p.slots} options={choices.slots(p)} onChange={(slots) => change({ slots })} />
+      </div>
       <SaveButton
         to="wishes"
         {...(charm ? wishes.mark(charm) : { saved: false })}
         disabled={!charm}
         onClick={() => wishes.toggle(charm!)}
-        className="h-9 xl:h-8"
+        className="col-start-4 row-start-1 row-end-3 ml-auto h-9 w-8 max-[359px]:col-start-3 max-[359px]:row-start-2 max-[359px]:mx-auto xl:h-8"
       />
+      <Button
+        variant="outline"
+        size="icon-sm"
+        onClick={onRemove}
+        aria-label="護石の削除"
+        title="護石の削除"
+        className="col-start-5 row-start-1 row-end-3 ml-auto h-9 w-8 text-muted-foreground max-[359px]:col-start-4 max-[359px]:row-end-2 xl:h-8"
+      >
+        <Trash2 />
+      </Button>
     </div>
   )
 }
@@ -123,7 +133,7 @@ function SystemSelect({ label, value, options, onChange }: SystemSelectProps) {
   const index = value === undefined ? null : options.indexOf(value)
   return (
     <Select value={index} onValueChange={(i) => i !== null && onChange(options[i])} disabled={options.length === 0}>
-      <SelectTrigger aria-label={label} className="h-9 w-full min-w-0 xl:h-8">
+      <SelectTrigger aria-label={label} className="h-9 w-full min-w-0 gap-1 px-2 xl:h-8">
         <SelectValue>{(i: number | null) => (i === null ? <span className="text-muted-foreground">{label}</span> : systemName(options[i]))}</SelectValue>
       </SelectTrigger>
       <SelectContent>

@@ -29,7 +29,7 @@ export function NeededCharms({ charms, choices, picks, onPicks, className }: Pro
   const rows = useMemo(() => charms.map(choices.pickOfNeeded), [charms, choices])
   const picked = new Set(picks.map(pickKey))
   return (
-    <div className={cn("flex min-h-0 flex-col overflow-hidden glass rounded-2xl border", className)}>
+    <div className={cn("flex min-h-0 flex-col", className)}>
       {/* 本体と同じだけスクロールバーの幅を空けて、列をそろえる */}
       <div className="scroll-thin shrink-0 overflow-hidden border-b [scrollbar-gutter:stable]">
         <table className="w-full table-fixed text-xs text-muted-foreground">

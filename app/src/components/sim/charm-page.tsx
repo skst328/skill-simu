@@ -20,11 +20,16 @@ import { charmLabel } from "@/lib/solver/solve"
 import { cn } from "@/lib/utils"
 import type { Wishes } from "@/lib/wishes"
 import { Slots } from "./slots"
+import { SubTabs } from "./sub-tabs"
 import { SystemPicker } from "./system-picker"
 import { Tab, TabBar } from "./tab-bar"
 import { WishList } from "./wish-list"
 
-export type CharmView = "owned" | "wishes"
+export type CharmView = "charms" | "wishes"
+const VIEWS: [CharmView, string][] = [
+  ["charms", "所持済み"],
+  ["wishes", "ウィッシュリスト"],
+]
 
 interface Props {
   view: CharmView
@@ -37,15 +42,15 @@ interface Props {
 export function CharmPage({ view, onView, store, wishes }: Props) {
   return (
     <div className="space-y-4">
-      <TabBar>
-        <Tab selected={view === "owned"} onClick={() => onView("owned")}>
-          所持済み
-        </Tab>
-        <Tab selected={view === "wishes"} onClick={() => onView("wishes")}>
-          ウィッシュリスト
-        </Tab>
+      <SubTabs value={view} options={VIEWS} onChange={onView} />
+      <TabBar className="max-lg:hidden">
+        {VIEWS.map(([v, label]) => (
+          <Tab key={v} selected={view === v} onClick={() => onView(v)}>
+            {label}
+          </Tab>
+        ))}
       </TabBar>
-      {view === "owned" ? <Owned store={store} /> : <WishList wishes={wishes} charms={store} />}
+      {view === "charms" ? <Owned store={store} /> : <WishList wishes={wishes} charms={store} />}
     </div>
   )
 }

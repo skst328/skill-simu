@@ -1,23 +1,25 @@
 import { Monitor, Moon, Sun } from "lucide-react"
-import { useEffect, useLayoutEffect, useRef, useState } from "react"
+import { useEffect, useState } from "react"
 
 import { Bubbles, Caustics } from "@/components/ocean/decor"
 import { FishShadows } from "@/components/ocean/fish"
 import { LightRays } from "@/components/ocean/light-rays"
 import { Logo } from "@/components/ocean/logo"
-import { CharmPage, type CharmView } from "@/components/sim/charm-page"
+import { BottomNav } from "@/components/sim/bottom-nav"
+import { CharmPage } from "@/components/sim/charm-page"
 import { ConditionPanel } from "@/components/sim/condition-panel"
-import { ConditionSheet } from "@/components/sim/condition-sheet"
+import { HomePage } from "@/components/sim/home-page"
 import { MySetPage } from "@/components/sim/myset-page"
 import { PanelHandle } from "@/components/sim/panel-handle"
 import { ResultPanel } from "@/components/sim/result-panel"
+import { SubTabs } from "@/components/sim/sub-tabs"
 import { Button } from "@/components/ui/button"
 import { findSkill } from "@/lib/catalog"
 import { type Conditions, loadConditions, saveProfile } from "@/lib/conditions"
 import { NO_CHARM, type RegisteredCharm, toCharm, useCharms } from "@/lib/charms"
 import { ELEMENTS, type MultiQuery } from "@/lib/solver/types"
 import { type SearchedQuery, useSolver } from "@/lib/solver/useSolver"
-import { TABS, useCloseOnBack, useTab } from "@/lib/tab"
+import { isWide, TABS, useView } from "@/lib/tab"
 import { useMySets } from "@/lib/myset"
 import { usePanelOpen } from "@/lib/panel"
 import { cn } from "@/lib/utils"
@@ -40,6 +42,8 @@ function ThemeSwitch() {
     </Button>
   )
 }
+
+const Version = ({ className }: { className?: string }) => <span className={cn("text-sm text-muted-foreground tabular-nums", className)}>v{version}</span>
 
 const CREDIT = (
   <>
@@ -111,32 +115,13 @@ export default function App() {
   const charms = useCharms()
   const mysets = useMySets()
   const wishes = useWishes()
-  const [charmView, setCharmView] = useState<CharmView>("owned")
-  const [tab, setTab] = useTab()
-  // タブごとに、スクロールの位置を覚えておく
-  const scrolls = useRef<Partial<Record<typeof tab, number>>>({})
-  const changeTab = (next: typeof tab) => {
-    scrolls.current[tab] = window.scrollY
-    setTab(next)
-  }
-  useLayoutEffect(() => {
-    window.scrollTo(0, scrolls.current[tab] ?? 0)
-  }, [tab])
+  const { tab, view, go, goTab } = useView()
+  const home = view === "home"
   const [panelOpen, setPanelOpen] = usePanelOpen()
-  const [sheetOpen, setSheetOpen] = useState(false)
-  useCloseOnBack(() => setSheetOpen(false))
-  const panelRef = useRef<HTMLDivElement>(null)
-  // スマホの幅では結果が条件欄の下にあるので、検索したら結果の先頭までスクロールする（横に並べる幅があるときは動かさない）。
-  // 初めて検索するときは、結果の欄がまだ低くて途中で止まるので、結果が出てからスクロールする
-  const scrollPending = useRef(false)
+  /** 条件と結果を並べる幅がないときは、検索したら結果に切り替える */
   const showResults = () => {
-    scrollPending.current = !window.matchMedia("(min-width: 64rem)").matches
+    if (!isWide()) go("result", { fromTop: true })
   }
-  useEffect(() => {
-    if (state.status === "running" || !scrollPending.current) return
-    scrollPending.current = false
-    document.getElementById("results")?.scrollIntoView({ behavior: "smooth", block: "start" })
-  }, [state])
   /** 今の条件の結果ではなくなった結果の種類 */
   const changed =
     (state.status === "done" && conditionKey(state.query) !== conditionKey(toQuery(conditions, charms.charms))) ||
@@ -172,23 +157,26 @@ export default function App() {
 
       {/*
         ヘッダーは1行にまとめる（ロゴ・タブ・出典・バージョン・表示モード）。縦の場所を結果の表に回すため。
-        下に区切り線を引き、選んでいるタブだけ青い下線を線に重ねる
+        下に区切り線を引き、選んでいるタブだけ青い下線を線に重ねる。狭い幅では、タブは画面の下に出す（bottom-nav.tsx）
       */}
-      <header className="relative z-10 mx-auto w-full max-w-7xl px-3 pt-2 sm:px-6">
-        <div className="flex items-end gap-3 border-b border-border sm:gap-6">
+      <header hidden={home} className="relative motion-safe:animate-appear z-10 mx-auto w-full max-w-7xl px-3 pt-2 sm:px-6">
+        <div className="flex items-end gap-3 border-border sm:gap-6 lg:border-b">
           <div className="flex shrink-0 items-center gap-2 pb-2">
-            <Logo className="size-7 rounded-[8px]" />
-            <h1 className="hidden text-base font-bold tracking-tight sm:block">skill-simu</h1>
+            <button type="button" onClick={() => go("home")} title="ホーム" className="flex items-center gap-2">
+              <Logo className="size-7 rounded-[8px]" />
+              <h1 className="text-base font-bold tracking-tight whitespace-nowrap">試作シミュレータ</h1>
+            </button>
+            <Version className="lg:hidden" />
           </div>
-          <nav className="flex min-w-0 gap-1" aria-label="画面">
+          <nav className="flex min-w-0 gap-1 max-lg:hidden" aria-label="画面">
             {TABS.map(([key, label]) => (
               <button
                 key={key}
                 type="button"
                 aria-current={tab === key ? "page" : undefined}
-                onClick={() => changeTab(key)}
+                onClick={() => goTab(key)}
                 className={cn(
-                  "-mb-px border-b-2 px-3 pt-0.5 pb-2 text-base whitespace-nowrap transition-colors max-[389px]:px-2 sm:px-4",
+                  "-mb-px border-b-2 px-4 pt-0.5 pb-2 text-base whitespace-nowrap transition-colors",
                   tab === key
                     ? "border-primary font-semibold text-foreground"
                     : "border-transparent text-muted-foreground hover:border-border hover:text-foreground",
@@ -199,15 +187,31 @@ export default function App() {
             ))}
           </nav>
           <div className="ml-auto flex shrink-0 items-center gap-3 pb-1.5">
-            <span className="hidden text-xs text-muted-foreground md:inline">{CREDIT}</span>
-            {/* 幅が 360px より狭いと、タブに重なる */}
-            <span className="text-xs text-muted-foreground tabular-nums max-[359px]:hidden">v{version}</span>
+            <span className="hidden text-sm text-muted-foreground lg:inline">{CREDIT}</span>
+            <Version className="max-lg:hidden" />
             <ThemeSwitch />
           </div>
         </div>
       </header>
 
-      <main className={cn("relative z-10 mx-auto w-full max-w-7xl px-3 pt-3 pb-8 sm:px-6 sm:pt-4", tab === "search" && "lg:min-h-0 lg:flex-1 lg:pb-4")}>
+      {/* ホームから進んだときは、隠していたヘッダーと中身がふわっと現れる */}
+      {home && <HomePage version={version} credit={CREDIT} onStart={() => go("conditions")} />}
+
+      <main hidden={home} className={cn("relative motion-safe:animate-appear z-10 mx-auto w-full max-w-7xl px-3 pt-2 pb-8 sm:px-6 lg:pt-4", tab === "search" && "lg:min-h-0 lg:flex-1 lg:pb-4")}>
+        {tab === "search" && (
+          <div className="mb-3 lg:hidden">
+            <SubTabs
+              value={view === "result" ? "result" : "conditions"}
+              options={[
+                ["conditions", "条件"],
+                ["result", "結果"],
+              ]}
+              onChange={go}
+              // 条件を見ているときは、検索ボタンに出る
+              changed={changed && view === "result" ? "conditions" : undefined}
+            />
+          </div>
+        )}
         {/* ほかのタブを見ているあいだも、開いている一覧や選んだ護石を残すため、隠すだけにする */}
         <div
           hidden={tab !== "search"}
@@ -217,7 +221,7 @@ export default function App() {
           )}
         >
           {/* 条件欄と開閉の帯は、1枚のカードにつなげる（条件欄の右の角は丸めず、帯の右の角だけ丸める） */}
-          <div ref={panelRef} className="lg:flex lg:h-full lg:min-h-0">
+          <div className={cn("lg:flex lg:h-full lg:min-h-0", view === "result" && "max-lg:hidden")}>
             <ConditionPanel className={cn("lg:min-w-0 lg:flex-1 lg:rounded-r-none lg:border-r-0", !panelOpen && "lg:hidden")} {...panelProps} />
             <PanelHandle open={panelOpen} changed={!!changed} onToggle={() => setPanelOpen(!panelOpen)} />
           </div>
@@ -225,21 +229,33 @@ export default function App() {
             state={state}
             onSearchExtra={runExtra}
             onSearchSets={runCharmSets}
-            onOpenConditions={() => setSheetOpen(true)}
-            changed={!!changed}
-            onReset={reset}
+            onReset={() => {
+              reset()
+              if (!isWide()) go("conditions")
+            }}
             picked={picked?.name}
             onPick={pickExtra}
             mysets={mysets}
             wishes={wishes}
+            className={cn(view !== "result" && "max-lg:hidden")}
           />
         </div>
-        {tab === "search" && <ConditionSheet panelRef={panelRef} open={sheetOpen} onOpenChange={setSheetOpen} {...panelProps} />}
-        {tab === "charms" && <CharmPage view={charmView} onView={setCharmView} store={charms} wishes={wishes} />}
+        {tab === "charms" && <CharmPage view={view === "wishes" ? "wishes" : "charms"} onView={go} store={charms} wishes={wishes} />}
         {tab === "myset" && <MySetPage store={mysets} />}
       </main>
       {/* 出典は、幅があるときはヘッダーに出す。狭いときはここに出す */}
-      <footer className="relative z-10 mx-auto w-full max-w-7xl px-3 pb-4 text-center text-xs text-muted-foreground sm:px-6 md:hidden">{CREDIT}</footer>
+      <footer
+        hidden={home}
+        className={cn(
+          "relative z-10 mx-auto w-full max-w-7xl px-3 text-center text-xs text-muted-foreground sm:px-6 lg:hidden",
+          // 下に固定したものに隠れないようにする。結果では、タブの上に護石の帯（picked-bar.tsx）も出る
+          view === "result" ? "pb-[calc(var(--bottom-nav)+5rem)]" : "pb-[calc(var(--bottom-nav)+1rem)]",
+        )}
+      >
+        {CREDIT}
+      </footer>
+      {/* 条件を見ているときは、検索ボタンに出る */}
+      {tab !== "home" && <BottomNav tab={tab} onTab={goTab} changed={!!changed && view !== "conditions"} />}
     </div>
   )
 }

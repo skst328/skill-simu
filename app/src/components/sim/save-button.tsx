@@ -40,9 +40,9 @@ export function SaveButton({ to, saved, shared, onClick, disabled, className }: 
 }
 
 /** しおり。小さくても形が分かるように、下の切れ込みを深くとる */
-function Bookmark({ fill }: { fill: string }) {
+export function Bookmark({ fill = "none", className }: { fill?: string; className?: string }) {
   return (
-    <svg viewBox="0 0 24 24" fill={fill} stroke="currentColor" strokeWidth={2} strokeLinejoin="miter">
+    <svg viewBox="0 0 24 24" fill={fill} stroke="currentColor" strokeWidth={2} strokeLinejoin="miter" className={className}>
       <path d="M5.5 2.5h13v19L12 14.5l-6.5 7z" />
     </svg>
   )

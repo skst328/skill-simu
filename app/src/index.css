@@ -37,6 +37,7 @@
     --color-popover: var(--popover);
     --color-card-foreground: var(--card-foreground);
     --color-card: var(--card);
+    --color-notice: var(--notice);
     /* 見出しの行と区切りの帯。背景の水色と紛れないように、色相を青へずらした灰色にする */
     --color-band: var(--band);
     --color-band-hover: var(--band-hover);
@@ -79,6 +80,7 @@
     --accent: oklch(0.93 0.04 200);
     --accent-foreground: oklch(0.3 0.065 230);
     --destructive: oklch(0.577 0.2 25);
+    --notice: oklch(0.74 0.17 55);          /* 気づいてほしい所の丸。青のアイコンやボタンに重ねても見分けられる色 */
     --border: oklch(0.89 0.022 225);
     --input: oklch(0.89 0.022 225);
     --ring: oklch(0.65 0.12 215);
@@ -88,6 +90,7 @@
     --chart-4: oklch(0.78 0.09 180);
     --chart-5: oklch(0.45 0.08 245);
     --radius: 0.5rem;
+    --bottom-nav: 3.625rem;                /* 狭い幅で画面の下に出すタブの高さ */
     --sidebar: oklch(0.96 0.015 220);
     --sidebar-foreground: oklch(0.25 0.045 245);
     --sidebar-primary: oklch(0.55 0.13 228);
@@ -124,6 +127,7 @@
     --accent: oklch(0.3 0.05 225);
     --accent-foreground: oklch(0.95 0.015 220);
     --destructive: oklch(0.7 0.17 22);
+    --notice: oklch(0.7 0.19 45);
     --border: oklch(0.85 0.06 220 / 12%);
     --input: oklch(0.85 0.06 220 / 16%);
     --ring: oklch(0.7 0.11 210);
@@ -326,6 +330,16 @@
     }
     to {
       transform: translateX(250%);
+    }
+  }
+}
+
+/* 濃さだけを変えて現れる。transform を使うと、動いている間だけ中の fixed の要素の位置がずれる */
+@theme {
+  --animate-appear: appear 0.4s ease-out;
+  @keyframes appear {
+    from {
+      opacity: 0;
     }
   }
 }

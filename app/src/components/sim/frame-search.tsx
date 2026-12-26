@@ -29,7 +29,7 @@ export function FrameSearch({ search, needed, choices, picks, onPicks, className
   const meld = melds.includes(query.meld) ? query.meld : (melds[0] ?? query.meld)
   const valid = query.from < query.to
   return (
-    <div className={cn("@container glass flex min-h-0 flex-col overflow-hidden rounded-2xl border", className)}>
+    <div className={cn("@container flex min-h-0 flex-col", className)}>
       <MockBand />
       <div className="shrink-0 space-y-2.5 px-4 py-3">
         <Segmented

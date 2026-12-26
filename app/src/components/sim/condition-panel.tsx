@@ -10,7 +10,7 @@ import type { useCharms } from "@/lib/charms"
 import { ELEMENTS } from "@/lib/solver/types"
 import { useCloseOnBack } from "@/lib/tab"
 import { cn } from "@/lib/utils"
-import { ChangedDot } from "./changed-dot"
+import { MarkedIcon } from "./changed-dot"
 import { NumberInput } from "./number-input"
 import { Segmented } from "./segmented"
 import { SkillDialog } from "./skill-dialog"
@@ -162,16 +162,18 @@ export function ConditionPanel({ value, onChange, charms, onSearch, onSearchChar
       </div>
 
       {/* 条件が画面より長いスマホの幅でも、条件を見ている間は検索ボタンを画面の下に出しておく（aside を overflow-hidden にすると貼り付かない） */}
-      <div className="sticky bottom-0 flex gap-2 border-t p-3 max-lg:bg-card">
+      <div className="sticky bottom-0 flex gap-2 border-t p-3 max-lg:bottom-(--bottom-nav) max-lg:bg-card">
         <Button size="lg" className="flex-1" disabled={systems.length === 0 || running} onClick={onSearch}>
-          <ArmorIcon />
+          <MarkedIcon changed={changed === "done" && systems.length > 0} dotClassName="ring-primary">
+            <ArmorIcon />
+          </MarkedIcon>
           装備検索
-          {changed === "done" && systems.length > 0 && <ChangedDot centered />}
         </Button>
         <Button size="lg" className="flex-1" disabled={systems.length === 0 || running} onClick={onSearchCharms} title="今の条件を組める護石の検索">
-          <CharmIcon />
+          <MarkedIcon changed={changed === "charms" && systems.length > 0} dotClassName="ring-primary">
+            <CharmIcon />
+          </MarkedIcon>
           護石検索
-          {changed === "charms" && systems.length > 0 && <ChangedDot centered />}
         </Button>
       </div>
     </aside>

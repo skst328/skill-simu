@@ -28,7 +28,7 @@ export function PanelHandle({ open, changed, onToggle }: { open: boolean; change
       {/* 矢印は帯より十分小さくする */}
       <Icon className="size-3.5 group-hover:animate-nudge" strokeWidth={2.25} style={{ "--nudge": open ? "-2px" : "2px" } as React.CSSProperties} />
       {/* 開いているときは、条件欄の検索ボタンに出る */}
-      {changed && !open && <ChangedDot className="absolute top-[calc(50%+1rem)] text-primary" />}
+      {changed && !open && <ChangedDot className="absolute top-[calc(50%+1rem)]" />}
     </button>
   )
 }

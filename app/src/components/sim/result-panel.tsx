@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from "react"
+import { useMemo, useRef, useState } from "react"
 
 import { Button } from "@/components/ui/button"
 import { findSkill } from "@/lib/catalog"
@@ -7,6 +7,7 @@ import { charmsOf, emptyPick, makeChoices, type PickedCharm } from "@/lib/picked
 import type { NeededCharm } from "@/lib/solver/charm-search"
 import type { ExtraState, SolverState } from "@/lib/solver/useSolver"
 import type { Charm, Result } from "@/lib/solver/types"
+import { isWide } from "@/lib/tab"
 import { FRAME_LIMIT, type FrameState, useFrameSearch } from "@/lib/use-frame-search"
 import { cn } from "@/lib/utils"
 import type { WishMarks, Wishes } from "@/lib/wishes"
@@ -34,18 +35,16 @@ interface Props {
   onSearchExtra: () => void
   /** 護石ごとに、装備を limit 件まで探す */
   onSearchSets: (charms: Charm[], limit: number) => void
-  onOpenConditions: () => void
-  /** 結果を出したあとに条件が変わったか */
-  changed: boolean
   onReset: () => void
   /** 追加スキルの一覧で選んでいるスキル */
   picked?: string
   onPick: (name: string) => void
   mysets: ReturnType<typeof useMySets>
   wishes: Wishes
+  className?: string
 }
 
-export function ResultPanel({ state, onSearchExtra, onSearchSets, onOpenConditions, changed, onReset, picked, onPick, mysets, wishes }: Props) {
+export function ResultPanel({ state, onSearchExtra, onSearchSets, onReset, picked, onPick, mysets, wishes, className }: Props) {
   const [view, setView] = useState<View>("found")
   const [picks, setPicks] = useState<PickedCharm[]>(() => [emptyPick()])
   const [limit, setLimit] = useState(DEFAULT_LIMIT)
@@ -58,8 +57,15 @@ export function ResultPanel({ state, onSearchExtra, onSearchSets, onOpenConditio
     setPicks([emptyPick()])
   }
   const frames = useFrameSearch(query)
+  const panel = useRef<HTMLDivElement>(null)
+  /** タブを開く。狭い幅で中身の途中まで読み進めていたら、開いた中身の先頭に合わせる */
+  const open = (next: View) => {
+    const top = panel.current?.getBoundingClientRect().top ?? 0
+    if (top < 0 && !isWide()) window.scrollBy(0, top)
+    setView(next)
+  }
   const showExtra = () => {
-    setView("extra")
+    open("extra")
     if ("extra" in state && (!state.extra || state.extra.status === "error")) onSearchExtra()
   }
 
@@ -74,28 +80,11 @@ export function ResultPanel({ state, onSearchExtra, onSearchSets, onOpenConditio
   const setsStatus = state.status === "charms" ? state.sets?.status : undefined
   const searchSets = () => {
     onSearchSets(charmsOf(picks), limit)
-    setView("sets")
-    scrollPending.current = !window.matchMedia("(min-width: 64rem)").matches
+    open("sets")
   }
-  // 一覧の下のほうで検索しても、結果が出たら先頭から見せる
-  const scrollPending = useRef(false)
-  useEffect(() => {
-    if (setsStatus !== "done" || !scrollPending.current) return
-    scrollPending.current = false
-    document.getElementById("results")?.scrollIntoView({ block: "start" })
-  }, [setsStatus])
 
   return (
-    // スマホの幅では条件欄の下に続くので、画面の幅いっぱいの帯で区切る（検索してスクロールしたときは、帯は画面の外に出す）。
-    // また、結果が短くても先頭までスクロールできるように、画面1枚分（と帯）の高さをとる
-    <section
-      id="results"
-      className={cn(
-        "flex min-w-0 flex-col gap-3 lg:h-full",
-        "max-lg:-mx-3 max-lg:mt-2 max-lg:-scroll-mt-2 max-lg:border-t-8 max-lg:border-band max-lg:px-3 max-lg:pt-4 sm:max-lg:-mx-6 sm:max-lg:px-6",
-        state.status !== "idle" && "max-lg:min-h-[calc(100lvh+0.5rem)]",
-      )}
-    >
+    <section className={cn("flex min-w-0 flex-col gap-3 lg:h-full", className)}>
       <div className="flex min-h-9 flex-wrap items-center gap-3 px-1">
         <Summary state={state} view={view} frames={frames.state} />
         {(query || state.status === "error") && (
@@ -105,54 +94,56 @@ export function ResultPanel({ state, onSearchExtra, onSearchSets, onOpenConditio
         )}
       </div>
       {query && <SearchedConditions query={query} />}
-      {(state.status === "done" || state.status === "charms") && (
-        <TabBar>
-          <Tab selected={view === "found"} onClick={() => setView("found")}>
-            {state.status === "done" ? "装備" : "護石"}
-          </Tab>
-          {state.status === "charms" && (
-            <Tab selected={view === "frames"} disabled={state.charms.length === 0 || state.charms.some(isEmptyCharm)} onClick={() => setView("frames")}>
-              フレーム
-            </Tab>
-          )}
-          {/* 1つも組めない条件には、何を足しても組めない */}
-          <Tab selected={view === "extra"} disabled={(state.status === "done" ? state.results : state.charms).length === 0 || setsStatus === "running"} onClick={showExtra}>
-            追加スキル
-          </Tab>
-          {state.status === "charms" && (
-            <Tab selected={view === "sets"} disabled={!state.sets} onClick={() => setView("sets")}>
-              装備
-            </Tab>
-          )}
-        </TabBar>
-      )}
-
       {state.status === "done" || state.status === "charms" ? (
-        view === "extra" ? (
-          <ExtraSkills state={state.extra} picked={picked} onPick={onPick} />
-        ) : state.status === "done" ? (
-          <Sets state={state} action={saveButton} />
-        ) : state.charms.length === 0 ? (
-          <Empty>組める護石はありませんでした</Empty>
-        ) : state.charms.some(isEmptyCharm) ? (
-          <Empty>護石なしで組めます</Empty>
-        ) : (
-          <Needed
-            charms={state.charms}
-            onOpenConditions={onOpenConditions}
-            changed={changed}
-            targets={state.query.targets}
-            frames={view === "frames" ? frames : undefined}
-            picked={{ wishes: marks, picks, onChange: setPicks, limit, onLimit: setLimit, running: state.extra?.status === "running" || setsStatus === "running", onSearch: searchSets }}
-          >
-            {view === "sets" &&
-              (state.sets?.status === "done" ? (
-                <CharmSets sets={state.sets.sets} targets={state.query.targets} wishes={marks} action={saveButton} />
-              ) : (
-                <Empty>{state.sets?.status === "error" ? state.sets.message : <Running label={RUNNING_LABEL.search} />}</Empty>
-              ))}
-          </Needed>
-        )
+        // タブと中身を1枚につなげる。狭い幅では、画面の端から端まで広げ、中身をスクロールしてもタブを画面の上に残す。
+        // 短い中身に切り替えてもタブの位置が動かないように、画面1枚分の高さをとる
+        <div
+          ref={panel}
+          className="glass flex flex-col max-lg:-mx-3 max-lg:min-h-[calc(100svh-var(--bottom-nav))] max-lg:border-y sm:max-lg:-mx-6 lg:min-h-0 lg:flex-1 lg:overflow-hidden lg:rounded-2xl lg:border"
+        >
+          <TabBar className="z-20 shrink-0 border-b bg-card max-lg:sticky max-lg:top-0 *:-mb-px *:py-2.5 max-lg:*:grow">
+            <Tab selected={view === "found"} onClick={() => open("found")}>
+              {state.status === "done" ? "装備" : "護石"}
+            </Tab>
+            {state.status === "charms" && (
+              <Tab selected={view === "frames"} disabled={state.charms.length === 0 || state.charms.some(isEmptyCharm)} onClick={() => open("frames")}>
+                フレーム
+              </Tab>
+            )}
+            {/* 1つも組めない条件には、何を足しても組めない */}
+            <Tab selected={view === "extra"} disabled={(state.status === "done" ? state.results : state.charms).length === 0 || setsStatus === "running"} onClick={showExtra}>
+              追加スキル
+            </Tab>
+            {state.status === "charms" && (
+              <Tab selected={view === "sets"} disabled={!state.sets} onClick={() => open("sets")}>
+                装備
+              </Tab>
+            )}
+          </TabBar>
+          {view === "extra" ? (
+            <ExtraSkills state={state.extra} picked={picked} onPick={onPick} />
+          ) : state.status === "done" ? (
+            <Sets state={state} action={saveButton} />
+          ) : state.charms.length === 0 ? (
+            <Note>組める護石はありませんでした</Note>
+          ) : state.charms.some(isEmptyCharm) ? (
+            <Note>護石なしで組めます</Note>
+          ) : (
+            <Needed
+              charms={state.charms}
+              targets={state.query.targets}
+              frames={view === "frames" ? frames : undefined}
+              picked={{ wishes: marks, picks, onChange: setPicks, limit, onLimit: setLimit, running: state.extra?.status === "running" || setsStatus === "running", onSearch: searchSets }}
+            >
+              {view === "sets" &&
+                (state.sets?.status === "done" ? (
+                  <CharmSets sets={state.sets.sets} targets={state.query.targets} wishes={marks} action={saveButton} />
+                ) : (
+                  <Note>{state.sets?.status === "error" ? state.sets.message : <Running label={RUNNING_LABEL.search} />}</Note>
+                ))}
+            </Needed>
+          )}
+        </div>
       ) : (
         <Empty>
           {state.status === "running" ? (
@@ -219,8 +210,6 @@ interface NeededProps {
   charms: NeededCharm[]
   targets: Record<string, number>
   picked: Omit<PickedProps, "choices">
-  onOpenConditions: () => void
-  changed: boolean
   /** フレーム検索。あれば、必要な護石の一覧の代わりに出す */
   frames?: ReturnType<typeof useFrameSearch>
   /** 護石ごとの装備。あれば、必要な護石の一覧の代わりに出す */
@@ -231,7 +220,7 @@ interface NeededProps {
  * 必要な護石の一覧と、装備検索する護石。装備検索する護石は、幅があれば一覧の横に並べ、なければ下の帯にまとめる。
  * 帯は、護石ごとの装備を見ているときも出し、そのまま護石を選び直せるようにする
  */
-function Needed({ charms, targets, picked, onOpenConditions, changed, frames, children }: NeededProps) {
+function Needed({ charms, targets, picked, frames, children }: NeededProps) {
   const choices = useMemo(() => {
     const systems = charms.flatMap((c) => [c.skill1, c.skill2]).flatMap((s) => (s ? [s[0]] : []))
     return makeChoices([...new Set([...Object.keys(targets), ...systems])], charms)
@@ -239,16 +228,16 @@ function Needed({ charms, targets, picked, onOpenConditions, changed, frames, ch
   return (
     <>
       {children || (
-        <div className={cn("flex min-h-0 gap-3", frames && "lg:flex-1")}>
+        <div className="flex min-h-0 lg:flex-1">
           {frames ? (
             <FrameSearch search={frames} needed={charms} choices={choices} picks={picked.picks} onPicks={picked.onChange} className="min-w-0 flex-1" />
           ) : (
             <NeededCharms charms={charms} choices={choices} picks={picked.picks} onPicks={picked.onChange} className="min-w-0 flex-1" />
           )}
-          <PickedCharms {...picked} choices={choices} className="glass w-80 shrink-0 rounded-2xl border max-xl:hidden" />
+          <PickedCharms {...picked} choices={choices} className="w-[23rem] shrink-0 border-l max-xl:hidden" />
         </div>
       )}
-      <PickedBar {...picked} choices={choices} onOpenConditions={onOpenConditions} changed={changed} />
+      <PickedBar {...picked} choices={choices} />
     </>
   )
 }
@@ -257,10 +246,10 @@ function Needed({ charms, targets, picked, onOpenConditions, changed, frames, ch
 function Sets({ state, action }: { state: Extract<SolverState, { status: "done" }>; action: (r: Result) => React.ReactNode }) {
   const { results, query } = state
   const [shown, setShown] = useState(PAGE)
-  if (results.length === 0) return <Empty>条件を満たす組み合わせはありませんでした</Empty>
+  if (results.length === 0) return <Note>条件を満たす組み合わせはありませんでした</Note>
   return (
     <ResultTable
-      className="lg:min-h-0"
+      className="rounded-none border-0 bg-transparent lg:min-h-0"
       items={results.slice(0, shown).map((r, i) => ({
         key: i,
         result: r,
@@ -285,10 +274,10 @@ function Sets({ state, action }: { state: Extract<SolverState, { status: "done" 
  * 選べるのは1つだけ。選ぶと条件に入り、別のスキルを選ぶと入れ替わり、もう一度押すと外れる
  */
 function ExtraSkills({ state, picked, onPick }: { state: ExtraState; picked?: string; onPick: (name: string) => void }) {
-  if (state?.status !== "done") return <Empty>{state?.status === "error" ? state.message : <Running label="追加スキルを検索中…" />}</Empty>
-  if (state.names.length === 0) return <Empty>今の条件に足せるスキルはありませんでした</Empty>
+  if (state?.status !== "done") return <Note>{state?.status === "error" ? state.message : <Running label="追加スキルを検索中…" />}</Note>
+  if (state.names.length === 0) return <Note>今の条件に足せるスキルはありませんでした</Note>
   return (
-    <div className="scroll-thin glass space-y-3 rounded-2xl border p-4 lg:min-h-0 lg:overflow-y-auto">
+    <div className="scroll-thin space-y-3 p-4 lg:min-h-0 lg:overflow-y-auto">
       <p className="text-xs text-muted-foreground">選択すると検索条件に入ります</p>
       <div className="grid grid-cols-2 gap-1.5 sm:grid-cols-3">
         {state.names.map((n) => (
@@ -321,6 +310,11 @@ function Running({ label }: { label: string }) {
       </div>
     </div>
   )
+}
+
+/** タブの中身の代わりに出す案内 */
+function Note({ children }: { children: React.ReactNode }) {
+  return <div className="grid h-64 place-items-center px-6 text-center text-sm text-muted-foreground">{children}</div>
 }
 
 function Empty({ children }: { children: React.ReactNode }) {
